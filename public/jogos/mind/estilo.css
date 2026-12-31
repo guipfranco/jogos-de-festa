@@ -1,1 +1,36 @@
-/* Só regras que começam com [data-jogo=mind] */
+/* Só regras que começam com [data-jogo=mind]. Calmo: azul-noite, branco e um número enorme. */
+[data-jogo=mind]{--noite:#1f2a44;--claro:#e9edf5;--luz:#ffd479;--ruim:#a8261c}
+[data-jogo=mind] .mind{flex:1;display:flex;flex-direction:column;gap:12px}
+[data-jogo=mind] .mind h1{font-size:28px}[data-jogo=mind] .mind h2{font-size:18px;margin-bottom:6px}
+[data-jogo=mind] .estado{display:flex;justify-content:space-between;gap:8px;font-size:16px;white-space:nowrap}[data-jogo=mind] .estado b{font-size:20px}[data-jogo=mind] .pouco{color:var(--ruim);font-weight:700}
+[data-jogo=mind] .pilha-m{display:grid;justify-items:center;padding:10px 12px 12px;border-radius:16px;background:var(--noite);color:#fff;text-align:center;font-size:16px;overflow-wrap:anywhere}
+[data-jogo=mind] .pilha-m strong{font-size:96px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+[data-jogo=mind] #conta{color:var(--luz)}
+[data-jogo=mind] .quantas{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;list-style:none;margin:0;padding:0;font-size:15px}
+[data-jogo=mind] .quantas li{display:flex;align-items:baseline;gap:6px;padding-left:7px;border-left:4px solid var(--p)}[data-jogo=mind] .quantas b{font-size:18px;font-variant-numeric:tabular-nums}[data-jogo=mind] .quantas .zero{color:var(--cinza)}
+[data-jogo=mind] button.minha{flex:1 0 170px;max-height:300px;align-content:center;gap:4px;padding:10px;border:4px solid var(--noite);border-radius:20px;background:#fff;color:var(--noite);user-select:none;-webkit-user-select:none}
+[data-jogo=mind] .minha strong{font-size:120px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}[data-jogo=mind] .minha span{font-size:18px}
+[data-jogo=mind] .minha:active,[data-jogo=mind] .minha.indo{background:var(--noite);color:#fff;opacity:1}
+[data-jogo=mind] .minha:disabled:not(.indo){opacity:1;border-style:dashed;border-color:#8b93a5;color:#5d6679}
+[data-jogo=mind] .resto{text-align:center;font-size:16px;color:var(--cinza)}[data-jogo=mind] .resto b{color:var(--tinta);font-size:20px;word-spacing:.35em}
+[data-jogo=mind] .acabou{flex:1;display:grid;align-content:center;gap:8px;text-align:center}
+[data-jogo=mind] .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}[data-jogo=mind] .dois button{padding:6px;font-size:16px}
+[data-jogo=mind] .houve{display:grid;gap:8px}[data-jogo=mind] .erro{padding:14px;border-radius:14px;border:3px solid var(--ruim);background:#fff}[data-jogo=mind] .erro h1{color:var(--ruim)}
+[data-jogo=mind] .saidas{display:grid;gap:4px;list-style:none;margin:0;padding:0}[data-jogo=mind] .saidas li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 10px;border-left:6px solid var(--p);background:var(--claro)}
+[data-jogo=mind] .saidas b{font-size:28px;line-height:1.25;word-spacing:.25em;text-align:right;font-variant-numeric:tabular-nums}
+[data-jogo=mind] .napilha{font-size:18px}[data-jogo=mind] .napilha b{font-size:28px}
+[data-jogo=mind] .mao{display:flex;flex-wrap:wrap;gap:6px}[data-jogo=mind] .mao b{display:grid;place-items:center;min-width:52px;height:56px;padding:0 6px;border:2px solid #8b93a5;border-radius:10px;background:#fff;font-size:26px;font-variant-numeric:tabular-nums}[data-jogo=mind] .mao .menor{border:4px solid var(--noite);font-size:30px}
+[data-jogo=mind] .foi{font-weight:700}[data-jogo=mind] .mind .gente{gap:6px}[data-jogo=mind] .mind .gente li{padding:3px 10px;font-size:16px}
+[data-jogo=mind] .feito{display:grid;gap:4px;padding:18px 14px;border-radius:16px;background:var(--noite);color:#fff}
+[data-jogo=mind] .muitas{grid-template-columns:1fr 1fr}[data-jogo=mind] .muitas li{flex-direction:column;align-items:flex-start;gap:0;overflow-wrap:anywhere;padding:2px 6px;font-size:15px;line-height:1.2}[data-jogo=mind] .muitas b{font-size:22px;text-align:left}
+/* O botão de confirmar fica sempre à vista, mesmo com muita coisa em cima */
+[data-jogo=mind] .fixo{position:sticky;bottom:0;display:grid;padding-block:4px 8px;background:var(--fundo)}
+/* Seis a oito pessoas: mais nomes, números um pouco menores */
+[data-jogo=mind] main:not(.telao) .cheia{gap:8px}[data-jogo=mind] main:not(.telao) .cheia .pilha-m{padding-block:6px 8px}[data-jogo=mind] main:not(.telao) .cheia .pilha-m strong{font-size:76px}[data-jogo=mind] main:not(.telao) .cheia .minha{flex-basis:140px}[data-jogo=mind] main:not(.telao) .cheia .minha strong{font-size:96px}[data-jogo=mind] main:not(.telao) .cheia .quantas{gap:0 12px;font-size:14px}
+[data-jogo=mind] main:not(.telao) .final strong{font-size:64px}
+/* Telão */
+[data-jogo=mind] .telao .mind{gap:2.5vh}[data-jogo=mind] .telao .mind h1{font-size:1.9em}[data-jogo=mind] .telao :is(.estado,.pilha-m,.quantas,.napilha,.mind .gente li){font-size:1em}[data-jogo=mind] .telao :is(.estado b,.quantas b,.napilha b){font-size:1.3em}
+[data-jogo=mind] .telao .mesa .pilha-m{flex:1;align-content:center}[data-jogo=mind] .telao .pilha-m strong{font-size:min(42vh,9em)}[data-jogo=mind] .telao .final strong{font-size:3em}[data-jogo=mind] .telao .quantas{gap:.4em 1.6em}
+[data-jogo=mind] .telao .erro{padding:2vh 2vw}[data-jogo=mind] .telao .saidas{grid-template-columns:repeat(auto-fit,minmax(38%,1fr))}[data-jogo=mind] .telao .saidas li{font-size:1em}[data-jogo=mind] .telao .saidas b{font-size:1.4em}
+[data-jogo=mind] .telao .muitas{grid-template-columns:repeat(4,1fr)}[data-jogo=mind] .telao .muitas li{font-size:.8em}[data-jogo=mind] .telao .fixo{position:static;padding:0}
+[data-jogo=mind] .telao .acabou-m{display:grid;grid-template-columns:1fr 3fr;gap:3vw;align-items:start}[data-jogo=mind] .telao .acabou-m .muitas{grid-template-columns:repeat(3,1fr)}[data-jogo=mind] .telao .acabou-m h1{font-size:1.6em}

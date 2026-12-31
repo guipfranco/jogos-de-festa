@@ -1,1 +1,12 @@
-export default { nome: 'Sem Combinar', resumo: 'Baixem as cartas em ordem, sem dizer uma palavra.', min: 2, max: 4, cor: '#1f2a44', como: ['Em construção.'], cfg: {} };
+// Quem inclui 5 a 8 pessoas é variação nossa: o jogo original vai de 2 a 4.
+export default {
+  nome: 'Sem Combinar', resumo: 'Baixem as cartas em ordem, sem dizer uma palavra.', min: 2, max: 8, cor: '#1f2a44', grupo: true,
+  como: [
+    'Todos jogam juntos. Na fase 1 cada pessoa recebe uma carta de 1 a 100; na fase 2, duas; e assim por diante.',
+    'Baixem todas as cartas em ordem crescente. Não há vez: quem acha que tem a menor, baixa. É proibido falar, fazer sinal ou mostrar a tela.',
+    'Se alguém baixa uma carta e outra pessoa tinha uma menor, o grupo perde uma vida e as menores saem. Sem vidas, acabou.',
+    'Qualquer pessoa pode propor uma estrela. Se todos aceitam, cada um mostra e perde a sua menor carta.',
+    'Perdeu a sintonia? Qualquer pessoa pode pedir pausa. O jogo volta quando todos se concentrarem.',
+  ],
+  cfg: {},
+};
