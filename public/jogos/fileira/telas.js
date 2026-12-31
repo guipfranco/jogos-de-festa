@@ -1,12 +1,14 @@
 import { diz, encaixa, grupo, jogadas, precisa, vence, vira } from './grupos.js';
 // Escolha em andamento neste celular. Vive fora da tela, que a base refaz quando quer.
 // sel: [de, ate] na mão; pega: { ponta, virada, vao }; arrasta: { id, de, mexeu }.
-let L = {}, V, H, ligado, erro = '', vezAntes = '', manda = false;
+let L = {}, V, H, ligado, erro = '', manda = false;
 const N = ['', '#ffd84d', '#ffb84a', '#ff9f70', '#ff9292', '#f7a0c6', '#d9a8ef', '#b0b7fa', '#8ccdf3', '#78dcc8', '#aadd78'];
 const joga = (v, h) => !h.telao && !h.assiste && !!v.d.mao, minha = () => V.tela === 'vez' && V.d.vez === V.eu;
 const face = c => `<span class="f" style="--c:${N[c[0]]}"><b>${c[0]}</b><small style="--c:${N[c[1]]}">${c[1]}</small></span>`;
 const flamula = '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1h10v12l-5-4-5 4z"/></svg>', ficha = '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6"/><circle cx="7" cy="7" r="2.6" class="o"/></svg>';
 const placar = (v, h) => `<ol class="roda n${v.d.quem.length}">${v.d.quem.map(q => `<li class="${q.id === v.d.vez ? 'vez' : ''}" style="--p:${h.cor(q.id)}"><b>${q.id === v.eu && !h.telao ? 'Você' : h.nome(q.id)}</b><span class="nn"><i>${flamula}${q.n}<span class="so"> na mão</span></i><i>${ficha}${q.fichas}<span class="so"> ${q.fichas === 1 ? 'ficha' : 'fichas'}</span></i></span><small>${v.d.dupla ? `pega mais ${q.pega}` : q.dobra ? `dobra<span class="longo">dinha</span>` : '&nbsp;'}</small></li>`).join('')}</ol>`;
+// Só até a primeira jogada, o que quer dizer cada coisa debaixo dos nomes.
+const legenda = (v, h) => v.d.rodada > 1 || v.d.ult || v.d.dupla ? '' : `<p class="legenda"><span>${flamula} na mão</span><span>${ficha} fichas</span><span>dobra${v.d.quem.length > 3 && !h.telao ? '' : 'dinha'}: ainda pode pegar e já baixar</span></p>`;
 const contaRodada = d => `Rodada ${d.rodada} de ${d.total}`;
 function ultima(d, h, v) {
   const u = d.ult; if (!u) return `${!h.telao && d.vez === v.eu ? 'Você' : h.nome(d.vez)} começa a rodada.`;
@@ -48,7 +50,11 @@ function acoes() {
   const e = estado(), eu = minha();
   if (!eu) return `<p class="diz ${e?.cls ?? ''}">${e ? e.cls === 'bom' ? `${e.txt.replace('Baixar', 'Pronto para baixar')}. Espere a sua vez.` : e.txt : 'Enquanto espera, pode ir escolhendo.'}</p>`;
   const nada = d.mesa.length && !d.deve && !jogadas(d.mao, d.mesa).length;
-  const dica = nada ? 'Nada na sua fileira vence a mesa. Pegue uma das pontas.' : novato() ? `Arraste por cima de vizinhas iguais ou em sequência, ou toque na primeira e na última.${d.mesa.length && !d.deve ? ' Se preferir, pegue uma ponta da mesa.' : ''}` : d.mesa.length && !d.deve ? 'Escolha um grupo ou pegue uma ponta da mesa.' : 'Escolha um grupo de vizinhas.';
+  if (nada) {
+    const pegar = (x, txt) => `<button class="go" data-fl="pega" data-x="${x}" ${manda ? 'disabled' : ''}>${txt}</button>`, uma = d.mesa.length === 1;
+    return `<p class="diz">Nada na sua fileira vence a mesa. ${uma ? 'Pegue a da mesa.' : 'Pegue uma das pontas.'}</p><div class="dois">${uma ? pegar('e', `Pegar o ${d.mesa[0][0]}`) : pegar('e', `Pegar o ${d.mesa[0][0]} da esquerda`) + pegar('d', `Pegar o ${d.mesa.at(-1)[0]} da direita`)}</div>`;
+  }
+  const dica = novato() ? `Arraste por cima de vizinhas iguais ou em sequência, ou toque na primeira e na última.${d.mesa.length && !d.deve ? ' Se preferir, pegue uma ponta da mesa.' : ''}` : d.mesa.length && !d.deve ? 'Escolha um grupo ou pegue uma ponta da mesa.' : 'Escolha um grupo de vizinhas.';
   return `<p class="diz ${e?.cls ?? ''}">${erro || (e ? e.cls === 'bom' ? 'Esse serve.' : e.txt : dica)}</p><button class="go" data-fl="baixa" ${e?.cls === 'bom' && !manda ? '' : 'disabled'}>${e?.cls === 'bom' ? e.txt : 'Baixar'}</button>`;
 }
 function pinta() {
@@ -104,12 +110,12 @@ function ligaTudo() {
   const solta = e => { const a = L.arrasta; if (!a || a.id !== e.pointerId) return; L.arrasta = null; if (vivo() && !a.mexeu && e.type === 'pointerup') toca(a.de); };
   document.addEventListener('pointerup', solta); document.addEventListener('pointercancel', solta); addEventListener('resize', () => vivo() && pinta());
 }
-const corpo = (v, h, cima) => `<section class="cena" id="fl" data-k="${v.d.rodada}-${v.d.k}"><div class="cima">${cima}${placar(v, h)}${v.tela === 'vez' ? '<div class="mesa" id="fl-mesa"></div>' : ''}</div>${joga(v, h) ? '<div class="baixo"><div id="fl-mao" class="mao" role="group" aria-label="Sua fileira"></div><div class="acoes" id="fl-acoes"></div></div>' : ''}</section>`;
+const corpo = (v, h, cima) => `<section class="cena" id="fl" data-k="${v.d.rodada}-${v.d.k}"><div class="cima">${cima}${placar(v, h)}${legenda(v, h)}${v.tela === 'vez' ? '<div class="mesa" id="fl-mesa"></div>' : ''}</div>${joga(v, h) ? '<div class="baixo"><div id="fl-mao" class="mao" role="group" aria-label="Sua fileira"></div><div class="acoes" id="fl-acoes"></div></div>' : ''}</section>`;
 
 export default {
   virar(v, h) {
     const d = v.d, eu = joga(v, h), ok = eu && d.ok.includes(v.eu), falta = d.quem.filter(q => !d.ok.includes(q.id)).map(q => q.id);
-    const cima = `<h1>${ok || !eu ? 'Escolhendo o lado' : 'Qual lado fica para cima?'}</h1>${d.nota ? `<p class="nota">${h.esc(d.nota)}</p>` : ''}<p>${eu && !ok ? 'Vale o número grande. Você pode virar todas de uma vez, só agora. A ordem nunca muda.' : `${falta.length === 1 ? 'Falta' : 'Faltam'} ${falta.map(h.nome).join(', ').replace(/, ([^,]*)$/, ' e $1')}.`}</p><p class="sub">${contaRodada(d)}. ${d.comeca === v.eu && !h.telao ? 'Você começa' : `${h.nome(d.comeca)} começa`}.</p>`;
+    const cima = `<h1>${ok || !eu ? 'Escolhendo o lado' : 'Qual lado fica para cima?'}</h1>${d.nota ? `<p class="recomeca">${h.esc(d.nota)}</p>` : ''}<p>${eu && !ok ? 'Vale o número grande. Você pode virar todas de uma vez, só agora. A ordem nunca muda.' : `${falta.length === 1 ? 'Falta' : 'Faltam'} ${falta.map(h.nome).join(', ').replace(/, ([^,]*)$/, ' e $1')}.`}</p><p class="sub">${contaRodada(d)}. ${d.comeca === v.eu && !h.telao ? 'Você começa' : `${h.nome(d.comeca)} começa`}.</p>${d.dupla ? '<p class="sub">Com 2 pessoas, cada uma pode pegar 3 vezes e joga até baixar. Cada pegada que você não usar vale 1 ponto. Não há dobradinha nem ficha para o dono.</p>' : ''}`;
     return corpo(v, h, cima);
   },
   vez(v, h) {
@@ -126,7 +132,6 @@ export default {
     V = v; H = h; const d = v.d; if (!document.getElementById('fl')) return;
     // A escolha vale enquanto a minha mão for a mesma; a pegada, só enquanto a mesa for a mesma.
     const k = `${v.cod}-${d.rodada}-${JSON.stringify(d.mao ?? 0)}`; if (L.mao !== k) { L = { mao: k, virada: false }; erro = ''; } if (L.k !== d.k) { L.k = d.k; L.pega = null; erro = ''; }
-    if (joga(v, h) && minha() && vezAntes !== d.rodada + '-' + v.eu && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate?.(80); vezAntes = d.rodada + '-' + d.vez;
     ligaTudo(); pinta();
   },
 };

@@ -1,5 +1,5 @@
 import info from '../../public/jogos/fios/info.js';
-import { MISSOES, ERROS, FERRAMENTAS } from '../../public/jogos/fios/missoes.js';
+import { MISSOES, FERRAMENTAS, limite } from '../../public/jogos/fios/missoes.js';
 import { ativos, exige, mix, prazo } from '../../nucleo.js';
 
 // S.d: { m: missão, n, comeca, vez, turno, linhas, erros, limite, fita, ferr: [{ id, num, usada }], benj: ids que já usaram o benjamim,
@@ -98,7 +98,7 @@ export default {
     const linhas = donos.map(dono => ({ dono, saiu: null, fios: [] })), vira = mix(linhas.map((_, i) => i));
     fios.forEach((f, i) => linhas[vira[i % linhas.length]].fios.push(f)); linhas.forEach(l => l.fios.sort((a, b) => a.s - b.s));
     const nums = mix([...Array(r.n)].map((_, i) => i + 1));
-    S.d = { m: S.cfg.missao, n: r.n, comeca, vez: null, turno: 0, ordem: jog, linhas, erros: 0, limite: ERROS[jog.length] + r.folga, fita: false,
+    S.d = { m: S.cfg.missao, n: r.n, comeca, vez: null, turno: 0, ordem: jog, linhas, erros: 0, limite: limite(S.cfg.missao, jog.length), fita: false,
       ferr: r.ferr ? mix(Object.keys(FERRAMENTAS)).slice(0, jog.length).map((id, i) => ({ id, num: nums[i], usada: false })) : [], benj: [],
       esp: { a: sobe(am), d: sobe(de) }, tranca: r.tranca ? nums.at(-1) : null, ult: null, ev: [], tem: null, pista: [], res: null, porque: null };
     S.tela = 'inicio'; prazo(S, agora, S.cfg.tempo);

@@ -66,7 +66,9 @@ const inteiro = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 export default {
   info,
   comeca(S, agora) {
-    const ordem = mix(ativos(S).map(j => j.id)), n = S.cfg.rodadas === 'todas' ? ordem.length : Math.min(S.cfg.rodadas, ordem.length);
+    const ordem = mix(ativos(S).map(j => j.id)), r = S.cfg.rodadas;
+    // Com 4 ou 5, uma rodada por pessoa passa de 20 minutos: o normal são duas.
+    const n = r === 'todas' || r === 'normal' && ordem.length === 3 ? ordem.length : Math.min(r === 'normal' ? 2 : r, ordem.length);
     S.d = { ordem, fila: ordem.slice(0, n), rodada: 0, k: 0, resto: null }; proxima(S, agora);
   },
   acoes: {

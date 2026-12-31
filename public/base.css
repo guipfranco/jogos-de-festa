@@ -22,7 +22,7 @@ main.minha>.topo{background:var(--j);color:#fff;border-radius:10px;padding:0 12p
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.seg button{min-height:48px;padding:6px;font-size:16px}
 .fichas{display:flex;flex-wrap:wrap;gap:8px}.fichas button{min-height:46px;padding:6px 14px;font-size:16px;border-radius:99px}
 .qr{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}.qr svg{width:100%;height:auto;background:#fff}.cod{font-size:44px;font-weight:800;letter-spacing:.06em;color:var(--j)}
-.nota{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--linha)}
+.de-novo{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--linha)}
 .cartao{border:2px solid var(--j);border-radius:14px;background:#fff;padding:20px;display:grid;gap:8px}
 .jogos{display:grid;gap:12px}.jogos button{justify-items:start;text-align:left;padding:14px 16px}button small{font-weight:400;color:inherit}.jogos .orig{font-weight:700}.jogos span{font-weight:400;color:var(--tinta);font-size:16px}
 #aviso{position:fixed;inset:60px 16px auto;margin:auto;max-width:480px;background:var(--tinta);color:#fff;border-radius:10px;padding:14px 18px;font-weight:700;text-align:center;z-index:9;pointer-events:none}#aviso:empty{display:none}

@@ -4,7 +4,7 @@ export default {
   como: [
     'Todos jogam juntos. Na fase 1 cada pessoa recebe uma carta de 1 a 100; na fase 2, duas; e assim por diante.',
     'Baixem todas as cartas em ordem crescente. Não há vez: quem acha que tem a menor, baixa. É proibido falar, fazer sinal ou mostrar a tela.',
-    'Se alguém baixa uma carta e outra pessoa tinha uma menor, o grupo perde uma vida e as menores saem. Sem vidas, acabou.',
+    'Se alguém baixa uma carta e outra pessoa tinha uma menor, o grupo perde uma vida e as menores saem. Vocês vencem se completarem todas as fases antes de as vidas acabarem. Algumas fases dão uma vida ou uma estrela.',
     'Qualquer pessoa pode propor uma estrela. Se todos aceitam, cada um mostra e perde a sua menor carta.',
     'Perdeu a sintonia? Qualquer pessoa pode pedir pausa. O jogo volta quando todos se concentrarem.',
   ],

@@ -2,7 +2,7 @@ import { MISSOES } from './missoes.js';
 export default {
   nome: 'Apagão', resumo: 'Religuem a luz do prédio juntos, sem mostrar os fios.', min: 2, max: 5, cor: '#0b5c8a', grupo: true,
   como: [
-    'Cada pessoa vê só os próprios fios, em ordem crescente. Há quatro de cada número.',
+    'Toda fileira vai do menor para o maior, da esquerda para a direita, inclusive as dos outros. Você só vê os números dos seus fios. Há quatro de cada número.',
     'Na sua vez, aponte um fio de alguém e diga o número. Você precisa ter um igual. Acertou, os dois ficam ligados.',
     'Errou: o número daquele fio aparece para todos e o apagão fica mais perto.',
     'Se todos os que restam de um número são seus, ligue sozinho.',

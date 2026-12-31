@@ -1,4 +1,4 @@
-// Estima se as missões são vencíveis: node jogos/fios/simula.mjs [partidas]. O robô usa só a visao do próprio aparelho.
+// Estima se as missões são vencíveis: node jogos/fios/simula.mjs [partidas] [missões, ex.: 5,7]. O robô usa só a visao do próprio aparelho.
 // Para cada fileira alheia, calcula a chance de cada posição ser cada número (sorteio sem reposição dos fios que ele não vê, em ordem crescente).
 // Não lê intenção (por que alguém apontou ali), coisa que gente faz; e usa ferramentas de um jeito simples.
 import { sala } from '../../testes/ajuda.js';
@@ -55,5 +55,5 @@ export function partida(n, missao) {
 }
 if (process.argv[1]?.endsWith('simula.mjs')) {
   const q = +process.argv[2] || 200;
-  for (const m of Object.keys(MISSOES)) console.log(`missão ${m}: ` + [2, 3, 4, 5].map(n => { let g = 0, e = 0, t = 0; for (let i = 0; i < q; i++) { const d = partida(n, +m); g += d.res === 'luz'; e += d.porque === 'desencapado'; t += d.turno; } return `${n}p ${Math.round(100 * g / q)}% (curto ${Math.round(100 * e / q)}%, ${Math.round(t / q)} vezes)`; }).join('  '));
+  for (const m of process.argv[3]?.split(',') ?? Object.keys(MISSOES)) console.log(`missão ${m}: ` + [2, 3, 4, 5].map(n => { let g = 0, e = 0, t = 0; for (let i = 0; i < q; i++) { const d = partida(n, +m); g += d.res === 'luz'; e += d.porque === 'desencapado'; t += d.turno; } return `${n}p ${Math.round(100 * g / q)}% (curto ${Math.round(100 * e / q)}%, ${Math.round(t / q)} vezes)`; }).join('  '));
 }

@@ -6,6 +6,7 @@
 /* Erros que faltam: janelas acesas */
 [data-jogo=fios] .luz{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;line-height:1.2}
 [data-jogo=fios] .jan{display:flex;gap:4px;padding:5px;border-radius:5px;background:#26313d;flex:none}[data-jogo=fios] .jan i{width:13px;height:17px;border-radius:2px;background:#4a5663}[data-jogo=fios] .jan .acesa{background:var(--am)}
+[data-jogo=fios] .sobe{font-size:14px;line-height:1.2;color:var(--cinza)}[data-jogo=fios] button.dobra{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:0 12px;min-height:44px;padding:4px 10px;border:1px solid var(--linha);border-radius:8px;font-size:15px;font-weight:400;text-align:left;color:var(--tinta)}[data-jogo=fios] .dobra b{text-decoration:underline;text-underline-offset:3px;color:var(--j)}
 /* O que já foi ligado de cada número */
 [data-jogo=fios] .placar{display:grid;grid-template-columns:repeat(var(--n),1fr);padding-bottom:9px}
 [data-jogo=fios] .num{position:relative;display:grid;justify-items:center;gap:3px;padding:2px 0 4px;border-block:1px solid var(--linha);font-size:16px;line-height:1.1;background:#fff}
@@ -26,9 +27,10 @@
 [data-jogo=fios] .f .pi{font-size:10px;letter-spacing:-.02em}
 [data-jogo=fios] .f u{position:absolute;z-index:1;right:-9px;top:50%;translate:0 -50%;width:16px;height:16px;border-radius:50%;background:var(--tinta);color:#fff;font:700 13px/15px system-ui,"Segoe UI",sans-serif;text-align:center;text-decoration:none}
 [data-jogo=fios] .sabem::after{content:"";position:absolute;bottom:2px;width:6px;height:6px;border-radius:50%;background:var(--tinta)}[data-jogo=fios] .sabem b{margin-bottom:8px}
-[data-jogo=fios] .grande{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}[data-jogo=fios] .grande .f{min-height:46px;font-size:20px}[data-jogo=fios] .grande .pi{font-size:15px}[data-jogo=fios] .grande .eu{outline:4px solid var(--tinta);outline-offset:-1px;background:#ff9d2e;color:var(--tinta);z-index:1}
+[data-jogo=fios] .grande{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}[data-jogo=fios] .grande .f{min-height:46px;font-size:20px}[data-jogo=fios] .grande .pi{font-size:14px;letter-spacing:-.04em}[data-jogo=fios] .grande .eu{outline:4px solid var(--tinta);outline-offset:-1px;background:#ff9d2e;color:var(--tinta);z-index:1}
 /* Gente */
 [data-jogo=fios] .outros{display:grid;gap:6px}[data-jogo=fios] .alguem{display:grid;gap:3px;width:100%;min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font-weight:400;text-align:left;place-items:stretch}
+[data-jogo=fios] button.alguem{padding:5px 5px 7px;border:2px solid var(--j);border-radius:9px;background:#fff}[data-jogo=fios] button.alguem .f{border-width:1px}
 [data-jogo=fios] .quem{display:flex;align-items:baseline;gap:6px;font-size:16px;line-height:1.25}[data-jogo=fios] .quem b{color:var(--p);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}[data-jogo=fios] .quem small{margin-left:auto;font-size:14px;white-space:nowrap}[data-jogo=fios] .quem em{font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}
 [data-jogo=fios] .meus{display:grid;gap:4px;padding-top:6px;border-top:2px solid var(--tinta)}[data-jogo=fios] .meus h2{font-size:16px}[data-jogo=fios] .meus small{font-size:14px;font-weight:400}[data-jogo=fios] .meus .f{min-height:40px;font-size:16px}
 /* Painel de escolha: gruda embaixo */
@@ -36,15 +38,22 @@
 [data-jogo=fios] .nums{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}[data-jogo=fios] .nums button{min-height:46px;padding:0;font-size:20px}[data-jogo=fios] .nums .am{background:var(--am);border-color:#8a6a00;color:var(--tinta)}[data-jogo=fios] .nums [aria-pressed=true]{background:#ff9d2e;border-color:var(--tinta);color:var(--tinta)}
 [data-jogo=fios] .caixa{list-style:none;margin:0;padding:0;display:grid}[data-jogo=fios] .caixa li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--linha);font-size:15px;line-height:1.3}[data-jogo=fios] .caixa small{font-size:14px}[data-jogo=fios] .caixa button{min-height:44px;padding:4px 14px}[data-jogo=fios] .usada{color:var(--cinza)}[data-jogo=fios] .usada b{text-decoration:line-through}
 /* Fim */
-[data-jogo=fios] .predio{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;width:min(100%,300px);padding:12px 12px 0;border-radius:6px 6px 0 0;background:#26313d}[data-jogo=fios] .predio i{height:24px;border-radius:2px;background:#3b4754}[data-jogo=fios] .aceso i{background:var(--am);animation:acende .3s backwards}
-@keyframes acende{from{background:#3b4754}}
-[data-jogo=fios] .aceso i:nth-child(3n){animation-delay:.25s}[data-jogo=fios] .aceso i:nth-child(5n){animation-delay:.5s}[data-jogo=fios] .aceso i:nth-child(7n){animation-delay:.75s}
+[data-jogo=fios] .placa{display:flex;flex-direction:column;gap:8px}[data-jogo=fios] .predio{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;width:min(100%,300px);padding:12px 12px 0;border-radius:6px 6px 0 0;background:#26313d}[data-jogo=fios] .predio i{height:24px;border-radius:2px;background:#3b4754}[data-jogo=fios] .aceso i{background:var(--am);animation:acende .3s backwards}
+@keyframes acende{from{background:#3b4754}}[data-jogo=fios] .escuro i{animation:apaga .5s backwards}@keyframes apaga{0%,40%{background:var(--am)}55%{background:#3b4754}70%{background:var(--am)}}
+[data-jogo=fios] .predio i:nth-child(3n){animation-delay:.25s}[data-jogo=fios] .predio i:nth-child(5n){animation-delay:.5s}[data-jogo=fios] .predio i:nth-child(7n){animation-delay:.75s}
 /* Telão */
 [data-jogo=fios] .telao .gam{gap:1.3vh}[data-jogo=fios] main.telao{gap:1vh;padding-block:2vh}[data-jogo=fios] .telao .gam h1{font-size:1.4em}[data-jogo=fios] .telao :is(.luz,.ult){font-size:.9em}[data-jogo=fios] .telao .notas{font-size:.7em}[data-jogo=fios] .telao .num{font-size:.9em}
 [data-jogo=fios] .telao .jan i{width:22px;height:28px}[data-jogo=fios] .telao .pt{grid-template-columns:repeat(4,10px)}[data-jogo=fios] .telao .pt i{width:10px;height:10px}
 [data-jogo=fios] .telao .vez .alguem,[data-jogo=fios] .telao .fim .alguem{grid-template-columns:22% 1fr;align-items:center;gap:2vw}[data-jogo=fios] .telao .outros{gap:.8vh}
 [data-jogo=fios] .telao .quem{flex-wrap:wrap;gap:0 .6em;font-size:.85em}[data-jogo=fios] .telao .quem b{width:100%}[data-jogo=fios] .telao .quem :is(small,em){margin:0;font-size:.7em}[data-jogo=fios] .telao .f{min-height:5.2vh;font-size:.95em}[data-jogo=fios] .telao .f .pi{font-size:.65em}
 [data-jogo=fios] .telao .f u{width:26px;height:26px;right:-14px;font-size:20px;line-height:25px}
-[data-jogo=fios] .telao .fim .predio{width:32vw}[data-jogo=fios] .telao .predio i{height:2.6vh}[data-jogo=fios] .telao .fim .f{min-height:5vh}
+/* Na vez, a fachada: uma janela grande por erro que ainda cabe. Errou, a jogada vem em vermelho cheio. */
+[data-jogo=fios] .telao .fachada{display:flex;align-items:center;gap:2vw;padding:1.2vh 1.5vw;border-radius:10px;background:#26313d;color:#fff}[data-jogo=fios] .telao .fachada p{flex:none;max-width:38%;font-size:1em;font-weight:700;line-height:1.2}
+[data-jogo=fios] .vidros{flex:1;display:flex;gap:.8vw}[data-jogo=fios] .vidros i{flex:1;height:9vh;border-radius:4px;background:#3b4754}[data-jogo=fios] .vidros .acesa{background:var(--am)}[data-jogo=fios] .vidros .caiu{outline:4px solid #ff8a80;animation:apaga 1.4s backwards}
+[data-jogo=fios] .telao .vez .ruim{padding:1vh 1vw;border:0;border-radius:8px;background:var(--de);color:#fff;font-size:1.1em}
+/* No fim, o prédio é a TV inteira e o resultado fica numa placa. */
+[data-jogo=fios] .telao .fim .predio{position:fixed;inset:0;z-index:-1;width:auto;grid-template-columns:repeat(10,1fr);gap:4vh 2.2vw;padding:4vh 2.2vw;border-radius:0}[data-jogo=fios] .telao .fim .predio i{height:auto}
+[data-jogo=fios] .telao .placa{gap:1vh;margin:auto;width:min(100%,64vw);padding:2.4vh 2vw;border-radius:14px;background:#fff}[data-jogo=fios] .telao .fim .placa h1{font-size:2.2em}[data-jogo=fios] .telao .fim .f{min-height:4.4vh}
+[data-jogo=fios] main.telao[data-tela=fim]>.topo{padding:0 1vw;border-radius:8px;background:#fff}
 [data-jogo=fios] .ini .painel{position:static}[data-jogo=fios] .par{white-space:nowrap}[data-jogo=fios] .onde{font-size:16px;line-height:1.35}[data-jogo=fios] .telao .onde{font-size:1em}
 [data-jogo=fios] .telao .quem b{white-space:normal}
