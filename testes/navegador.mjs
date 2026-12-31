@@ -1,11 +1,11 @@
 // Abre a sala de verdade em vários celulares e no telão, para fotografar as telas. Um navegador por vez no PC: quem chega espera.
-import { chromium } from 'playwright-core'; import { mkdir, open, rm, readFile } from 'node:fs/promises'; import { freemem } from 'node:os'; import path from 'node:path';
+import { chromium } from 'playwright-core'; import { mkdir, open, rm, readFile, stat } from 'node:fs/promises'; import { freemem } from 'node:os'; import path from 'node:path';
 import { servidor } from '../local.js';
 const TRAVA = path.join(import.meta.dirname, '..', '.navegador.lock'), dorme = ms => new Promise(r => setTimeout(r, ms));
 const vive = pid => { try { process.kill(pid, 0); return true; } catch { return false; } };
 async function trava() {
   for (let i = 0; i < 45; i++) {
-    if (freemem() > 2.6e9) try { const f = await open(TRAVA, 'wx'); await f.write(String(process.pid)); await f.close(); return; } catch (e) { if (e.code !== 'EEXIST') throw e; const pid = +await readFile(TRAVA, 'utf8').catch(() => 0); if (pid && !vive(pid)) await rm(TRAVA, { force: true }); }
+    if (freemem() > 2.6e9) try { const f = await open(TRAVA, 'wx'); await f.write(String(process.pid)); await f.close(); return; } catch (e) { if (e.code !== 'EEXIST') throw e; const pid = +await readFile(TRAVA, 'utf8').catch(() => 0) || 0, velha = await stat(TRAVA).then(s => Date.now() - s.mtimeMs > 10e3, () => false); if (pid ? !vive(pid) : velha) await rm(TRAVA, { force: true }); }
     await dorme(2000);
   }
   throw Error('Navegador ocupado por outro jogo, ou menos de 2,6 GB livres, por 90 s. Faça outra coisa e tente de novo.');
