@@ -1,1 +1,26 @@
-/* Só regras que começam com [data-jogo=impostor] */
+[data-jogo=impostor] .carta{height:236px;padding:16px;align-content:center;background:#fff;color:var(--tinta);border-width:3px}
+[data-jogo=impostor] .carta span{display:grid;gap:8px;justify-items:center;font-weight:400}
+[data-jogo=impostor] .tapada b{font-size:26px;color:var(--j)}
+[data-jogo=impostor] .segredo b{font-size:38px;line-height:1.1;height:84px;display:grid;place-items:center}[data-jogo=impostor] .segredo b.longa{font-size:30px}
+[data-jogo=impostor] [data-tela=dicas] .carta{height:200px;padding:12px}[data-jogo=impostor] [data-tela=dicas] .carta[aria-expanded=false]{height:92px}
+[data-jogo=impostor] .nota{padding:12px 14px;border:2px solid var(--linha);border-radius:10px;background:#fff}
+[data-jogo=impostor] .ordem{margin:0;padding:0;list-style:none;counter-reset:o}[data-jogo=impostor] .muitos{columns:2;column-gap:16px}
+[data-jogo=impostor] .ordem li{counter-increment:o;display:flex;gap:10px;padding:5px 0;font-size:20px;font-weight:600;break-inside:avoid;overflow-wrap:anywhere}[data-jogo=impostor] .ordem li::before{content:counter(o);min-width:1.2em;color:var(--j);font-weight:800;font-variant-numeric:tabular-nums}
+[data-jogo=impostor] .cresce{flex:1;grid-template-rows:auto 1fr}[data-jogo=impostor] .cresce .pe{align-content:end}
+[data-jogo=impostor] .escolhas{display:grid;gap:8px;align-content:start}[data-jogo=impostor] .duas{grid-template-columns:1fr 1fr}
+[data-jogo=impostor] .escolhas label{position:relative;display:grid}[data-jogo=impostor] .escolhas input{position:absolute;inset:0;min-height:0;height:100%;margin:0;opacity:0;cursor:pointer}
+[data-jogo=impostor] .escolhas span{display:grid;align-items:center;min-height:52px;padding:8px 14px;border:2px solid var(--linha);border-radius:10px;background:#fff;font-weight:600;line-height:1.2;overflow-wrap:anywhere}[data-jogo=impostor] .duas span{min-height:68px;text-align:center}
+[data-jogo=impostor] .escolhas :checked+span{border-color:var(--j);background:var(--j);color:#fff}[data-jogo=impostor] .escolhas :focus-visible+span{outline:3px solid var(--j);outline-offset:3px}
+[data-jogo=impostor] .votos{list-style:none;margin:0;padding:0;display:grid;gap:8px}[data-jogo=impostor] .votos li{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:8px 14px;border:2px solid var(--p);border-radius:10px;background:#fff}[data-jogo=impostor] .votos small{grid-column:1/-1}
+[data-jogo=impostor] .par{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}[data-jogo=impostor] .par p{display:grid;align-content:start}[data-jogo=impostor] .par b{font-size:1.5em;line-height:1.15;color:var(--j)}
+[data-jogo=impostor] .opcoes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}[data-jogo=impostor] .opcoes li{display:grid;place-items:center;min-height:60px;padding:8px;border:2px solid var(--linha);border-radius:10px;background:#fff;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+[data-jogo=impostor] .rank li:has(.mais){display:grid;grid-template-columns:1fr auto 2em}[data-jogo=impostor] .rank .mais{color:var(--cinza);font-weight:600}[data-jogo=impostor] .rank .mais+b{text-align:right}
+[data-jogo=impostor] .telao .ordem li{font-size:1.2em}[data-jogo=impostor] .telao .opcoes{grid-template-columns:repeat(4,1fr)}[data-jogo=impostor] .telao .opcoes li{min-height:14vh}[data-jogo=impostor] .telao .votos{grid-template-columns:1fr 1fr}
+[data-jogo=impostor] .linha{grid-template-columns:1fr auto}
+[data-jogo=impostor] .telao .rank:has(li:nth-child(7)){columns:2;column-gap:4vw}[data-jogo=impostor] .telao .rank li{break-inside:avoid}[data-jogo=impostor] .telao .rank:has(li:nth-child(11)) li{padding:.25em 0}
+[data-jogo=impostor] .telao .votos:has(li:nth-child(7)){grid-template-columns:repeat(3,1fr)}
+[data-jogo=impostor] .telao .muitos{columns:3}[data-jogo=impostor] .telao .rank:has(li:nth-child(11)){columns:3}
+[data-jogo=impostor] .telao .votos:has(li:nth-child(10)){grid-template-columns:repeat(5,1fr);font-size:.8em}
+[data-jogo=impostor] .cresce .pe{position:sticky;bottom:0;padding-bottom:12px;margin-bottom:-12px;background:var(--fundo)}
+/* Voto muito espalhado no telão: só nome e contagem; quem votou em quem fica nos celulares. */
+[data-jogo=impostor] .telao .votos:has(li:nth-child(10)) li{grid-template-columns:1fr}[data-jogo=impostor] .telao .votos:has(li:nth-child(10)) small{display:none}
