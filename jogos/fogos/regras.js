@@ -70,7 +70,9 @@ export default {
   segue(S, agora) {
     const d = S.d; if (S.tela === 'combinado') { S.tela = 'jogo'; return abreVez(S, agora, d.vez); }
     if (S.tela !== 'jogo') return;
-    if (d.dicas < d.max) return fazDescarte(S, 0, agora, true);
+    // Sai a mais antiga que ninguém apontou. Se todas já foram apontadas, a mais antiga que o grupo não sabe ser um 5, que é único.
+    const mao = d.mao[d.vez], i = mao.findIndex(x => !x.sc && !x.sn), j = mao.findIndex(x => !(x.sn && x.n === 5));
+    if (d.dicas < d.max) return fazDescarte(S, i >= 0 ? i : Math.max(0, j), agora, true);
     // Com as dicas completas não se descarta: sai uma dica sobre a carta mais antiga de quem joga depois.
     const p = depois(d, d.vez); fazDica(S, p, 'n', d.mao[p][0].n, agora, true);
   },

@@ -55,7 +55,7 @@ export default {
       ${toca && d.gs.length > 1 ? '<p class="junta" role="status"></p>' : ''}
       ${juntos.length ? `<div class="itens ${d.gs.length > 12 ? 'cheio' : ''}">${juntos.map(item).join('')}</div>` : ''}
       ${sos.length ? `<p class="sub">Ninguém mais escreveu</p><div class="itens soltos ${d.gs.length > 12 ? 'cheio' : ''}">${sos.map(item).join('')}</div>` : ''}
-      ${toca ? `<p class="sub">Sua grade</p>${grade(h, d.grade)}<div class="pe fixo"><button type="button" class="separa" hidden>Separar</button>${h.botao(d.n < 3 ? 'Tudo certo, próxima' : 'Tudo certo, ver o placar', 'proxima', { id: d.id })}</div>` : ''}`;
+      ${toca ? `<p class="sub">Sua grade</p>${grade(h, d.grade)}<div class="pe fixo"><button type="button" class="separa" hidden>Separar</button>${h.botao(d.n < 3 ? 'Tudo certo, próxima' : 'Tudo certo, ver o placar', 'proxima', { id: d.id }, 'go', `id="certo" data-libera="${d.libera}"`)}</div>` : ''}`;
   },
   placar(v, h) {
     const d = v.d, ponto = id => v.jog.find(j => j.id === id)?.pontos ?? 0, l = [...d.somas].sort((a, b) => ponto(b.id) - ponto(a.id));
@@ -65,11 +65,15 @@ export default {
   },
   fim(v, h) {
     const top = Math.max(0, ...v.jog.filter(j => !j.fora).map(j => j.pontos)), g = v.jog.filter(j => !j.fora && j.pontos === top), n = Math.max(0, ...v.d.pares.map(p => p.n)), p = v.d.pares.filter(x => x.n === n);
-    return `<h1>${!top ? 'Ninguém pensou igual' : g.length > 1 ? 'Empate na ponta' : `${h.nome(g[0].id)} ganhou`}</h1>${h.ranking()}${n > 1 && p.length < 3 ? `<div class="cartao melhor"><small>Quem mais pensou igual</small>${p.map(x => `<b>${x.ids.map(h.nome).join(' e ')}</b>`).join('')}<span>${n} respostas que mais ninguém escreveu</span></div>` : ''}`;
+    const quem = g.map(j => h.nome(j.id)), todos = quem.length > 1 ? quem.slice(0, -1).join(', ') + ' e ' + quem.at(-1) : quem[0];
+    return `${!top ? '<h1>Ninguém pensou igual</h1>' : `<div class="venceu" style="--p:${h.cor(g[0].id)}"><h1>${todos} ${g.length > 1 ? 'empataram' : 'ganhou'}</h1><p>${pts(top)}</p></div>`}${h.ranking()}${n > 1 && p.length < 3 ? `<div class="cartao melhor"><small>Quem mais pensou igual</small>${p.map(x => `<b>${x.ids.map(h.nome).join(' e ')}</b>`).join('')}<span>${n} respostas que mais ninguém escreveu</span></div>` : ''}`;
   },
   liga(v, h, app) {
     clearTimeout(fim); const d = v.d;
     if (v.tela === 'mostrar' && d.gs[0].quem.length === 2 && d.gs[0].quem.includes(v.eu) && vibrou !== d.id + d.passo) { vibrou = d.id + d.passo; if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([60, 60, 120]); }
+    // "Tudo certo" abre depois de uns segundos, para o toque em "Próxima" não pular a conferência.
+    const certo = app.querySelector('#certo');
+    if (certo) { const txt = certo.textContent, abre = () => { const falta = certo.dataset.libera - h.agora() + 150; certo.disabled = falta > 0; certo.textContent = falta > 0 ? 'Confiram antes de seguir' : txt; if (falta > 0) fim = setTimeout(abre, falta); }; abre(); }
     if (app.querySelector('.junta')) return ligaJunta(d, h, app);
     const campo = app.querySelector('.campo'); if (campo) ligaEscreve(v, h, app, campo);
   },

@@ -3,7 +3,7 @@
 [data-jogo=fileira] .cena{display:flex;flex-direction:column;gap:12px;flex:1}
 [data-jogo=fileira] .cima{display:grid;gap:8px}[data-jogo=fileira] .cima h1{font-size:28px}[data-jogo=fileira] .cima p{line-height:1.3}
 [data-jogo=fileira] .baixo{display:grid;gap:8px;margin-top:auto}
-[data-jogo=fileira] .nota{padding:10px 12px;border-left:4px solid var(--j);background:#fff}
+[data-jogo=fileira] .recomeca{padding:10px 12px;border-left:4px solid var(--j);background:#fff}
 /* Uma bandeirinha: o número que vale em cima, o outro embaixo, na cor dele. */
 [data-jogo=fileira] .f{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding-top:5px;background:var(--c);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 8px),0 100%);color:var(--tinta);border-top:3px solid #0003}
 [data-jogo=fileira] .f b{font-size:27px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
@@ -31,6 +31,7 @@
 [data-jogo=fileira] .roda small{font-size:12px;white-space:nowrap}
 [data-jogo=fileira] main:not(.telao) .n5 li{padding-inline:0}[data-jogo=fileira] main:not(.telao) .n5 .nn{gap:5px;font-size:14px}[data-jogo=fileira] main:not(.telao) .n5 .nn i{gap:1px}[data-jogo=fileira] main:not(.telao) .n5 .nn svg{width:8px;height:10px}
 [data-jogo=fileira] :is(.n4,.n5) .so,[data-jogo=fileira] :is(.n4,.n5) .longo{display:none}[data-jogo=fileira] .n3 .so{display:none}
+[data-jogo=fileira] .legenda{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;line-height:1.3;color:var(--cinza)}[data-jogo=fileira] .legenda span{display:inline-flex;align-items:center;gap:4px}[data-jogo=fileira] .legenda svg{flex:none;width:11px;height:13px;fill:var(--cinza)}[data-jogo=fileira] .legenda .o{fill:#fff}
 /* Mesa. */
 [data-jogo=fileira] .mesa{display:grid;gap:6px;align-content:start;padding:10px;border-radius:12px;background:#efe9dc;min-height:150px}
 [data-jogo=fileira] .dono{font-size:16px}[data-jogo=fileira] .mesa .sub{color:#4d4a42}[data-jogo=fileira] .vazia{align-self:center}
@@ -46,7 +47,7 @@
 /* Celular baixo: tudo da vez cabe sem rolar. */
 @media(max-height:720px) and (orientation:portrait){
 [data-jogo=fileira] main:has(.cena){padding-block:4px 10px;gap:0}[data-jogo=fileira] .cena{gap:8px}[data-jogo=fileira] :is(.cima,.baixo,.acoes){gap:6px}
-[data-jogo=fileira] .cima h1{font-size:24px}[data-jogo=fileira] .cima p{font-size:16px;line-height:1.25}[data-jogo=fileira] .nota{padding:6px 10px}
+[data-jogo=fileira] .cima h1{font-size:24px}[data-jogo=fileira] .cima p{font-size:16px;line-height:1.25}[data-jogo=fileira] .recomeca{padding:6px 10px}
 [data-jogo=fileira] .mesa{padding:6px 10px;gap:3px;min-height:128px}[data-jogo=fileira] .mesa .sub{font-size:15px}
 [data-jogo=fileira] .grupo>*{height:58px}[data-jogo=fileira] .grupo.pode button .f{height:58px}[data-jogo=fileira] .grupo em{margin-top:2px;padding:1px 0}
 [data-jogo=fileira] .b{height:64px}[data-jogo=fileira] .mao{row-gap:5px}[data-jogo=fileira] .diz{min-height:42px;font-size:16px;line-height:1.25}[data-jogo=fileira] .acoes button{min-height:48px;padding-block:4px}
@@ -59,11 +60,11 @@
 [data-jogo=fileira] main:not(.telao) .cena{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px}
 [data-jogo=fileira] main:not(.telao) .cima{align-content:start;gap:5px}[data-jogo=fileira] main:not(.telao) .cima h1{font-size:22px}[data-jogo=fileira] main:not(.telao) .cima p{font-size:15px}
 [data-jogo=fileira] main:not(.telao) .mesa{min-height:0;padding:6px 10px;gap:4px}[data-jogo=fileira] main:not(.telao) .baixo{margin:0;align-content:start}[data-jogo=fileira] main:not(.telao) .diz{min-height:42px;font-size:16px}
-[data-jogo=fileira] main:not(.telao) .roda small{display:none}[data-jogo=fileira] main:not(.telao) .acoes button{min-height:46px}}
+[data-jogo=fileira] main:not(.telao) .roda small{display:none}[data-jogo=fileira] main:not(.telao) .acoes{gap:4px}[data-jogo=fileira] main:not(.telao) .acoes button{min-height:46px;padding-block:2px}}
 /* Telão. */
-[data-jogo=fileira] .telao .cima{gap:2.5vh}[data-jogo=fileira] .telao .cima h1{font-size:2em}[data-jogo=fileira] .telao .roda{gap:1vw;order:3}
+[data-jogo=fileira] .telao .cima{gap:1.4vh}[data-jogo=fileira] .telao .cima h1{font-size:1.7em}[data-jogo=fileira] .telao .legenda{order:4;font-size:.75em;gap:2vw}[data-jogo=fileira] .telao .legenda svg{width:.7em;height:.8em}[data-jogo=fileira] .telao .roda{gap:1vw;order:3}
 [data-jogo=fileira] .telao .roda li{padding:1vh .4vw;border-top-width:1.4vh}[data-jogo=fileira] .telao .roda li>b{font-size:.95em}[data-jogo=fileira] .telao .nn{font-size:1.1em;gap:1vw}[data-jogo=fileira] .telao .nn svg{width:.7em;height:.8em}[data-jogo=fileira] .telao .roda small{font-size:.65em}
 [data-jogo=fileira] .telao :is(.so){display:none}[data-jogo=fileira] .telao .longo{display:inline}
-[data-jogo=fileira] .telao .mesa{padding:3vh;min-height:41vh;justify-items:center;align-content:center;gap:2vh}[data-jogo=fileira] .telao .dono{font-size:1em}
-[data-jogo=fileira] .telao .grupo{gap:1vw;width:100%}[data-jogo=fileira] .telao .grupo>*{flex-basis:7vw;height:20vh}[data-jogo=fileira] .telao .f{padding-top:1.6vh}[data-jogo=fileira] .telao .f b{font-size:9vh}[data-jogo=fileira] .telao .f small{font-size:3vh;line-height:1.3;min-width:1.6em;border-radius:1em}
+[data-jogo=fileira] .telao .mesa{padding:1.6vh 3vh;min-height:46vh;justify-items:center;align-content:center;gap:1.4vh}[data-jogo=fileira] .telao .dono{font-size:1em}
+[data-jogo=fileira] .telao .grupo{gap:1vw;width:100%}[data-jogo=fileira] .telao .grupo>*{flex-basis:9vw;height:27vh}[data-jogo=fileira] .telao .f{padding-top:2.4vh}[data-jogo=fileira] .telao .f b{font-size:13vh}[data-jogo=fileira] .telao .f small{font-size:4vh;line-height:1.3;min-width:1.6em;border-radius:1em}
 [data-jogo=fileira] .telao .contas{font-size:1.2em}[data-jogo=fileira] .telao .contas thead th{font-size:.7em}[data-jogo=fileira] .telao .contas :is(td,th){padding:.25em .5em}

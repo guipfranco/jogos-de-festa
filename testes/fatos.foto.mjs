@@ -10,7 +10,7 @@ await comSala('fatos', ['Ana', 'Beto', 'Maria Fernanda S'], async ({ p, telao, b
   const nomes = ['Guilhermina Alve', 'Zé', 'Tia Cida', 'Wellington Gomes', 'Bia'], tk = []; for (const nome of nomes) tk.push((await post('entrar', { nome })).token);
   let V; const w = new WebSocket(`${base.replace('http', 'ws')}/api/salas/${cod}/ws`); w.onmessage = e => { if (e.data[0] === '{') V = JSON.parse(e.data); }; await new Promise(r => { w.onopen = r; });
   const id = n => V.jog.find(j => j.nome === n).id, dono = () => V.jog.find(j => j.id === V.d.vez)?.nome, cel = n => p[['Ana', 'Beto', 'Maria Fernanda S'].indexOf(n)];
-  await toca(p[0], 'Sem limite'); await toca(p[0], 'começar'); await tela(D, 'responder'); PACOTES.geral = completo; await dorme(200); await foto(D, '02-responder-360'); await foto(telao, '03-responder-telao'); await semRolar('responder');
+  await toca(p[0], 'Sem limite'); await p[0].getByRole('button', { name: '8', exact: true }).click(); await toca(p[0], 'começar'); await tela(D, 'responder'); PACOTES.geral = completo; await dorme(200); await foto(D, '02-responder-360'); await foto(telao, '03-responder-telao'); await semRolar('responder');
   // Aviso de número inválido, sem ir ao servidor.
   await D.fill('[name=v]', 'abc'); await toca(D, 'Responder'); await D.getByText('Escreva só o número').waitFor(); await foto(D, '04-invalido');
   const valor = i => String(Math.min(V.d.q.max, V.d.q.min + [3, 1, 6, 2, 9, 4, 4, 12][i] * Math.max(1, Math.floor(V.d.q.max / 150))));

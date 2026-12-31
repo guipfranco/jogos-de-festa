@@ -2,3 +2,4 @@ node_modules
 .wrangler
 fotos/
 .navegador.lock
+notas-locais.json

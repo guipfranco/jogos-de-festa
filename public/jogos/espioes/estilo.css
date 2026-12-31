@@ -5,7 +5,7 @@
 [data-jogo=espioes] .esp{flex:1;display:grid;grid-template-rows:auto auto 1fr;gap:10px}
 [data-jogo=espioes] .esp h1{font-size:26px}
 [data-jogo=espioes] :is(.cab,.acao){display:flex;flex-direction:column;gap:8px}
-[data-jogo=espioes] .palpites .pe{margin:0;padding:0;grid-template-columns:1fr 104px;gap:12px}[data-jogo=espioes] .palpites .pe button{padding-inline:8px}
+[data-jogo=espioes] .palpites .pe{margin:0;padding:0;grid-template-columns:1fr 104px;gap:12px}[data-jogo=espioes] .palpites .pe.so{grid-template-columns:1fr}[data-jogo=espioes] .palpites .pe button{padding-inline:8px}
 [data-jogo=espioes] .am{display:inline-block;width:1.05em;height:1.05em;border-radius:4px;vertical-align:-.16em;margin-right:.35em;border:1px solid var(--tinta);flex:none}
 [data-jogo=espioes] .am.l{background:var(--el)}[data-jogo=espioes] .am.b{background:var(--eb)}[data-jogo=espioes] .am.n{background:var(--n)}
 [data-jogo=espioes] .am.x{background:linear-gradient(45deg,transparent 43%,#fff 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#fff 43% 57%,transparent 57%),var(--x)}
@@ -38,14 +38,23 @@
 [data-jogo=espioes] .hist{display:grid;gap:4px;font-size:15px;color:var(--cinza)}
 [data-jogo=espioes] .sug{list-style:none;margin:0;padding:0;font-size:16px}
 /* Dar a dica */
-[data-jogo=espioes] form:has([name=voz]:checked) .pal{display:none}
-[data-jogo=espioes] .voz{display:flex;align-items:center;gap:10px;min-height:44px}[data-jogo=espioes] .voz input{width:24px;height:24px;min-height:0;accent-color:var(--j)}
-[data-jogo=espioes] fieldset{border:0;margin:0;padding:0}[data-jogo=espioes] legend{padding:0 0 6px}
-[data-jogo=espioes] .nums{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+[data-jogo=espioes] form:has([name=voz]:checked) .pal{visibility:hidden}
+[data-jogo=espioes] .diz{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}[data-jogo=espioes] .pal{min-height:46px;padding:6px 10px}
+[data-jogo=espioes] .voz{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px;line-height:1.15;max-width:132px}[data-jogo=espioes] .voz input{width:24px;height:24px;min-height:0;accent-color:var(--j)}
+[data-jogo=espioes] fieldset{border:0;margin:0;padding:0}[data-jogo=espioes] legend{padding:0 0 4px;font-size:15px}[data-jogo=espioes] form{gap:6px}
+[data-jogo=espioes] .nums{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+/* Em pé no celular, o formulário fica no pé da tela e a grade rola por trás. */
+@media(orientation:portrait){[data-jogo=espioes] .dou{display:flex;flex-direction:column}[data-jogo=espioes] .dou .acao{display:contents}
+ [data-jogo=espioes] .dou form{position:sticky;bottom:0;z-index:2;margin:auto -12px -20px;padding:8px 12px 10px;background:var(--fundo);border-top:2px solid var(--linha)}}
 [data-jogo=espioes] .nums label{position:relative;display:grid}[data-jogo=espioes] .nums label:last-child{grid-column:span 2}
 [data-jogo=espioes] .nums input{position:absolute;inset:0;min-height:0;height:100%;opacity:0;cursor:pointer}
-[data-jogo=espioes] .nums span{text-align:center;line-height:1.1;display:grid;place-items:center;min-height:46px;border:2px solid var(--linha);border-radius:8px;background:#fff;font-weight:700}
+[data-jogo=espioes] .nums span{text-align:center;line-height:1.1;display:grid;place-items:center;min-height:44px;border:2px solid var(--linha);border-radius:8px;background:#fff;font-weight:700}
 [data-jogo=espioes] .nums input:checked+span{background:var(--j);border-color:var(--j);color:#fff}[data-jogo=espioes] .nums input:focus-visible+span{outline:3px solid var(--j);outline-offset:2px}
+/* Palavra que acabou de abrir */
+[data-jogo=espioes] .momento{position:fixed;inset:0;margin:auto;z-index:8;pointer-events:none;display:grid;align-content:center;justify-items:center;gap:.2em;width:min(70vw,900px);height:44vh;border-radius:20px;border:10px solid var(--fundo);font-size:9vw;line-height:1.05;text-align:center;animation:espioes-cresce .25s both}
+[data-jogo=espioes] .momento span{font-size:.45em;font-weight:700}[data-jogo=espioes] .momento.l{background:var(--l);color:#fff}[data-jogo=espioes] .momento.b{background:var(--b);color:#1b1c20}[data-jogo=espioes] .momento.n{background:var(--n);color:#1b1c20}
+[data-jogo=espioes] .momento.x{background:var(--x);color:#fff;width:auto;height:auto;border:0;border-radius:0}[data-jogo=espioes] .momento.tv{font-size:7vw}[data-jogo=espioes] .momento.x.tv{font-size:10vw}
+@keyframes espioes-cresce{from{transform:scale(.3);opacity:0}}
 /* Times */
 [data-jogo=espioes] .times{display:flex;flex-direction:column;gap:12px}
 [data-jogo=espioes] .lados{display:grid;grid-template-columns:1fr 1fr;gap:8px}

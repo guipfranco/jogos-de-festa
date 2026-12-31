@@ -14,13 +14,16 @@ const ordem = d => d.pista.flat().filter(b => b < JEGUES).reverse(); // do prime
 const depois = (d, id) => d.ordem[(d.ordem.indexOf(id) + 1) % d.ordem.length];
 const anota = (d, x) => { d.reg.push(x); if (d.reg.length > ANOTA) d.reg.shift(); };
 
+// A partida tem umas 41 jogadas com qualquer mesa: com 6 ou mais, a vez é mais curta, para ninguém esperar tanto.
+const relogio = (S, agora) => prazo(S, agora, (S.cfg.tempo === 'auto' ? ativos(S).length >= 6 ? 30 : 60 : S.cfg.tempo) || null);
+
 function abreEtapa(S, agora) {
   const d = S.d; d.etapa++; d.dados = []; d.placas = []; d.fecha = null; d.bil = {}; d.ganho = {};
   d.fichas = Array.from({ length: JEGUES }, () => d.bodes ? [5, 3, 2, 2] : [5, 3, 2]);
   for (const id of d.ordem) { d.bil[id] = []; d.ganho[id] = { dados: 0, placa: 0 }; }
-  S.tela = 'corrida'; prazo(S, agora, S.cfg.tempo || null);
+  S.tela = 'corrida'; relogio(S, agora);
 }
-function passa(S, agora) { const d = S.d; d.vez = depois(d, d.vez); d.n++; prazo(S, agora, S.cfg.tempo || null); }
+function passa(S, agora) { const d = S.d; d.vez = depois(d, d.vez); d.n++; relogio(S, agora); }
 
 // Qual bode anda: o do dado, a não ser que só um carregue jegue (anda ele) ou que um esteja direto em cima do outro (anda o de cima).
 function qualBode(d, b) {
@@ -107,7 +110,7 @@ export default {
     for (const k of ['vence', 'perde']) d.final[k] = d.final[k].filter(x => x.j !== j.id);
     if (d.fecha) d.fecha.l = d.fecha.l.filter(x => x.j !== j.id);
     d.reg = d.reg.filter(x => x.j !== j.id && x.placa?.j !== j.id); anota(d, { o: 'saiu', nome: j.nome });
-    if (era) { d.vez = prox; d.n++; if (S.tela === 'corrida') prazo(S, agora, S.cfg.tempo || null); }
+    if (era) { d.vez = prox; d.n++; if (S.tela === 'corrida') relogio(S, agora); }
   },
   visao(S, j) {
     const d = S.d, eu = j && d.ordem.includes(j.id) ? j.id : null, quem = k => d.final[k].map(x => x.j);

@@ -1,5 +1,5 @@
 export default {
-  nome: 'Quanto de Você', resumo: 'Perguntas de número sobre a turma, e cada um acha o seu lugar na fila.', min: 4, max: 8, cor: '#0f766e', grupo: true,
+  nome: 'Fun Facts', minutos: 20, tv: false, facil: true, melhor: [5, 8], resumo: 'Perguntas de número sobre a turma, e cada um acha o seu lugar na fila.', min: 4, max: 8, cor: '#0f766e', grupo: true,
   como: [
     'Sai uma pergunta que se responde com um número sobre você. Cada um responde em segredo.',
     'Um por vez, cada pessoa põe a sua seta fechada na fila: maior em cima, menor embaixo. Não vale dar pista da resposta.',
@@ -8,7 +8,7 @@ export default {
   ],
   cfg: {
     pacotes: { rotulo: 'Pacotes', varios: true, padrao: ['geral'], opcoes: [['geral', 'Geral'], ['reveillon', 'Réveillon e verão'], ['praia', 'Praia'], ['saopaulo', 'São Paulo'], ['minas', 'Minas Gerais'], ['adulto', 'Só adultos (18+)']] },
-    rodadas: { rotulo: 'Perguntas', padrao: 8, opcoes: [[5, '5'], [8, '8'], [12, '12']] },
+    rodadas: { rotulo: 'Perguntas', padrao: 5, opcoes: [[5, '5'], [8, '8'], [12, '12']] },
     tempo: { rotulo: 'Tempo para responder e para colocar a seta', padrao: 60, opcoes: [[30, '30 s'], [60, '60 s'], [0, 'Sem limite']] },
   },
 };

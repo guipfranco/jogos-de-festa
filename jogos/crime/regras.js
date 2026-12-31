@@ -2,7 +2,7 @@ import info from '../../public/jogos/crime/info.js';
 import { ARMAS, CAUSA, LUGARES, PAINEIS, VESTIGIOS } from './conteudo.js';
 import { ativos, exige, mix, prazo, sorteia } from '../../nucleo.js';
 
-const RODADAS = 3, EXTRAS = 6, JOGANDO = ['pistas', 'troca', 'conversa'];
+const RODADAS = 3, EXTRAS = 6, FINAL = 60, JOGANDO = ['pistas', 'troca', 'conversa', 'final'];
 const ids = S => ativos(S).map(j => j.id);
 const mesa = S => ids(S).filter(id => id !== S.d.perito);
 // Quem ganha se a mesa acertar. A culpada e o cúmplice ficam de fora.
@@ -22,7 +22,7 @@ function distribui(S, agora) {
   d.dupla = extras ? [d.culpa, d.cumplice].sort((a, b) => a - b).map(id => S.jog.find(j => j.id === id).nome) : null;
   const a = sorteia(S, 'crime-a', ARMAS, n * l.length), v = sorteia(S, 'crime-v', VESTIGIOS, n * l.length);
   d.cartas = Object.fromEntries(mesa(S).map((id, i) => [id, { a: a.slice(i * n, i * n + n), v: v.slice(i * n, i * n + n) }]));
-  Object.assign(d, { esc: {}, sol: null, pis: [], fora: [], novo: null, rod: 1, acus: [], usou: [], pronto: [], vence: null, porque: null, alvo: null, assumiu: null });
+  Object.assign(d, { esc: {}, sol: null, pis: [], fora: [], novo: null, rod: 1, acus: [], usou: [], pronto: [], desistiu: [], vence: null, porque: null, alvo: null, assumiu: null });
   S.tela = 'papeis'; prazo(S, agora, null);
 }
 // Todos escolhem, para ninguém notar quem escolhe de verdade. Só vale a da culpada.
@@ -32,9 +32,11 @@ function investiga(S, agora) {
   d.pis = [CAUSA, sorteia(S, 'crime-l', LUGARES, 1)[0], ...sorteia(S, 'crime-p', PAINEIS, 4)].map((p, i) => ({ k: i, fixo: i < 2, t: p.t, o: p.o, m: null, r: 1 }));
   S.tela = 'pistas'; prazo(S, agora, null);
 }
-const conversa = (S, agora) => { S.d.pronto = []; S.d.novo = null; S.tela = 'conversa'; prazo(S, agora, S.cfg.tempo); };
+const conversa = (S, agora) => { S.d.pronto = []; S.d.novo = null; S.tela = 'conversa'; prazo(S, agora, S.cfg.tempo === 'pessoa' ? Math.max(120, 30 * mesa(S).length) : S.cfg.tempo); };
+// Acabou a última conversa: cada um acusa ou desiste. Sem isso, a pessoa culpada encerraria o caso, que é a vitória dela.
+const final = (S, agora) => { S.d.pronto = []; S.d.desistiu = []; S.tela = 'final'; prazo(S, agora, FINAL); };
 function proxima(S, agora) {
-  const d = S.d; if (d.rod >= RODADAS) return acaba(S, 1, 'rodadas', agora);
+  const d = S.d; if (d.rod >= RODADAS) return final(S, agora);
   d.rod++; d.pronto = [];
   // Painel novo com nome diferente dos que já passaram.
   const ja = [...d.pis, ...d.fora].map(p => p.t); let p; do p = sorteia(S, 'crime-p', PAINEIS, 1)[0]; while (ja.includes(p.t));
@@ -53,7 +55,9 @@ function confere(S, agora) {
   const d = S.d;
   if (S.tela === 'papeis') return mesa(S).every(id => d.esc[id]) && investiga(S, agora);
   if (JOGANDO.includes(S.tela) && doBem(S).every(id => d.usou.includes(id))) return acaba(S, 1, 'tentativas', agora);
-  if (S.tela === 'conversa' && d.pronto.length >= basta(S)) proxima(S, agora);
+  if (S.tela === 'conversa' && d.pronto.length >= basta(S)) return proxima(S, agora);
+  // Só conta quem investiga: o lado do crime não segura nem apressa o fim.
+  if (S.tela === 'final' && doBem(S).every(id => d.usou.includes(id) || d.desistiu.includes(id))) acaba(S, 1, 'rodadas', agora);
 }
 
 export default {
@@ -79,7 +83,7 @@ export default {
     },
     acusar(S, j, m, agora) {
       const d = S.d, n = S.cfg.cartas; exige(JOGANDO.includes(S.tela), 'Agora não dá para acusar.'); exige(j.id !== d.perito, 'O perito não acusa.');
-      exige(d.pis.some(p => p.m !== null), 'Espere a primeira pista.'); exige(!d.usou.includes(j.id), 'Você já usou sua tentativa.');
+      exige(d.pis.some(p => p.m !== null), 'Espere a primeira pista.'); exige(!d.usou.includes(j.id), 'Você já usou sua tentativa.'); exige(!d.desistiu?.includes(j.id), 'Você já desistiu.');
       exige(mesa(S).includes(m.quem), 'Escolha uma pessoa.'); exige(m.quem !== j.id, 'Você não pode se acusar.'); exige(inteiro(m.x, n) && inteiro(m.y, n), 'Escolha uma arma e um vestígio.');
       const certo = m.quem === d.culpa && m.x === d.sol.a && m.y === d.sol.v, c = d.cartas[m.quem];
       d.usou.push(j.id); d.acus.push({ de: j.id, em: m.quem, arma: c.a[m.x], vest: c.v[m.y], certo });
@@ -89,7 +93,12 @@ export default {
     },
     pronto(S, j, m, agora) {
       const d = S.d; exige(S.tela === 'conversa', 'O jogo já passou dessa etapa.'); exige(j.id !== d.perito, 'O perito só espera.');
-      d.pronto = d.pronto.includes(j.id) ? d.pronto.filter(x => x !== j.id) : [...d.pronto, j.id]; confere(S, agora);
+      // Vale uma vez só: um segundo toque sem querer não desfaz.
+      if (d.pronto.includes(j.id)) return; d.pronto.push(j.id); confere(S, agora);
+    },
+    desistir(S, j, m, agora) {
+      const d = S.d; exige(S.tela === 'final', 'Agora não é hora de desistir.'); exige(j.id !== d.perito, 'O perito só espera.'); exige(!d.usou.includes(j.id), 'Você já usou sua tentativa.');
+      if (d.desistiu.includes(j.id)) return; d.desistiu.push(j.id); confere(S, agora);
     },
     apontar(S, j, m, agora) {
       const d = S.d; exige(S.tela === 'testemunha', 'Agora não é hora de apontar.'); exige(j.id === (d.culpa ?? d.cumplice), 'Quem aponta é a pessoa culpada.');
@@ -99,12 +108,12 @@ export default {
   },
   segue(S, agora) {
     if (S.tela === 'perito') sorteado(S, agora); else if (S.tela === 'papeis') investiga(S, agora);
-    else if (S.tela === 'pistas' || S.tela === 'troca') conversa(S, agora); else if (S.tela === 'conversa') proxima(S, agora);
+    else if (S.tela === 'pistas' || S.tela === 'troca') conversa(S, agora); else if (S.tela === 'conversa') proxima(S, agora); else if (S.tela === 'final') acaba(S, 1, 'rodadas', agora);
     else if (S.tela === 'testemunha') acaba(S, 0, 'calou', agora);
   },
   saiu(S, j, agora) {
     const d = S.d, id = j.id; if (S.tela === 'perito') return;
-    delete d.cartas[id]; delete d.esc[id]; d.pronto = d.pronto.filter(x => x !== id); (d.nomes ??= {})[id] = j.nome;
+    delete d.cartas[id]; delete d.esc[id]; d.pronto = d.pronto.filter(x => x !== id); d.desistiu = (d.desistiu ?? []).filter(x => x !== id); (d.nomes ??= {})[id] = j.nome;
     if (id === d.perito) {
       if (S.tela === 'testemunha') return; // A solução já é pública: não precisa de outro.
       // Assume alguém que investiga, de preferência quem já gastou a tentativa. Sempre há: com cúmplice e testemunha, a sala mínima ainda tem um.
@@ -124,7 +133,7 @@ export default {
     const p = id === undefined ? null : papel(d, id), fim = S.tela === 'fim', sabe = ['perito', 'culpa', 'cumplice'].includes(p);
     const sol = d.sol && { quem: d.culpa, arma: d.sol.arma, vest: d.sol.vest };
     Object.assign(v, { n: d.n, rod: d.rod, de: RODADAS, cartas: d.cartas, pis: d.pis, saiu: d.fora, ult: d.ult ?? null, acus: d.acus, usou: d.usou, assumiu: d.assumiu, nomes: d.nomes ?? {},
-      escolheu: Object.keys(d.esc).map(Number), pronto: d.pronto, basta: basta(S),
+      escolheu: Object.keys(d.esc).map(Number), pronto: d.pronto, desistiu: d.desistiu ?? [], basta: basta(S),
       // Só para o próprio aparelho. Cúmplice e testemunha sabem dos outros desde o começo; a solução só existe depois da escolha.
       eu: p && { papel: p, sol: sabe ? sol : null, culpa: p === 'cumplice' ? d.culpa : null, cumplice: p === 'culpa' ? d.cumplice : null, dupla: p === 'testemunha' ? d.dupla : null, esc: d.esc[id] ?? null },
       novo: p === 'perito' ? d.novo : null });

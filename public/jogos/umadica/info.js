@@ -1,5 +1,5 @@
 export default {
-  nome: 'Uma Dica', resumo: 'Todo mundo dá uma dica de uma palavra. As repetidas somem.', min: 3, max: 10, cor: '#00695c', grupo: true,
+  nome: 'Just One', minutos: 20, tv: false, facil: true, melhor: [4, 7], resumo: 'Todo mundo dá uma dica de uma palavra. As repetidas somem.', min: 3, max: 10, cor: '#00695c', grupo: true,
   como: [
     'Em cada rodada uma pessoa adivinha. As outras veem a palavra e escrevem, em segredo, uma dica de uma palavra só.',
     'Dicas repetidas somem antes de quem adivinha ver. Fuja do óbvio.',

@@ -49,11 +49,11 @@ Padre surfando
 Dentista com medo do paciente
 Astronauta perdido na feira
 Pirata trabalhando no escritório
-Vampiro na fila do protetor solar
+Vampiro pedindo sopa de tomate
 Múmia sem papel higiênico
 Lobisomem no pet shop
 Fantasma com medo do escuro
-Bruxa com a vassoura no conserto
+Bruxa levando a vassoura ao mecânico
 Sereia comprando sapato
 Saci andando de patins
 Curupira perdido por seguir as próprias pegadas
@@ -78,12 +78,12 @@ Cavaleiro com armadura enferrujada na chuva
 Ninja tropeçando no tapete
 Detetive procurando os óculos que estão na cabeça
 Mágico que tirou um jacaré da cartola
-Palhaço no velório da bexiga
+Palhaço chorando por um balão estourado
 Malabarista jogando abacaxis
 Coxinha fazendo ginástica
 Brigadeiro gigante rolando ladeira abaixo
 Pão de queijo com asas
-Pastel com vento dentro voando
+Pastel de vento voando
 Feijoada servida numa piscina
 Melancia usando cinto
 Abacaxi no cabeleireiro
@@ -94,14 +94,14 @@ Milho com medo da panela
 Batata no sofá vendo televisão
 Cebola chorando ao cortar uma pessoa
 Espetinho de guarda-chuva
-Pizza com sabor de sapato
+Pizza de sapato
 Bolo de aniversário explodindo
 Sorvete derretendo de vergonha
 Jaca caindo na cabeça de alguém
 Coco com canudo e óculos de sol
 Macarrão enrolado no pescoço como cachecol
-Churrasqueira pegando a chuva inteira
-Brigadeiro roubado antes do parabéns
+Churrasco embaixo de chuva
+Alguém roubando brigadeiro antes do parabéns
 Café tão forte que levanta peso
 Panela de pressão decolando
 Pote de sorvete cheio de feijão

@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { sala } from './ajuda.js'; import { baralho } from '../jogos/fileira/regras.js'; import { grupo, jogadas, precisa, vence, vira } from '../public/jogos/fileira/grupos.js';
-const abre = (n, cfg) => { const x = sala('fileira', n, cfg); x.faz(1, 'comecar'); return x; };
+const cheia = { rodadas: 'todas' }, abre = (n, cfg) => { const x = sala('fileira', n, cfg); x.faz(1, 'comecar'); return x; };
 const dev = (x, id) => +x.S.jog.find(j => j.id === id).dev.slice(1), vez = x => dev(x, x.S.d.vez), pts = x => x.S.jog.map(j => j.pontos);
 const prontos = x => { for (const j of [...x.S.jog]) if (x.S.tela === 'virar') x.faz(+j.dev.slice(1), 'pronto', { k: x.S.d.k }); };
 const C = (...v) => v.map(a => [a, a === 1 ? 2 : 1]), g = (...v) => grupo(C(...v));
@@ -74,7 +74,7 @@ const sorteado = l => l[Math.random() * l.length | 0];
 test('mil partidas sorteadas: acabam, as contas fecham e a mão alheia não vaza', () => {
   const motivos = {}; let maior = 0, jog = 0;
   for (let t = 0; t < 1000; t++) {
-    const n = 2 + t % 4, x = abre(n), d = x.S.d, quer = Math.random(); let rodadas = 0, i = 0, soma = Array(n).fill(0);
+    const n = 2 + t % 4, x = abre(n, cheia), d = x.S.d, quer = Math.random(); let rodadas = 0, i = 0, soma = Array(n).fill(0);
     while (x.S.tela !== 'fim') {
       assert.ok(i++ < 5000, 'não acaba');
       if (x.S.tela === 'virar') { for (let q = 1; q <= n; q++) x.faz(q, 'pronto', { k: d.k, virada: Math.random() < .5 }); continue; }
@@ -109,10 +109,10 @@ test('tempo por vez joga sozinho e a rodada parada acaba', () => {
   // Dobradinha pela metade: o relógio baixa.
   const z = monta(3, [[7, 7, 1], [7, 2, 4], [1, 3, 5]]); baixa(z, 0, 1); pega(z, { dobra: true, vao: 0 }); const b = z.S.d.vez; z.faz(1, 'seguir'); assert.equal(z.S.d.dono, b); assert.equal(z.S.d.deve, false);
 });
-test('número de rodadas', () => { for (const [n, r, e] of [[2, 'todas', 2], [5, 'todas', 5], [5, 2, 2], [2, 1, 1]]) assert.equal(abre(n, { rodadas: r }).ve(0).d.total, e); });
+test('número de rodadas', () => { for (const [n, r, e] of [[2, 'normal', 2], [3, 'normal', 3], [4, 'normal', 2], [5, 'normal', 2], [2, 'todas', 2], [5, 'todas', 5], [5, 2, 2], [2, 1, 1]]) assert.equal(abre(n, { rodadas: r }).ve(0).d.total, e); for (const n of [2, 3, 4, 5]) assert.equal(abre(n).ve(0).d.total, n === 3 ? 3 : 2); });
 test('alguém sai: rodada sem valor, cartas novas, segue até o fim', () => {
   for (const n of [3, 4, 5]) for (const etapa of ['virar', 'vez', 'placar']) for (let q = 2; q <= n; q++) for (let r = 0; r < n; r++) {
-    const x = abre(n); while (x.S.d.rodada <= r || x.S.tela !== etapa) x.faz(1, 'seguir');
+    const x = abre(n, cheia); while (x.S.d.rodada <= r || x.S.tela !== etapa) x.faz(1, 'seguir');
     const antes = Object.fromEntries(x.S.jog.map(j => [j.id, j.pontos])), id = x.S.jog[q - 1].id; x.faz(1, 'tirar', { id });
     assert.ok(!x.S.d.ordem.includes(id) && x.S.d.comeca !== id || etapa === 'placar'); for (const j of x.S.jog) assert.equal(j.pontos, antes[j.id]);
     if (etapa !== 'placar') { assert.equal(x.S.tela, 'virar'); assert.match(x.ve(1).d.nota, /saiu/); assert.equal(x.S.d.p[x.S.jog[0].id].mao.length, [, , 11, 12, 11][n - 1]); }

@@ -16,7 +16,7 @@ O encanador olhou o seu cano e disse uma frase. Qual?|Conserto em cinco minutos|
 Um conselho da sua avó sobre a vida|Anoto num caderno|Finjo que não ouvi
 Você tem dez segundos de discurso num casamento. O que diz?|Todos choram de emoção|O casamento acaba ali
 Que barulho o seu carro está fazendo? Imite.|Quase novo|Desçam todos e corram
-O presente que você tirou no amigo secreto|Troco amanhã cedo|Durmo abraçado com ele
+O presente que você tirou no amigo-secreto|Troco amanhã cedo|Durmo abraçado com ele
 O que você achou no bolso de um casaco velho?|Lixo|Paro de trabalhar
 Você vai cozinhar para impressionar. Qual é o prato?|Pedimos uma pizza|Ganha estrela de guia
 Sua dança secreta quando ninguém está olhando. Mostre.|Só o pezinho|Quebra um móvel
@@ -105,20 +105,20 @@ O jeito de chegar numa festa onde você não conhece ninguém. Mostre.|Atrás da
 O que saiu no lugar do bolo quando abriram a caixa?|Quase igual|A festa foi evacuada
 `),
   reveillon: temas(`
-Sua promessa de Ano-Novo|Cumpro até dormindo|Nem com milagre
+Sua promessa de ano-novo|Cumpro até dormindo|Nem com milagre
 O que explodiu junto com os fogos?|Um balão|Aparece no mapa
 A simpatia que a sua tia mandou fazer à meia-noite|Comer uma uva|Precisa de advogado
 A pior coisa para acontecer às 23h59|Acabou o gelo|Volta o ano do começo
 O discurso do tio antes da ceia|Curto e bonito|Passamos a virada ouvindo
 O que o primo levou para a ceia comunitária?|Um saco de gelo|Banquete de rei
 A roupa que você escolheu para a virada|Pijama|Desce do helicóptero
-Como você conta de dez a zero? Faça uma parte.|Sussurrando|Acordo o outro lado do mundo
+Como você grita “feliz ano novo”? Mostre.|Sussurrando|Acordo o outro lado do mundo
 O que você jogou fora com o ano velho?|Um recibo|A casa inteira
 O estado do peru quando saiu do forno|Capa de revista|Reconhecido pela arcada
 Uma resolução para o seu vizinho cumprir|Um favorzinho|Mudar de planeta
 Que calor é esse? Descreva a sua noite de verão.|Dormi de coberta|Derreti com o colchão
 O que você faz com sete ondinhas e muita pressa?|Pulo com calma|A onda pede desculpas
-A mensagem de Ano-Novo que você mandou para o grupo errado|Feliz ano novo|Já estou sem emprego
+A mensagem de ano-novo que você mandou para o grupo errado|Feliz ano novo|Já estou sem emprego
 O que sobrou da ceia no dia 2?|Uma azeitona|Como até o Carnaval
 A previsão da vidente para o seu ano|Um ano comum|Ela devolve o dinheiro e chora
 O abraço da meia-noite. Mostre no ar.|Dois tapinhas|Quebra costela
@@ -132,7 +132,7 @@ O que a onda levou de você?|Um grão de areia|A dignidade e a sunga
 O que o vendedor da praia está oferecendo?|Milho de sempre|Compro três e volto amanhã
 O que você achou enterrado na areia?|Uma tampinha|Interditam a praia
 O tamanho do seu castelo de areia|Um montinho|Tem elevador
-A cor em que você ficou depois do sol|Igual ao inverno|Dou para ver do espaço
+A cor em que você ficou depois do sol|Igual ao inverno|Dá para me ver do espaço
 O que tinha no isopor do vizinho de guarda-sol?|Água morna|Peço para ser adotado
 O que o salva-vidas gritou para você?|Bom dia|Todo mundo olhou
 Um jeito de entrar na água gelada. Mostre.|Pontinha do dedo|Tubarão sai correndo
@@ -141,14 +141,14 @@ O bicho que mordeu o seu pé no mar|Um peixinho|Vira filme de terror
 O som que o vizinho de guarda-sol colocou. Cante um pedaço.|Canto junto|Vou para a montanha
 O que você esqueceu na viagem de seis horas até a praia?|Um chinelo|Uma pessoa
 Um jeito de tirar a areia do corpo|Uma chuveirada|Caminhão-pipa e reza
-O preço do pastel no quiosque|Pago sorrindo|Parcelo em doze vezes
+Sua reação ao preço do pastel no quiosque|Pago sorrindo|Parcelo em doze vezes
 A sua manobra na prancha|Fiquei deitado|O oceano aplaudiu
 O que a gaivota roubou?|Uma batatinha|O almoço da família toda
 O que você gritou no banana boat?|Uhu|Meu testamento
 Uma lenda da praia contada por um pescador|Pode ser verdade|O peixe pilotava o barco
 O jeito de segurar o guarda-sol no vento. Mostre.|Com dois dedos|Fui parar na África
 Como estava o banheiro do quiosque?|Moro lá|Prefiro o mar aberto
-Quantas pessoas couberam no apartamento da temporada?|Um quarto para cada um|Dormi dentro do armário
+Como coube todo mundo no apartamento da temporada?|Um quarto para cada um|Dormi dentro do armário
 `),
   saopaulo: temas(`
 O que atrasou o metrô hoje?|Um minutinho|Conto para os netos

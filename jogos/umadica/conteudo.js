@@ -6,7 +6,7 @@ const lista = t => t.trim().split(/\s*[|\n]\s*/);
 export const FACEIS = {
   geral: lista(`
 Capivara|Polvo|Jacaré|Galinha|Papagaio|Tartaruga|Elefante|Macaco|Cobra|Sapo|Pinguim|Girafa|Borboleta|Formiga|Tubarão|Vaca|Caranguejo|Morcego|Barata|Coruja
-Abelha|Cavalo|Leão|Baleia|Coelho|Camelo|Aranha|Dinossauro|Dragão|Pérola
+Abelha|Cavalo|Leão|Baleia|Coelho|Camelo|Aranha|Dinossauro|Dragão|Canguru
 Guarda-chuva|Óculos|Geladeira|Ventilador|Chinelo|Violão|Bicicleta|Espelho|Tesoura|Vassoura|Martelo|Relógio|Celular|Travesseiro|Mochila|Liquidificador|Chave|Escada|Piano|Batom
 Pipa|Elevador|Vela|Balão|Garrafa|Moeda|Coroa|Foguete|Avião|Navio|Trem|Semáforo|Bateria|Botão|Dado|Baralho|Anel|Gravata|Pijama|Meia
 Brigadeiro|Coxinha|Pizza|Sorvete|Pipoca|Churrasco|Melancia|Banana|Abacaxi|Macarrão|Hambúrguer|Café|Milho|Cebola|Pimenta|Açaí|Chiclete|Queijo|Chocolate|Limão

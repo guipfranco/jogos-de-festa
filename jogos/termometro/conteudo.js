@@ -27,15 +27,15 @@ export const PACOTES = {
   ['Relaxa', 'Estressa'], ['Dá para emprestar', 'Não empresto nem morto'], ['Pode chegar atrasado', 'Tem que chegar antes'], ['Vou de chinelo', 'Vou de roupa social'], ['Ruim de fazer sozinho', 'Melhor sozinho'],
   ['Aprende em um minuto', 'Leva a vida para aprender'], ['Medo bobo', 'Medo com razão'], ['Pouca coragem', 'Coragem demais'], ['Surpresa ruim', 'Surpresa boa'], ['Mania normal', 'Mania esquisita'],
   // Bem daqui
-  ['Dá para resolver com jeitinho', 'Não tem jeitinho que resolva'], ['Resolve com fita adesiva', 'Chama um profissional'], ['Fila que anda', 'Fila sem fim'], ['Festa caída', 'Festa de fechar a rua'], ['Pouca chance no amigo secreto', 'Todo mundo quer no amigo secreto'],
+  ['Dá para resolver com jeitinho', 'Não tem jeitinho que resolva'], ['Resolve com fita adesiva', 'Chama um profissional'], ['Fila que anda', 'Fila sem fim'], ['Festa caída', 'Festa de fechar a rua'], ['Pouca chance no amigo-secreto', 'Todo mundo quer no amigo-secreto'],
   ['Prato raro no almoço de domingo', 'Prato certo no almoço de domingo'], ['Grito baixinho', 'Grito de gol'], ['Fantasia ruim de Carnaval', 'Fantasia ótima de Carnaval'], ['Música ruim de karaokê', 'Música perfeita de karaokê'], ['Mensagem que pode esperar', 'Mensagem para responder já'],
   ['Áudio de dez segundos', 'Áudio de dez minutos'], ['Vergonha no grupo da família', 'Sucesso no grupo da família'], ['Vou a pé', 'Só vou de avião'], ['Chuvinha', 'Pé-d’água'], ['Pechincha', 'Assalto'],
-  ['Dá azar', 'Dá sorte'], ['Simpatia que não funciona', 'Simpatia que funciona'], ['Cura com chá', 'Só no hospital'], ['Promessa fácil de cumprir', 'Promessa de Ano-Novo'], ['Dá para levar na marmita', 'Nunca ponha na marmita'],
+  ['Dá azar', 'Dá sorte'], ['Simpatia que não funciona', 'Simpatia que funciona'], ['Cura com chá', 'Só no hospital'], ['Promessa fácil de cumprir', 'Promessa de ano-novo'], ['Dá para levar na marmita', 'Nunca ponha na marmita'],
   // Absurdas
   ['Ruim como chapéu', 'Bom como chapéu'], ['Perderia uma luta para um ganso', 'Ganharia de um ganso'], ['Ruim como arma contra zumbis', 'Ótimo contra zumbis'], ['Bicho péssimo como motorista', 'Bicho ótimo como motorista'], ['Inútil numa ilha deserta', 'Essencial numa ilha deserta'],
   ['Ruim para assustar ladrão', 'Ótimo para assustar ladrão'], ['Péssimo travesseiro', 'Ótimo travesseiro'], ['Bicho que guarda segredo', 'Bicho fofoqueiro'], ['Ruim se fosse gigante', 'Ótimo se fosse gigante'], ['Faria um ET ir embora', 'Faria um ET ficar'],
   ['Objeto sem personalidade', 'Objeto cheio de si'], ['Nome ruim de banda', 'Nome ótimo de banda'], ['Péssimo para jogar pela janela', 'Ótimo para jogar pela janela'], ['Fantasma camarada', 'Fantasma de mudar de casa'], ['Ruim para levar à Lua', 'Bom para levar à Lua'],
-  ['Bicho ruim de abraçar', 'Bicho bom de abraçar'], ['Não caberia numa geladeira', 'Mora na geladeira'], ['Dragão não comeria', 'Dragão repetiria o prato'], ['Péssima estátua na praça', 'Ótima estátua na praça'], ['Bicho ruim de dança', 'Bicho bom de dança'],
+  ['Bicho ruim de abraçar', 'Bicho bom de abraçar'], ['Nunca vai à geladeira', 'Mora na geladeira'], ['Dragão não comeria', 'Dragão repetiria o prato'], ['Péssima estátua na praça', 'Ótima estátua na praça'], ['Bicho ruim de dança', 'Bicho bom de dança'],
   ],
   reveillon: pares(`
 Promessa que morre em janeiro|Promessa que muda a vida
@@ -49,7 +49,7 @@ Calor de abrir a janela|Calor de dormir no chão
 Desejo pequeno|Desejo que nem gênio realiza
 Dá para fazer de ressaca|Impossível de ressaca
 Companhia ruim de estrada|Companhia ótima de estrada
-Começa em 1º de janeiro|Fica para o ano que vem
+Começo no dia 1º|Enrolo até dezembro
 Ruim para brindar|Ótimo para brindar
 Férias que cansam|Férias que descansam
 Assunto proibido na ceia|Assunto que salva a ceia
@@ -63,7 +63,7 @@ Sobremesa esquecida na mesa|Sobremesa que dá briga
 Chega duas horas antes da festa|Chega depois da virada
 Compra de fim de ano por impulso|Compra planejada o ano todo
 Previsão que nunca acontece|Previsão que sempre acontece
-Não cabe na mala|Primeira coisa que vai na mala
+Esqueço de pôr na mala|Primeira coisa que vai na mala
 Lugar vazio em janeiro|Lugar lotado em janeiro
 Gasto que esqueço logo|Gasto que pago até dezembro
 `),
@@ -81,10 +81,10 @@ Bicho do mar que dá medo|Bicho do mar que dá vontade de levar
 Programa de dia nublado|Programa de sol forte
 Praia para ficar sozinho|Praia para ver gente
 Não combina com chinelo|Nasceu de chinelo
-Castelo que a onda leva|Castelo que vira ponto turístico
+Some na primeira onda|Dura o verão inteiro
 Preço de mercadinho|Preço de quiosque na alta temporada
 Som ruim para ouvir na praia|Som perfeito para ouvir na praia
-Bronzeado discreto|Bronzeado de camarão
+Vai bem na sombra|Só presta no sol
 Seguro para criança|Só com salva-vidas do lado
 Ruim de vender na areia|Vende tudo antes do meio-dia
 Péssimo capitão de navio|Ótimo capitão de navio
@@ -98,7 +98,7 @@ Jogo fora se achar na areia|Guardo se achar na areia
 `),
   saopaulo: pares(`
 Perto para paulistano|Longe até para paulistano
-Trânsito de domingo|Trânsito de véspera de feriado
+Vale enfrentar trânsito|Não vale nem atravessar a rua
 Reunião que podia ser um e-mail|Reunião que valeu a pena
 Pressa de turista|Pressa de paulistano
 Heresia na pizza|Obrigatório na pizza
@@ -109,7 +109,7 @@ Barulho que nem noto|Barulho que me faz mudar de prédio
 Ruim num apartamento pequeno|Ótimo num apartamento pequeno
 Não vale nem fila de dois|Vale três horas de fila
 Coisa de cidade pequena|Coisa de cidade grande
-Tempo firme|Quatro estações num dia só
+Programa de dia de sol|Programa de dia de garoa
 Trabalho de sexta à tarde|Trabalho de segunda cedo
 Some na multidão|Para a Avenida Paulista
 Sanduíche magrinho|Sanduíche de mortadela do Mercadão
@@ -119,7 +119,7 @@ Vista para a parede|Vista de cartão-postal
 Pechincha da 25 de Março|Vitrine de loja de luxo
 Conversa curta de elevador|Conversa de atrasar o serviço
 Ruim às seis da tarde|Bom às seis da tarde
-Entrega em dez minutos|Entrega que esfria no caminho
+Péssimo de pedir por entrega|Ótimo de pedir por entrega
 Emprego moleza|Emprego que ninguém aguenta
 Bom só para visitar|Bom para morar a vida toda
 Atraso de cinco minutos|Atraso de culpar a marginal
@@ -127,7 +127,7 @@ Roupa ruim para a firma|Roupa certa para a firma
 `),
   minas: pares(`
 Fica ruim com queijo|Fica ótimo com queijo
-Logo ali|Logo ali, mas em Minas
+Dá para ir a pé|Melhor levar lanche para o caminho
 Café fraco|Café de levantar defunto
 Causo em que eu acredito|Causo de pescador
 Visita de médico|Visita que fica até a janta

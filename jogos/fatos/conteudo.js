@@ -82,7 +82,7 @@ Quanto custou o sapato mais caro que você já comprou? | R$ | 0-20000
 Quanto você acha justo pagar por um pastel de feira? | R$ | 0-100
 Quanto você acha justo pagar por uma pizza grande? | R$ | 0-300
 Até quanto você pagaria para ver o seu artista preferido de perto? | R$ | 0-20000
-Quanto você gasta num presente de amigo secreto da turma? | R$ | 0-2000
+Quanto você gasta num presente de amigo-secreto da turma? | R$ | 0-2000
 Até quanto você paga de entrada numa festa sem reclamar? | R$ | 0-1000
 Quanto dinheiro você precisaria achar na rua para sair contando para todo mundo? | R$ | 0-100000
 Por quanto você rasparia a cabeça hoje? | R$ | 0-1000000
@@ -100,7 +100,7 @@ Quantas flexões você faz agora, sem parar? | flexão/flexões | 0-200
 Quantos quilômetros você consegue correr sem parar? | km | 0-100 | 1
 Qual foi a maior distância que você já andou a pé num dia, em quilômetros? | km | 0-100 | 1
 Quantos andares de escada você sobe sem reclamar? | andar/andares | 0-60
-Quantas embaixadinhas é o seu recorde, no chute? | embaixadinha/embaixadinhas | 0-5000
+Qual é o seu recorde de embaixadinhas? | embaixadinha/embaixadinhas | 0-5000
 Quantos gols você já fez na vida, no chute, contando a escola? | gol/gols | 0-5000
 Quantas vezes você já foi a um estádio ver futebol? | vez/vezes | 0-1000
 Quantas camisas de time você tem? | camisa/camisas | 0-200
@@ -118,7 +118,7 @@ Quantas vezes você já andou de avião? | vez/vezes | 0-2000
 Quantas cidades você visitou neste último ano? | cidade/cidades | 0-100
 Quantos quilômetros tem da sua casa até onde você nasceu? | km | 0-20000
 Quantos minutos você leva de casa até o trabalho ou a escola? | minuto/minutos | 0-300
-Quantas malas você leva para uma semana de viagem? | mala/malas | 0-10
+Quantas peças de roupa você leva para uma semana de viagem? | peça/peças | 0-100
 Quantas mudas de roupa a mais você leva numa viagem, por garantia? | muda/mudas | 0-30
 Quantas fotos tem no seu celular, no chute? | foto/fotos | 0-200000
 Quantas fotos você tirou nesta última semana, no chute? | foto/fotos | 0-3000
@@ -165,13 +165,13 @@ Quantas ligações de número desconhecido você atendeu neste último mês? | l
 Quantos minutos durou a sua ligação mais longa, no chute? | minuto/minutos | 1-1000
 Quantos segundos de áudio você manda antes de ficar com vergonha? | segundo/segundos | 0-900
 Quantas vezes você apertou o botão soneca nesta última semana? | vez/vezes | 0-100
-Quantas vezes você pede para repetir antes de fingir que entendeu? | vez/vezes | 0-20
+Quantas vezes por dia você abre a geladeira sem querer nada? | vez/vezes | 0-50
 Quantas fantasias você já usou na vida? | fantasia/fantasias | 0-100
 Quantas quadrilhas de festa junina você já dançou? | quadrilha/quadrilhas | 0-60
 Quantas voltas no quarteirão você daria antes de pagar estacionamento? | volta/voltas | 0-30
-Quantas vezes você já fez prova para tirar carteira de motorista? | vez/vezes | 0-20
+Quantos quilômetros você andaria a pé para não pagar um táxi? | km | 0-50
 Quantas multas você já levou na vida, no chute? | multa/multas | 0-200
-Quantos anos você espera viver? | ano/anos | 40-150
+Até que idade você espera viver? | ano/anos | 40-150
 Quantos anos você diria que tem por dentro? | ano/anos | 0-120
 Quantos dias de férias seguidos você aguenta antes de enjoar? | dia/dias | 1-365
 Quantos dias você aguentaria sem ninguém numa ilha deserta? | dia/dias | 0-3650
@@ -210,24 +210,24 @@ De 0 a 100, quanto você levaria jeito para apresentar um programa de TV? | | 0-
 De 0 a 100, quanto você acha o caminho sem mapa? | | 0-100
 `),
   reveillon: lista(`
-Quantas uvas ou lentilhas você come na virada para dar sorte? | unidade/unidades | 0-200
+Quantas colheres de lentilha você come na virada? | colher/colheres | 0-50
 Quantas ondas você já pulou na vida em viradas de ano, no chute? | onda/ondas | 0-500
 Quantas viradas de ano você já passou na praia? | virada/viradas | 0-90
 Em quantas cidades diferentes você já passou a virada? | cidade/cidades | 1-60
 Quantas viradas de ano você já passou dormindo? | virada/viradas | 0-60
-Quantas promessas de ano novo você fez na última virada? | promessa/promessas | 0-50
+Quantas promessas de ano-novo você fez na última virada? | promessa/promessas | 0-50
 Quantas promessas do último ano novo você cumpriu? | promessa/promessas | 0-50
-Quantos dias costuma durar a sua promessa de ano novo? | dia/dias | 0-365
+Quantos dias costuma durar a sua promessa de ano-novo? | dia/dias | 0-365
 Quantas roupas brancas você tem no armário? | peça/peças | 0-100
 Quantas pessoas você abraça na virada, no chute? | pessoa/pessoas | 0-300
 Quantas mensagens de feliz ano novo você manda? | mensagem/mensagens | 0-500
 Até que hora da manhã já durou a sua virada? Meio-dia é 12. | | 0-24
-Quantos amigos secretos você já fez num fim de ano só? | amigo secreto/amigos secretos | 0-15
+De quantos amigos-secretos você já participou num fim de ano só? | amigo-secreto/amigos-secretos | 0-15
 Quantos quilos de comida sobram na sua casa depois das festas, no chute? | kg | 0-60 | 1
 Quantas rabanadas você come num fim de ano? | rabanada/rabanadas | 0-60
 Quanto você gastaria numa festa de virada com tudo incluído? | R$ | 0-20000
 De 0 a 100, quanto você gosta de fogos de artifício? | | 0-100
-De 0 a 100, quanto você confia em simpatia de ano novo? | | 0-100
+De 0 a 100, quanto você confia em simpatia de ano-novo? | | 0-100
 De 0 a 100, que nota você dá para o ano que está acabando? | | 0-100
 Quantos banhos você toma num dia de calor de 38 graus? | banho/banhos | 0-15
 `),
@@ -249,7 +249,7 @@ Quanto você acha aceitável pagar por cadeira e guarda-sol? | R$ | 0-500
 Quantos milhos e queijos coalhos você come num dia de praia? | unidade/unidades | 0-20
 Quantas vezes você passa protetor num dia de praia? | vez/vezes | 0-15
 Quantos dias depois da viagem você ainda acha areia na mala? | dia/dias | 0-365
-Quantas pessoas é o seu recorde numa casa de praia? | pessoa/pessoas | 0-80
+Qual é o seu recorde de gente dormindo na mesma casa de praia? | pessoa/pessoas | 0-80
 De 0 a 100, quanto você gosta de areia no pé? | | 0-100
 De 0 a 100, quanto você joga bem frescobol? | | 0-100
 `),
@@ -266,7 +266,7 @@ Quantos blocos de carnaval de São Paulo você já seguiu? | bloco/blocos | 0-20
 Quantas vezes você já comeu o sanduíche de mortadela do Mercadão? | vez/vezes | 0-100
 Quantas vezes você já se perdeu numa baldeação do metrô? | vez/vezes | 0-100
 Em quantos bairros de São Paulo você já morou ou dormiu? | bairro/bairros | 0-60
-Quanto você já pagou de estacionamento mais caro em São Paulo? | R$ | 0-500
+Qual foi o estacionamento mais caro que você já pagou em São Paulo? | R$ | 0-500
 Quantos minutos de fila você encara por um restaurante da moda em São Paulo? | minuto/minutos | 0-240
 Quantas vezes você já pegou as quatro estações do ano num dia só em São Paulo? | vez/vezes | 0-365
 Quantos passageiros de metrô você já xingou em pensamento num dia só? | pessoa/pessoas | 0-200
@@ -278,15 +278,15 @@ Quantas cidades de Minas Gerais você já visitou, no chute? | cidade/cidades | 
 Quantas cidades históricas de Minas você já conheceu? | cidade/cidades | 0-60
 Quantos pães de queijo você comeria num café da manhã em Minas? | pão de queijo/pães de queijo | 0-60
 Quantas vezes você já subiu ladeira em Ouro Preto? | vez/vezes | 0-1000
-Em quantas cachoeiras de Minas você já entrou? | cachoeira/cachoeiras | 0-200
+Quantos minutos dura uma despedida no portão em Minas? | minuto/minutos | 0-300
 Quantos doces de leite diferentes você já provou? | doce/doces | 0-200
-Quantas vezes você fala uai num dia normal? | vez/vezes | 0-300
-Quantas vezes você chama alguma coisa de trem num dia normal? | vez/vezes | 0-300
+Quantas vezes você fala “uai” num dia normal? | vez/vezes | 0-300
+Quantas vezes você chama alguma coisa de “trem” num dia normal? | vez/vezes | 0-300
 Quantos pedaços de queijo minas você come de uma vez? | pedaço/pedaços | 0-50
 Quanto você pagaria num queijo canastra inteiro? | R$ | 0-1000
 Quantas xícaras de café você aceita por educação numa visita em Minas? | xícara/xícaras | 0-20
 Quantas horas dura uma boa prosa na cozinha, para você? | hora/horas | 0-24 | 1
-Quantos quilômetros de verdade tem um logo ali de mineiro, para você? | km | 0-200 | 1
+Quantos quilômetros de verdade tem um “logo ali” de mineiro, para você? | km | 0-200 | 1
 Quantos amigos mineiros você tem, no chute? | amigo/amigos | 0-500
 Quantas vezes você já comeu feijão-tropeiro neste último ano? | vez/vezes | 0-365
 Quantas pingas de alambique diferentes você já provou? | pinga/pingas | 0-200
@@ -296,7 +296,7 @@ De 0 a 100, quanto você faz bem um sotaque mineiro? | | 0-100
   adulto: lista(`
 Quantas bocas você já beijou na vida, no chute? | boca/bocas | 0-3000
 Qual é o seu recorde de bocas beijadas numa noite só? | boca/bocas | 0-100
-Com quantos anos você deu o primeiro beijo de língua? | ano/anos | 5-60
+Com quantos anos você deu o primeiro beijo de língua? | ano/anos | 10-60
 Quantas pessoas desta roda você beijaria? | pessoa/pessoas | 0-7
 Quantas vezes você já se apaixonou de verdade? | vez/vezes | 0-60
 Quantos namoros sérios você já teve? | namoro/namoros | 0-30
@@ -314,7 +314,7 @@ Quantas vezes você já ficou sem roupa numa praia, rio ou piscina? | vez/vezes 
 Quantas vezes você já mandou uma foto ousada? | vez/vezes | 0-1000
 Quantos brinquedos de adulto tem na sua gaveta? | brinquedo/brinquedos | 0-60
 Em quantos lugares proibidos ou públicos você já deu uns amassos? | lugar/lugares | 0-200
-Quantos amigos de amigos seus você já pegou? | pessoa/pessoas | 0-100
+Quantos amigos dos seus amigos você já pegou? | pessoa/pessoas | 0-100
 De 0 a 100, quanto você leva jeito na paquera? | | 0-100
 De 0 a 100, quanto você beija bem? | | 0-100
 De 0 a 100, quanto ciúme você sente? | | 0-100

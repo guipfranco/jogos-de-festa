@@ -21,7 +21,7 @@ await comSala('fios', nomes, async ({ p, telao, sala, foto, toca, dorme }) => {
   const melhor = d => chances(d, d.vez).flatMap(o => d.pode.map(v => ({ ...o, v, p: (o.P[v] ?? 0) - 3 * (o.P.d ?? 0) }))).sort((a, b) => b.p - a.p);
   // Joga pela sala, sem tocar, até a condição.
   const anda = async (ate, max = 60) => { for (let i = 0; i < max && V[0].tela === 'vez'; i++) { const k = dono(); if (k < 4 && ate(V[k].d, k)) return k; if (k === 4) await seguir(); else { const d = V[k].d; if (d.so.length) await manda('/acao', { token: tok[k], a: 'sozinho', v: d.so[0] }); else { const b = melhor(d)[0]; await manda('/acao', { token: tok[k], a: 'ligar', f: b.f, i: [b.i], v: b.v }); } } await dorme(60); } return -1; };
-  let k = await anda(() => true); await tira(p[k], 'vez'); await tira(p[(k + 1) % 4], 'vez-espera'); await tira(telao, 'vez-telao');
+  let k = await anda(() => true); await tira(p[k], 'vez'); await p[k].locator('[data-x=quadro]').click(); await tira(p[k], 'vez-quadro'); await p[k].locator('[data-x=quadro]').click(); await tira(p[(k + 1) % 4], 'vez-espera'); await tira(telao, 'vez-telao');
   // Erra de propósito: um fio que certamente não é o número, nem o desencapado.
   const erra = async (k, n) => { const ruim = melhor(V[k].d).filter(o => !o.sei && !o.P.d && !(o.P[o.v] > 0)).at(-1); await p[k].locator(`.alguem[data-f="${ruim.f}"]`).click(); await p[k].locator(`[data-x=fio][data-i="${ruim.i}"]`).click(); await tira(p[k], n + '-fio'); await p[k].locator(`.nums [data-v="${ruim.v}"]`).click(); await tira(p[k], n + '-pronto'); await p[k].locator('.painel .go').click(); };
   await erra(k, 'aponta'); await dorme(200); await tira(p[k], 'errou'); await tira(telao, 'errou-telao');
@@ -43,6 +43,6 @@ await comSala('fios', nomes, async ({ p, telao, sala, foto, toca, dorme }) => {
   await host('lobby'); for (const j of V[0].jog.slice(2)) await host('tirar', { id: j.id }); await host('cfg', { k: 'missao', v: 8 }); await host('comecar'); await dorme(150); await tira(p[0], 'dupla-inicio'); await seguir(); await dorme(200);
   await tira(p[dono()], 'dupla'); await tira(p[1 - dono()], 'dupla-espera'); await tira(telao, 'dupla-telao');
   // A primeira missão, para ver a vitória.
-  await host('lobby'); await host('cfg', { k: 'missao', v: 1 }); await host('comecar'); await seguir(); await dorme(150); await anda(() => false); await dorme(1300); await tira(p[0], 'fim2-' + V[0].d.res);
+  await host('lobby'); await host('cfg', { k: 'missao', v: 1 }); await host('comecar'); await seguir(); await dorme(150); await anda(() => false); await dorme(1300); await tira(p[0], 'fim2-' + V[0].d.res); await tira(telao, 'fim2-telao');
 }, { largura: 360, altura: 640 });
 console.log('ok');

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { sala } from './ajuda.js'; import { normal, entrar } from '../nucleo.js'; import { PACOTES } from '../jogos/topten/conteudo.js';
+import { sala } from './ajuda.js'; import { normal, entrar } from '../nucleo.js'; import { PACOTES } from '../jogos/topten/conteudo.js'; import telas from '../public/jogos/topten/telas.js';
 const abre = (n, cfg) => { const x = sala('topten', n, { ordena: 'nao', ...cfg }); x.faz(1, 'comecar'); return x; };
 const ind = (x, id) => +x.S.jog.find(j => j.id === id).dev.slice(1), id = (x, i) => x.S.jog.find(j => j.dev === 'd' + i).id, chefe = x => ind(x, x.S.d.r.chefe), vivos = x => x.S.jog.map(j => ind(x, j.id));
 const tema = x => x.faz(chefe(x), 'tema', { k: x.S.d.r.k, i: 1 });
@@ -13,7 +13,7 @@ test('temas: 150 ou mais, sem repetir, curtos, três partes', () => {
   assert.equal(new Set(l.map(t => normal(t[0]))).size, l.length);
   for (const [p, ts] of Object.entries(PACOTES)) { assert.ok(ts.length >= 18, p); for (const t of ts) { assert.equal(t.length, 3, t[0]); assert.ok(t[0].length <= 80 && t[1].length <= 34 && t[2].length <= 38, String(t)); assert.notEqual(normal(t[1]), normal(t[2])); for (const s of t) assert.ok(s && s === s.trim() && /^[\p{Lu}“]/u.test(s) && !/["']|\.\.\.|\s{2}/.test(s), s); } }
 });
-test('partida inteira de 4 a 9: cinco rodadas, sem erro, vence com todas as vidas', () => {
+test('partida inteira de 4 a 9: cinco rodadas até 5 pessoas, três com 6 ou mais; sem erro, vence com todas as vidas', () => {
   for (let n = 4; n <= 9; n++) for (const ordena of ['nao', 'sim']) {
     const x = abre(n, { ordena }), chefes = []; let r = 0;
     while (x.S.tela !== 'fim') {
@@ -24,7 +24,7 @@ test('partida inteira de 4 a 9: cinco rodadas, sem erro, vence com todas as vida
       R.ordem.slice().forEach((q, i) => x.faz(i % 2 ? ind(x, q) : chefe(x), 'virar', { i }));
       assert.equal(x.ve(0).d.acabou, true); x.faz(r % n + 1, 'proxima', { k: R.k });
     }
-    assert.equal(r, 5); assert.equal(new Set(chefes).size, Math.min(5, n)); assert.deepEqual([x.ve(0).d.vidas, x.ve(0).d.max], [Math.min(8, n), Math.min(8, n)]); assert.equal(x.ve(0).d.feitas.length, 5);
+    const total = n >= 6 ? 3 : 5; assert.equal(r, total); assert.equal(new Set(chefes).size, Math.min(total, n)); assert.deepEqual([x.ve(0).d.vidas, x.ve(0).d.max], [Math.min(8, n), Math.min(8, n)]); assert.equal(x.ve(0).d.feitas.length, total);
   }
 });
 test('erro só conta contra o número anterior', () => {
@@ -36,7 +36,7 @@ test('acabaram as vidas: a partida para ali, mostra o resto e vai ao fim', () =>
   const d = x.ve(0).d; assert.deepEqual([d.vidas, d.acabou, d.abertos, Object.keys(d.nums).length], [0, true, 3, 4]); assert.throws(() => vira(x));
   x.faz(2, 'proxima', { k: d.k }); assert.equal(x.S.tela, 'fim'); assert.equal(x.ve(0).d.vidas, 0); assert.equal(x.ve(0).d.feitas.length, 2);
 });
-test('rodadas: três e uma volta', () => { for (const [rodadas, n] of [[3, 3], ['volta', 6]]) { const x = abre(6, { rodadas }), c = []; while (x.S.tela !== 'fim') { c.push(chefe(x)); tudo(x, [1, 2, 3, 4, 5]); x.faz(1, 'proxima', { k: x.S.d.r.k }); } assert.equal(c.length, n); assert.equal(new Set(c).size, n); } });
+test('rodadas: três, cinco e uma volta', () => { for (const [rodadas, n] of [[3, 3], [5, 5], ['volta', 6]]) { const x = abre(6, { rodadas }), c = []; while (x.S.tela !== 'fim') { c.push(chefe(x)); tudo(x, [1, 2, 3, 4, 5]); x.faz(1, 'proxima', { k: x.S.d.r.k }); } assert.equal(c.length, n); assert.equal(new Set(c).size, n); } });
 test('segredo em todas as etapas', () => {
   for (const ordena of ['nao', 'sim']) {
     const x = abre(5, { ordena }); entrar(x.S, 'd6', 'Chegou depois'); const c = chefe(x), R = () => x.S.d.r;
@@ -51,6 +51,18 @@ test('segredo em todas as etapas', () => {
     for (let a = 0; a < R().ordem.length; a++) { olha((d, k) => { assert.deepEqual(Object.keys(d.nums).map(Number).sort(), R().ordem.slice(0, a).sort()); assert.equal(d.meu, eu(k)); assert.equal('notas' in d, k === c); }); vira(x); }
     olha(d => assert.equal(Object.keys(d.nums).length, R().ordem.length)); assert.equal(x.ve(6).eu !== null && x.ve(6).fora, true); assert.throws(() => x.faz(6, 'proxima', { k: R().k }));
   }
+});
+test('a vez de falar acaba quando a pessoa fala; a de ordenar começa quando todos falaram', () => {
+  for (const ordena of ['nao', 'sim']) { const x = abre(5, { ordena }), c = chefe(x); tema(x); const q = x.S.d.r.quem.map(i => ind(x, i)); for (const i of q) { assert.equal(x.ve(i).d.vez, id(x, i)); assert.equal(x.ve(0).d.vez, undefined); x.faz(i, 'falei'); assert.equal(x.ve(i).d.vez, i === c && i === q.at(-1) ? id(x, c) : undefined); } assert.equal(x.ve(c).d.vez, id(x, c)); }
+});
+test('o número secreto só entra na tela por h.segredo, uma vez; o erro diz os dois números', () => {
+  const vistos = [], h = { esc: String, nome: i => 'P' + i, cor: () => '#000', gente: () => '', botao: t => t, plural: (n, a, b) => n + ' ' + (n === 1 ? a : b), segredo: t => { vistos.push(t); return ''; }, telao: false, assiste: false };
+  for (const ordena of ['nao', 'sim']) {
+    const x = abre(5, { ordena }), c = chefe(x); tema(x); for (const q of x.S.d.r.quem) x.S.d.r.nums[q] += 7000; const ve = i => { vistos.length = 0; const v = x.ve(i); return [telas[v.tela](v, h), v.d.meu]; };
+    const olha = () => { for (const i of vivos(x)) { const [t, meu] = ve(i); assert.doesNotMatch(t, /70\d\d/); assert.ok(vistos.length <= 1); if (vistos.length) assert.ok(vistos[0].includes(meu)); if (x.S.tela === 'falar' && meu) assert.equal(vistos.length, 1); } }; olha();
+    for (const q of x.S.d.r.quem) x.faz(ind(x, q), 'falei'); olha(); x.faz(c, 'ordenar'); olha(); for (const q of [...x.S.d.r.quem]) { x.faz(c, 'por', { id: q }); olha(); } assert.equal(ve(c)[1] !== undefined, ordena === 'sim'); assert.equal(vistos.length, ordena === 'sim' ? 1 : 0);
+  }
+  const x = abre(5); ate(x, [4, 2, 3, 1]); vira(x); assert.doesNotMatch(telas.revelar(x.ve(0), h), /Fora de ordem/); vira(x); assert.match(telas.revelar(x.ve(0), h), /titulo erro.*Fora de ordem: 2 depois de 4/s); vira(x); assert.doesNotMatch(telas.revelar(x.ve(0), h), /Fora de ordem/);
 });
 test('ordenar: pôr, tirar, mover; tudo conferido', () => {
   const x = abre(5), c = chefe(x); tema(x); x.faz(c, 'ordenar'); const [a, b, e, f] = x.S.d.r.quem, o = () => x.S.d.r.ordem;

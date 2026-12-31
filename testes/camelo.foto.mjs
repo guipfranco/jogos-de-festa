@@ -13,7 +13,7 @@ await comSala('camelo', nomes, async ({ p, telao, sala, foto, toca, dorme }) => 
   const V = [], tok = [], um = l => l[Math.floor(Math.random() * l.length)];
   for (const [k, q] of p.entries()) { tok[k] = await q.evaluate(() => localStorage.getItem(Object.keys(localStorage).find(c => c.startsWith('sala-')))); q.on('websocket', w => w.on('framereceived', f => { if (f.payload[0] === '{') V[k] = JSON.parse(f.payload); })); await q.reload(); await q.waitForSelector('.gente'); }
   const tira = async (q, n, t = 800) => { await dorme(t); const c = await confere(q, n); console.log(c); if (c.startsWith('PROBLEMA')) ruins.push(c); await foto(q, n); };
-  const inteira = async (q, n) => { await q.setViewportSize({ width: 360, height: 1300 }); await tira(q, n); await q.setViewportSize({ width: 360, height: 720 }); };
+  const inteira = async (q, n) => { await q.setViewportSize({ width: 360, height: 1300 }); await tira(q, n); await q.setViewportSize({ width: 360, height: 640 }); };
   const host = (a, m = {}) => manda('/acao', { token: tok[0], a, ...m }), dono = () => V[0].jog.findIndex(j => j.id === V[0].d.vez), age = (a, m = {}) => manda('/acao', { token: tok[dono()], a, k: V[0].d.k, ...m });
   // Joga pela sala, sem tocar: muita aposta, algum dado.
   const passo = async () => { const v = V[dono()]; if (V[0].tela === 'etapa') return host('continuar'); const d = v.d, b = [0, 1, 2, 3, 4].filter(x => d.fichas[x].length), c = [0, 1, 2, 3, 4].filter(x => ![...d.minhas.vence, ...d.minhas.perde].includes(x)), x = Math.random();
@@ -24,9 +24,9 @@ await comSala('camelo', nomes, async ({ p, telao, sala, foto, toca, dorme }) => 
   await q.locator('.cinco button').nth(1).click(); await tira(q, '03-aposta-etapa'); await toca(q, 'Apostar em'); await dorme(150);
   q = p[dono()]; await toca(q, 'Corrida toda'); await tira(q, '04-corrida'); await toca(q, 'Fica em último'); await q.locator('.cinco button').nth(4).click(); await tira(q, '04-corrida-escolhida'); await toca(q, 'Apostar que'); await dorme(150);
   q = p[dono()]; await toca(q, 'Pôr a placa'); await tira(q, '05-placa'); await toca(q, '−1'); await q.locator('button.casa').first().click(); await tira(q, '05-placa-escolhida'); await toca(q, 'Pôr a placa'); await dorme(150); await tira(telao, '05-telao');
-  await toca(p[dono()], 'Rolar'); await dorme(330); await foto(telao, '06-telao-andando'); await tira(p[1], '06-rolou');
+  await toca(p[dono()], 'Rolar'); await dorme(330); await foto(telao, '06-telao-andando'); await tira(p[1], '06-rolou'); if (await p[1].locator('.fato.novo').count() !== 1) throw Error('o dado não virou título'); await dorme(1800); if (await p[1].locator('.fato.novo').count() || await telao.locator('.fato.novo').count()) throw Error('o título do dado ficou'); await tira(telao, '06-telao-depois', 0);
   await anda((d, t) => t === 'etapa'); await tira(p[1], '07-etapa'); await inteira(p[1], '07-etapa-inteira'); await tira(telao, '07-telao'); await host('continuar'); await dorme(150);
-  await anda((d, t) => t === 'corrida' && d.etapa > 2 && d.placas.length); await inteira(p[2], '08-meio'); await tira(telao, '08-telao');
+  await anda((d, t) => t === 'corrida' && d.etapa > 1 && d.placas.length || t === 'etapa' && d.acabou); await inteira(p[2], '08-meio'); await tira(telao, '08-telao');
   await anda((d, t) => t === 'etapa' && d.acabou); await inteira(p[1], '09-chegada'); await tira(telao, '09-telao'); await toca(p[2], 'Abrir as apostas'); await dorme(300); await inteira(p[1], '10-fim'); await tira(telao, '10-telao');
   // Oito pessoas, com os bodes.
   await host('lobby'); for (const n of ['Guilhermina Rosa', 'Zé', 'Francisco Neto', 'Lu']) await manda('/entrar', { nome: n }).then(r => tok.push(r.token)); await host('cfg', { k: 'edicao', v: 'bodes' }); await host('comecar'); await dorme(150);
@@ -38,6 +38,6 @@ await comSala('camelo', nomes, async ({ p, telao, sala, foto, toca, dorme }) => 
   // Todo mundo aposta na corrida toda, até o fim.
   for (let i = 0; i < 400 && V[0].tela !== 'fim'; i++) { if (V[0].tela === 'etapa') { if (V[0].d.acabou) { await tira(telao, '15-telao-chegada'); await inteira(p[1], '15-chegada'); } await host('continuar'); } else if (i % 5 < 3) await age('corrida', { b: i % 7 % 5, em: um(['vence', 'perde']) }).catch(() => age('rolar')); else await age(i % 2 ? 'rolar' : 'etapa', { b: i % 5 }).catch(() => age('rolar')); await dorme(40); }
   await tira(telao, '16-telao-fim'); await inteira(p[1], '16-fim');
-}, { largura: 360, altura: 720 });
+}, { largura: 360, altura: 640 });
 if (ruins.length) throw Error(ruins.join('\n'));
 console.log('ok');

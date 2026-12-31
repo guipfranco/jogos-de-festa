@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { sala } from './ajuda.js'; import { entrar } from '../nucleo.js';
-import { MISSOES, ERROS } from '../public/jogos/fios/missoes.js';
+import { MISSOES, ERROS, limite } from '../public/jogos/fios/missoes.js';
 import { partida } from '../jogos/fios/simula.mjs';
 
 const comeca = (n, missao = 1, cfg = {}) => { const x = sala('fios', n, { missao, ...cfg }); x.faz(1, 'comecar'); return x; };
@@ -59,7 +59,7 @@ test('tempo: pista e vez andam sozinhas, com erro', () => {
 });
 test('distribuição: fileiras, erros e ferramentas conforme as pessoas; quem começa roda', () => {
   for (const [n, l] of [[2, 4], [3, 4], [4, 4], [5, 5]]) for (let m = 1; m <= 8; m++) {
-    const d = comeca(n, m).S.d, t = d.linhas.map(q => q.fios.length); assert.equal(t.length, l); assert.ok(Math.max(...t) - Math.min(...t) <= 1 && Math.max(...t) <= 14); assert.equal(d.limite, ERROS[n] + MISSOES[m].folga); assert.equal(d.ferr.length, m === 1 ? 0 : n);
+    const d = comeca(n, m).S.d, t = d.linhas.map(q => q.fios.length); assert.equal(t.length, l); assert.ok(Math.max(...t) - Math.min(...t) <= 1 && Math.max(...t) <= 14); assert.equal(d.limite, ERROS[n] + MISSOES[m].folga + (m === 7 ? [0, 0, 1, 2][n - 2] : m === 5 && n === 5 ? 1 : 0)); assert.equal(d.limite, limite(m, n)); assert.equal(d.ferr.length, m === 1 ? 0 : n);
     if (n === 3) assert.equal(d.linhas.filter(q => q.dono === d.comeca).length, 2); assert.equal(new Set(d.ferr.map(f => f.num)).size, d.ferr.length); assert.equal(d.esp.d.length, m === 8 ? 3 : MISSOES[m].d);
   }
   const x = comeca(4), vistos = [x.S.d.comeca]; for (let i = 0; i < 3; i++) { x.faz(1, 'lobby'); x.faz(1, 'comecar'); vistos.push(x.S.d.comeca); } assert.equal(new Set(vistos).size, 4);

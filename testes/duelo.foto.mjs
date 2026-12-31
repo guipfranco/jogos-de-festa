@@ -25,11 +25,13 @@ await comSala('duelo', ['Ana', 'Guilherme', 'Maria Aparecida', 'Zé'], async ({ 
     if (d < 3) { await tira(vota[0], `04-votar-${d}`); await tira(telao, `04-votar-${d}-telao`); const dono = p.find(q => !vota.includes(q)); await tira(dono, `04-votar-${d}-autor`); }
     await vota[0].locator('button.resp').nth(0).click(); await vota[0].getByText('Voto enviado').waitFor(); if (d === 1) await tira(vota[0], '05-votei');
     await vota[1].locator('button.resp').nth(d % 2 ? 0 : 1).click(); await ate('revelar');
-    if (d < 3) { await tira(p[0], `06-revelar-${d}`); await tira(p[3], `06-revelar-${d}-360`); await tira(telao, `06-revelar-${d}-telao`); }
+    // Três tempos: votos, vencedora, autores. O botão só aparece no fim.
+    if (d === 1) { await dorme(500); await foto(telao, '06-revelar-1-a-votos-telao'); if (await p[0].locator('.pe button').isVisible()) erros.push('botão antes da revelação acabar'); await dorme(1000); await foto(telao, '06-revelar-1-b-vencedora-telao'); }
+    if (d < 3) { await dorme(d === 1 ? 1500 : 3000); await tira(p[0], `06-revelar-${d}`); await tira(p[3], `06-revelar-${d}-360`); await tira(telao, `06-revelar-${d}-telao`); }
     await toca(p[1], d < 4 ? 'Próximo duelo' : 'Ver o placar'); await ate(d < 4 ? 'votar' : 'placar');
   }
   await tira(p[0], '07-placar'); await tira(telao, '07-placar-telao'); await toca(p[2], 'Ir para a final'); await ate('escrever'); await tira(p[0], '08-final-escrever');
-  await todosEscrevem(p); await ate('votar'); await tira(p[0], '09-final-votar'); for (const q of p) await q.locator('button.resp').first().click(); await ate('revelar'); await tira(p[0], '10-final-revelar'); await tira(telao, '10-final-revelar-telao');
+  await todosEscrevem(p); await ate('votar'); await tira(p[0], '09-final-votar'); for (const q of p) await q.locator('button.resp').first().click(); await ate('revelar'); await dorme(3000); await tira(p[0], '10-final-revelar'); await tira(telao, '10-final-revelar-telao');
   await toca(p[0], 'Ver quem ganhou'); await ate('fim'); await tira(p[0], '11-fim'); await tira(telao, '11-fim-telao');
   // 12 pessoas: as outras 8 respondem e votam sozinhas.
   const envia = (cam, m) => fetch(`${base}/api/salas/${cod}/${cam}`, { method: 'POST', body: JSON.stringify(m) }).then(r => r.json()), robos = [];
@@ -39,13 +41,16 @@ await comSala('duelo', ['Ana', 'Guilherme', 'Maria Aparecida', 'Zé'], async ({ 
       if (v.tela === 'escrever') for (const m of d.minhas ?? []) if (m.t == null) await uma('q' + m.q, { a: 'responder', q: m.q, t: resposta().slice(0, 57) + ' ' + v.eu });
       if (v.tela === 'votar' && d.posso && d.voto == null) { const l = d.lados.filter(l => l.k !== d.meu); await uma('p' + d.passo, { a: 'votar', passo: d.passo, k: l[Math.random() * Math.min(l.length, 3) | 0].k }); } });
   }
-  await toca(p[0], 'Jogar de novo'); await ate('escrever'); await todosEscrevem(p); await ate('votar'); await dorme(300);
+  await toca(p[0], 'Jogar de novo'); await ate('escrever');
+  // O texto da partida anterior não volta, nem depois de enviar a primeira frase.
+  for (const q of p) { const vazio = async () => { if (await q.locator('textarea').inputValue()) erros.push('veio texto da partida anterior'); }; await vazio(); await escreve(q); await vazio(); }
+  await todosEscrevem(p); await ate('votar'); await dorme(300);
   for (const q of p) if (await q.locator('button.resp').count()) await q.locator('button.resp').first().click();
-  await ate('revelar'); await tira(telao, '12-doze-revelar-telao'); await tira(p[0], '12-doze-revelar');
+  await ate('revelar'); await dorme(3000); await tira(telao, '12-doze-revelar-telao'); await tira(p[0], '12-doze-revelar');
   // Segue até a final pelo menu de quem criou a sala.
   for (let k = 0; k < 60 && !(await telao.getByText('Todo mundo com a mesma frase').count()); k++) { const t = await tela(); if (t === 'votar' || t === 'escrever') { await toca(p[0], 'Menu'); await toca(p[0], 'Seguir sem esperar'); } else await p[0].locator('.pe button').click().catch(() => {}); await dorme(60); }
   await dorme(150); await tira(telao, '13-doze-escrever-telao'); await todosEscrevem(p); await ate('votar'); await dorme(400);
-  await tira(telao, '14-doze-final-votar-telao'); await tira(p[3], '14-doze-final-votar-360'); for (const q of p) await q.locator('button.resp').first().click(); await ate('revelar'); await tira(telao, '15-doze-final-revelar-telao'); await tira(p[3], '15-doze-final-revelar-360');
+  await tira(telao, '14-doze-final-votar-telao'); await tira(p[3], '14-doze-final-votar-360'); for (const q of p) await q.locator('button.resp').first().click(); await ate('revelar'); await dorme(3000); await tira(telao, '15-doze-final-revelar-telao'); await tira(p[3], '15-doze-final-revelar-360'); await p[3].locator('summary').click(); await dorme(100); await tira(p[3], '15-doze-final-revelar-360-todas');
   robos.forEach(w => w.close());
 });
 console.log('ok');

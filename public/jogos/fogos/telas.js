@@ -13,11 +13,13 @@ const sim=c=>`<svg class="sim" viewBox="0 0 24 24" aria-hidden="true">${SIM[c]}<
 const fala=e=>e.tipo==='c'?`<span class="tom ${K[e.v]}">${sim(e.v)}${COR[e.v]}</span>`:`<span class="tom num">Número ${e.v}</span>`;
 const quais=p=>p.length===1?'carta '+p[0]:'cartas '+p.slice(0,-1).join(', ')+' e '+p.at(-1);
 const peca=(c,n)=>`<span class="tom ${K[c]}" aria-label="${n} ${COR[c]}">${sim(c)}${n}</span>`;
-const DICAS=n=>n===1?'dica':'dicas';
+const QUANTAS=[,'Há três 1 de cada cor.','Há dois 2 de cada cor.','Há dois 3 de cada cor.','Há dois 4 de cada cor.','Só há um 5 de cada cor. Se ele sair, a cor não se completa.'];
 
-function ceu(d){return`<div class="ceu" style="--q:${d.cores}">${d.soltos.map((n,c)=>{const l=d.descarte.filter(x=>x[0]===c).map(x=>x[1]).sort();
-  return`<div class="col ${K[c]}${n?'':' nada'}"><b aria-label="${COR[c]}: ${n||'nada solto'}">${sim(c)}<i>${n}</i></b><small aria-label="Descarte: ${l.join(', ')||'nada'}">${l.join(' ')||'&nbsp;'}</small></div>`}).join('')}<p>Em cima, até onde a cor subiu. Embaixo, o descarte.</p></div>`}
-const conta=d=>`<div class="conta"><span class="${d.dicas?'':'zero'}"><b>${d.dicas}</b> de ${d.max} dicas</span><span class="erros" aria-label="${d.erros} de ${d.tetoErros} erros">${Array.from({length:d.tetoErros},(_,i)=>`<i class="${i<d.erros?'foi':''}">×</i>`).join('')} erros</span><span><b>${d.baralho}</b> no baralho</span></div>`;
+// Na TV, cada cor é uma coluna que sobe até o 5.
+const torre=n=>`<span class="torre" aria-hidden="true">${[5,4,3,2,1].map(k=>`<s class="${k<=n?'foi':''}">${k}</s>`).join('')}</span>`;
+function ceu(d,tv){return`<div class="ceu" style="--q:${d.cores}">${d.soltos.map((n,c)=>{const l=d.descarte.filter(x=>x[0]===c).map(x=>x[1]).sort();
+  return`<div class="col ${K[c]}${n?'':' nada'}"><b aria-label="${COR[c]}: ${n||'nada solto'}">${sim(c)}<i>${n}</i></b>${tv?torre(n):''}<small aria-label="Descarte: ${l.join(', ')||'nada'}">${l.join(' ')||'&nbsp;'}</small></div>`}).join('')}${tv?d.soltos.some(Boolean)||d.descarte.length?'':'<p>Cada cor tem 1 1 1 2 2 3 3 4 4 5. Embaixo dela aparece o descarte.</p>':'<p>Embaixo, o descarte. Cada cor tem 1 1 1 2 2 3 3 4 4 5.</p>'}</div>`}
+const conta=d=>`<div class="conta"><span class="${d.dicas?'':'zero'}"><b>${d.dicas}</b> de ${d.max} dicas</span><span class="erros" aria-label="${d.erros} de ${d.tetoErros} erros">${Array.from({length:d.tetoErros},(_,i)=>`<i class="${i<d.erros?'foi':''}">${sim(1)}</i>`).join('')} erros</span><span><b>${d.baralho}</b> no baralho</span></div>`;
 
 function lance(e,v,h){
  const eu=!h.telao&&v.eu,q=e.j===eu?'Você':h.nome(e.j);
@@ -56,18 +58,21 @@ function minha(v,h){const d=v.d,rec=d.recebidas.at(-1);
 function detalhe(v,h){const d=v.d,i=d.minha.findIndex(x=>x.id===S.carta);if(i<0)return'';const x=d.minha[i],vez=d.vez===v.eu;
  const cs=d.soltos.map((_,c)=>c).filter(c=>x.c!=null?c===x.c:!x.nc.includes(c)),ns=x.n!=null?[x.n]:N.filter(n=>!x.nn.includes(n));
  return`<div class="cartao detalhe"><h2>Carta ${i+1}</h2>${cs.length===d.cores&&ns.length===5?'<p>Ninguém deu dica sobre ela ainda.</p>':`<p>${cs.length===d.cores?'Pode ser de qualquer cor':(cs.length>1?'Pode ser ':'É ')+cs.map(c=>`<span class="tom ${K[c]}">${sim(c)}${COR[c]}</span>`).join(' ')}</p><p>${ns.length===5?'Pode ser qualquer número':(ns.length>1?'Número ':'É o ')+(ns.length>1?ns.slice(0,-1).join(', ')+' ou ':'')+ns.at(-1)}</p>`}
- ${vez?`<div class="dois">${h.botao('Soltar','soltar',{c:x.id,k:d.k})}${h.botao('Descartar','descartar',{c:x.id,k:d.k},'',d.dicas>=d.max?'disabled':'')}</div>${d.dicas>=d.max?'<p class="sub">As dicas estão completas: agora não dá para descartar.</p>':''}`:''}
+ ${x.n!=null?`<p class="sub">${QUANTAS[x.n]}</p>`:''}
+ ${vez?`<div class="dois">${h.botao(`Soltar a carta ${i+1}`,'soltar',{c:x.id,k:d.k})}${h.botao(`Descartar a carta ${i+1}`,'descartar',{c:x.id,k:d.k},'',d.dicas>=d.max?'disabled':'')}</div>${d.dicas>=d.max?'<p class="sub">As dicas estão completas: agora não dá para descartar.</p>':''}`:''}
  <button class="link" data-s="volta">Fechar</button></div>`}
 
 function corpo(v,h){const d=v.d,vez=d.vez===v.eu;if(S.k!==d.k){const c=S.carta;limpa(d.k);if(d.minha.some(x=>x.id===c))S.carta=c}
  if(S.para&&!d.maos.some(m=>m.id===S.para))S.para=null;
  const cab=vez?`<h1>Sua vez</h1><p>${S.para?'Escolha uma cor ou um número. A dica aponta todas que combinam.':d.dicas?'Toque numa pessoa para dar uma dica, ou numa carta sua para soltar'+(d.dicas<d.max?' ou descartar':'')+'.':'Acabaram as dicas. Toque numa carta sua para descartar ou soltar.'}</p>`:`<h1>Vez de ${h.nome(d.vez)}</h1>`;
  const e=d.reg.at(-1),dando=vez&&S.para;
- return`${ceu(d)}${conta(d)}${ultima(d)}<div class="agora ${vez?'eu':''}">${cab}${e&&!(e.o==='dica'&&e.p===v.eu)?`<p class="lance">${lance(e,v,h)}</p>`:''}</div>
+ return`${ceu(d)}${conta(d)}${ultima(d)}<div class="agora ${vez?'eu':''}">${cab}${e&&!(e.o==='dica'&&e.p===v.eu)?`<p class="lance${e.o==='solta'?' forte':''}">${lance(e,v,h)}</p>`:''}</div>
  ${dando?darDica(v,h):pessoas(v,h,vez&&d.dicas>0)+minha(v,h)+detalhe(v,h)+(d.reg.length>1?`<section><h2>Últimas jogadas</h2>${jogadas(v,h,8)}</section>`:'')}`}
 
 const giro=(l,id)=>{const i=l.indexOf(id);return[...l.slice(i),...l.slice(0,i)]};
-const publico=(v,h)=>{const d=v.d;return`<div class="fogos pub">${ceu(d)}${conta(d)}${ultima(d)}<div class="duas"><div><h1>Vez de ${h.nome(d.vez)}</h1><p class="sub">${d.finais?'':`Depois: ${giro(d.ordem,d.vez).slice(1).map(h.nome).join(', ')}`}</p></div>${jogadas(v,h,h.telao?4:8)}</div></div>`};
+const publico=(v,h)=>{const d=v.d;return`<div class="fogos pub" data-k="${d.k}">${ceu(d,h.telao)}${conta(d)}${ultima(d)}<div class="duas"><div><h1>Vez de ${h.nome(d.vez)}</h1><p class="sub">${d.finais?'':`Depois: ${giro(d.ordem,d.vez).slice(1).map(h.nome).join(', ')}`}</p></div>${jogadas(v,h,h.telao?3:8)}</div></div>`};
+// Na TV, a carta solta enche a tela por um instante. Sem animação, fica parada o mesmo tempo.
+function estouro(e){const el=document.createElement('div');el.className=`estouro ${K[e.c]}${e.deu?'':' errou'}`;el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${e.deu?traco(raios(16,5.5,11.5),.8)+traco(raios(16,4,4.8),.8):traco('M4 4L20 20M20 4L4 20',2)}</svg><b>${sim(e.c)}${e.n}</b><span>${e.deu?COR[e.c]+' subiu':'Não encaixou'}</span>`;return el}
 
 const FRASE=(p,perdeu)=>perdeu?'O terceiro erro acendeu a caixa inteira':p===1?'Perfeito. O céu inteiro é de vocês':p>=.84?'Vai ter gente filmando até o fim':p>=.64?'A praia inteira aplaudiu':p>=.44?'Bonito. Ninguém foi embora antes':p>=.24?'Uns estouros aqui, outros ali':'Choveu na virada';
 // Queima do final: um estouro por ponto, com o desenho e a cor de cada um. Posições fixas, para não pular a cada desenho.
@@ -78,13 +83,13 @@ export default{
   <p>${v.eu===v.d.vez&&!h.telao?'Você começa':h.nome(v.d.vez)+' começa'}. Depois: ${v.d.ordem.slice(1).map(h.nome).join(', ')}.</p>
   ${h.telao||h.assiste?'<p class="sub">Qualquer pessoa pode começar.</p>':`<div class="pe">${h.botao('Combinado, começar','valendo')}</div>`}</div>`,
  jogo:(v,h)=>v.d.minha&&!h.telao&&!h.assiste?`<div class="fogos" id="fogos" data-k="${v.d.k}">${corpo(v,h)}</div>`:publico(v,h),
- fim(v,h){const d=v.d;return`<div class="fogos fimdejogo"><div class="noite">${d.perdeu?'':`<div class="queima" aria-hidden="true">${queima(d)}</div>`}<div class="nota"><strong>${d.pontos}</strong><span>de ${d.cores*5} pontos</span></div></div><h1>${FRASE(d.pontos/(d.cores*5),d.perdeu)}</h1>${d.perdeu?'<p>A queima acabou antes da hora. Isso é o que já tinha subido.</p>':''}
+ fim(v,h){const d=v.d,e=d.reg.at(-1);return`<div class="fogos fimdejogo"><div class="noite">${d.perdeu?'':`<div class="queima" aria-hidden="true">${queima(d)}</div>`}<div class="valeu"><strong>${d.pontos}</strong><span>de ${d.cores*5} pontos</span></div></div><h1>${FRASE(d.pontos/(d.cores*5),d.perdeu)}</h1>${e?`<p class="lance forte">${d.perdeu?'':'Última jogada: '}${lance(e,v,h)}</p>`:''}${d.perdeu?'<p>A queima acabou antes da hora. Isso é o que já tinha subido.</p>':d.finais&&d.pontos<d.cores*5?'<p>O baralho acabou e todos jogaram a última vez.</p>':''}
   <ul class="notas" style="--q:${d.cores}">${d.soltos.map((n,c)=>`<li class="${K[c]}" aria-label="${COR[c]}: ${n}">${sim(c)}<b>${n}</b></li>`).join('')}</ul></div>`},
  liga(v,h,app){
-  const r=app.querySelector('#fogos');if(!r){ult=null;return}
-  const d=v.d,chave=v.cod+d.k;
-  // A etapa não muda entre uma vez e outra, então o aviso de "sua vez" e de "chegou dica" sai daqui.
-  if(ult&&ult!==chave&&(d.vez===v.eu||d.reg.at(-1)?.p===v.eu)){navigator.vibrate?.(80);if(d.vez===v.eu)scrollTo(0,0)}ult=chave;
+  const r=app.querySelector('#fogos'),d=v.d,chave=v.cod+d.k,nova=ult&&ult!==chave,e=d.reg.at(-1);ult=v.tela==='jogo'?chave:null;
+  if(!r){const t=app.querySelector('.pub');if(t&&h.telao&&nova&&e?.o==='solta'&&e.k===d.k-1){const x=estouro(e);t.append(x);setTimeout(()=>x.remove(),1500)}return}
+  // "Sua vez" quem avisa é a base; daqui sai só o aviso de que chegou dica.
+  if(nova){if(d.vez===v.eu)scrollTo(0,0);else if(e?.o==='dica'&&e.p===v.eu)navigator.vibrate?.(80)}
   r.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=b.dataset.s,val=+b.dataset.v;
    if(s==='para')S={k:d.k,para:val};else if(s==='carta')S={k:d.k,carta:S.carta===val?null:val};else if(s==='dica'){S.tipo=b.dataset.t;S.v=val}else limpa(d.k);
    const foco=b.dataset.foco;r.innerHTML=corpo(v,h);r.querySelector(`[data-foco="${foco}"]`)?.focus({preventScroll:true});

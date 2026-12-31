@@ -4,10 +4,16 @@
 [data-jogo=lorota] .dobro{color:var(--j);font-weight:700}
 [data-jogo=lorota] .sub .dobro{margin-left:8px}
 [data-jogo=lorota] .ops{display:grid;gap:8px;list-style:none;margin:0;padding:0}
-[data-jogo=lorota] .ops button{font-size:19px}
-[data-jogo=lorota] .ops button small{color:inherit;font-weight:400}
+[data-jogo=lorota] .marca label{position:relative;display:grid}[data-jogo=lorota] .marca input{position:absolute;inset:0;min-height:0;height:100%;margin:0;opacity:0;cursor:pointer}
+[data-jogo=lorota] .marca span{display:block;align-content:center;min-height:54px;padding:8px 14px;border:2px solid var(--j);border-radius:10px;background:#fff;color:var(--j);font-size:19px;font-weight:700;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+[data-jogo=lorota] .marca :checked+span{background:var(--j);color:#fff}[data-jogo=lorota] .marca :disabled+span{background:#e4e6e9;border-color:transparent;color:var(--cinza)}[data-jogo=lorota] .marca :focus-visible+span{outline:3px solid var(--j);outline-offset:3px}
+[data-jogo=lorota] .marca small{color:inherit;font-weight:400}
+[data-jogo=lorota] .ideia{border-width:2px;border-style:dashed;padding:14px}
+/* Revelação em dois tempos: primeiro a frase e quem caiu, depois o carimbo de quem inventou. */
+[data-jogo=lorota] .depois{animation:lorota-depois .25s 1.5s both}@keyframes lorota-depois{from{visibility:hidden;opacity:0;transform:scale(1.25)}to{visibility:visible;opacity:1;transform:none}}
+[data-jogo=lorota] .carimbo{justify-self:start;padding:6px 14px;border:4px solid var(--j);border-radius:8px;color:var(--j);background:#fff;transform:rotate(-2deg)}
+[data-jogo=lorota] .verdade{background:var(--j);color:#fff}[data-jogo=lorota] .verdade mark{background:#fff;color:var(--j)}
 [data-jogo=lorota] .ops.muitas{gap:6px}
-[data-jogo=lorota] .ops.muitas button{min-height:46px;padding:4px 12px;font-size:18px}
 [data-jogo=lorota] .ops li{border:2px solid var(--linha);border-radius:10px;background:#fff;padding:.4em .7em;font-weight:700;overflow-wrap:anywhere}
 [data-jogo=lorota] .cartao h1{font-size:30px}
 [data-jogo=lorota] .autoria{display:grid;gap:4px}
@@ -24,7 +30,7 @@
 [data-jogo=lorota] .telao .resto{font-size:.85em}
 /* Dez pessoas: cabe sem rolar no telão, e quase sempre no celular. */
 [data-jogo=lorota] main:not(.telao) .ops.muitas{grid-template-columns:1fr 1fr}
-[data-jogo=lorota] main:not(.telao) .ops.muitas button{min-height:54px;padding:4px 8px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+[data-jogo=lorota] main:not(.telao) .ops.muitas span{min-height:54px;padding:4px 8px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 [data-jogo=lorota] main:not(.telao) .pe{position:sticky;bottom:0;padding:8px 0 12px;background:var(--fundo)}
 [data-jogo=lorota] .telao{gap:2vh}
 [data-jogo=lorota] .telao:has(.muitas) .frase,[data-jogo=lorota] .telao .verdade .frase{font-size:1.25em}
@@ -35,8 +41,9 @@
 [data-jogo=lorota] .telao .rank li{break-inside:avoid}
 [data-jogo=lorota] .telao .rank li{padding:.22em 0}
 [data-jogo=lorota] .telao:has(.rank) h1{font-size:1.6em}
-[data-jogo=lorota] .telao .rank~.cartao{padding:.5em .8em}
-[data-jogo=lorota] .telao .rank~.cartao .frase{font-size:1.1em}
+[data-jogo=lorota] .telao .cartao:has(~.rank){padding:.4em .8em;gap:.2em}
+[data-jogo=lorota] .telao .cartao:has(~.rank) .frase{font-size:1em}
+[data-jogo=lorota] .telao .venceu{padding:1.6vh 3vw;display:flex;justify-content:space-between;align-items:baseline}[data-jogo=lorota] .telao .venceu h1{font-size:2em}
 [data-jogo=lorota] .telao .verdade{padding:.5em .8em}
 [data-jogo=lorota] .telao h2 small{font-size:.65em;font-weight:400;margin-left:.6em}
-[data-jogo=lorota] .telao .rank:has(~.cartao) li{padding:.08em 0}
+[data-jogo=lorota] .telao .cartao~.rank li{padding:.06em 0;font-size:.9em}

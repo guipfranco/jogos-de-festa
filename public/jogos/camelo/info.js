@@ -1,5 +1,5 @@
 export default {
-  nome: 'Jegue na Frente', resumo: 'Aposte na corrida em que um jegue sobe nas costas do outro.', min: 3, max: 8, cor: '#8a4b08',
+  nome: 'Camel Up', minutos: 25, tv: true, facil: false, melhor: [4, 8], resumo: 'Aposte na corrida em que um jegue sobe nas costas do outro.', min: 3, max: 8, cor: '#8a4b08',
   como: [
     'Cinco jegues correm. Quem para numa casa ocupada sobe nas costas de quem está lá, e é levado junto. Na mesma casa, quem está em cima está na frente.',
     'Ninguém é dono de jegue: todo mundo aposta. Na sua vez, faça uma coisa só.',
@@ -9,6 +9,6 @@ export default {
   ],
   cfg: {
     edicao: { rotulo: 'Corrida', padrao: 'cinco', opcoes: [['cinco', 'Só os cinco jegues'], ['bodes', 'Com dois bodes na contramão']] },
-    tempo: { rotulo: 'Tempo por vez', padrao: 60, opcoes: [[0, 'Sem limite'], [30, '30 s'], [60, '60 s']] },
+    tempo: { rotulo: 'Tempo por vez (auto: 60 s, ou 30 s com 6 ou mais pessoas)', padrao: 'auto', opcoes: [['auto', 'Auto'], [30, '30 s'], [60, '60 s'], [0, 'Sem limite']] },
   },
 };

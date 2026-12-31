@@ -21,6 +21,7 @@
 [data-jogo=fatos] .vaos>.seta{height:32px;margin:0 22px}
 [data-jogo=fatos] .vao{position:relative;z-index:1;display:grid;place-items:center;width:100%;min-height:0;height:46px;margin:-16px 0;padding:0;border:0;border-radius:0;background:none!important;color:inherit}
 [data-jogo=fatos] .vao i{display:block;width:100%;height:10px;border:2px dashed var(--j);border-radius:5px;background:#fff}
+[data-jogo=fatos] .vao .mais{margin-left:26%;display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;background:var(--j)}[data-jogo=fatos] .vao .mais::before{content:'';width:14px;height:14px;background:linear-gradient(#fff,#fff) center/14px 3px no-repeat,linear-gradient(#fff,#fff) center/3px 14px no-repeat}
 [data-jogo=fatos] .vao.aqui{height:52px;margin:-4px 0}[data-jogo=fatos] .vao .seta{width:100%;height:44px;font-size:20px}
 [data-jogo=fatos] .aberto{display:grid;gap:4px;min-height:92px;align-content:start}[data-jogo=fatos] .aberto h1{font-size:32px}
 [data-jogo=fatos] .veredito{font-weight:700}[data-jogo=fatos] .bom{color:#12633a}[data-jogo=fatos] .ruim{color:#b3261e}
@@ -34,4 +35,4 @@
 [data-jogo=fatos] .telao .fala h1{font-size:1.9em}[data-jogo=fatos] .telao .fala{gap:.5em}[data-jogo=fatos] .telao .aberto{min-height:0}
 [data-jogo=fatos] .telao .fila{grid-area:1/2/3/3}[data-jogo=fatos] .telao .ponta{font-size:.8em}
 [data-jogo=fatos] .telao .fila ol{gap:1vh}[data-jogo=fatos] .telao .seta{height:7.6vh;font-size:1em;padding:0 1.6em 0 .7em}
-[data-jogo=fatos] .telao .total{font-size:1.2em}[data-jogo=fatos] .telao .total b{font-size:4em}[data-jogo=fatos] .telao .feitas{font-size:.62em;columns:2;column-gap:2em}[data-jogo=fatos] .telao .feitas li{break-inside:avoid;padding:.25em 0}
+[data-jogo=fatos] .telao .total{font-size:1.2em}[data-jogo=fatos] .telao .total b{font-size:4em}[data-jogo=fatos] .telao .feitas{font-size:.8em}[data-jogo=fatos] .telao .feitas li{break-inside:avoid;padding:.25em 0}

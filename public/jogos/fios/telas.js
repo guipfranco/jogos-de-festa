@@ -1,6 +1,6 @@
 import { MISSOES, FERRAMENTAS, BENJAMIM } from './missoes.js';
 // O que a pessoa está montando antes de confirmar. Zera quando o jogo anda.
-let E = {}, chave = '', turno = null;
+let E = {}, chave = '', quadro = false;
 const zera = (d, tela) => { const k = tela + d.turno + JSON.stringify(d.ev) + d.pista.length * (tela === 'inicio' && !d.escolhe); if (k !== chave) { chave = k; E = { i: [] }; } };
 const FER = id => id === 'benjamim' ? BENJAMIM : FERRAMENTAS[id], QUANTOS = { benjamim: 2, extensao: 3, multimetro: 2 };
 const diz = v => v === 'a' ? 'amarelo' : v === 'd' ? 'desencapado' : v;
@@ -8,22 +8,30 @@ const lista = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e '
 const dono = (l, h) => l.saiu !== null ? `${h.esc(l.saiu)}, que saiu` : h.nome(l.dono);
 const minha = (v, l) => v.eu !== null && l.dono === v.eu && l.saiu === null;
 
-const rosto = f => f.v === 'a' ? '<b>A</b>' : f.v === 'd' ? '<b>!</b>' : f.v !== null ? `<b>${f.v}</b>` : f.e === 'par' ? '<b class="pi">par</b>' : f.e === 'impar' ? '<b class="pi">ímp</b>' : '';
+// `inteiro`: há espaço para escrever "ímpar" por extenso.
+const rosto = (f, inteiro) => f.v === 'a' ? '<b>A</b>' : f.v === 'd' ? '<b>!</b>' : f.v !== null ? `<b>${f.v}</b>` : f.e === 'par' ? '<b class="pi">par</b>' : f.e === 'impar' ? `<b class="pi">${inteiro ? 'ímpar' : 'ímp'}</b>` : '';
 const classe = f => ['f', f.v === 'a' ? 'am' : f.v === 'd' ? 'de' : f.v === null ? 'costas' : '', f.e === 'ok' ? 'ok' : f.e === 'visto' ? 'visto' : ''].join(' ');
 const fala = (f, i) => `${i + 1}º fio, ${f.v !== null ? diz(f.v) : f.e === 'par' ? 'par' : f.e === 'impar' ? 'ímpar' : 'fechado'}${f.e === 'ok' ? ', ligado' : ''}`;
 const sinal = (f, viz) => f.rel && f.e !== 'ok' && viz?.e !== 'ok' ? `<u>${f.rel}</u>` : '';
 const curta = l => `<span class="fileira">${l.fios.map((f, i) => `<span class="${classe(f)}">${rosto(f)}${sinal(f, l.fios[i + 1])}</span>`).join('')}</span>`;
 // A fileira aberta para apontar: fios grandes, sete por linha.
 const longa = (l, v) => `<div class="grande">${l.fios.map((f, i) => {
-  const eu = E.f === l.f && E.i.includes(i), x = rosto(f) + sinal(f, l.fios[i + 1]);
+  const eu = E.f === l.f && E.i.includes(i), x = rosto(f, true) + sinal(f, l.fios[i + 1]);
   return f.e === 'ok' || f.v === 'd' ? `<span class="${classe(f)}" aria-label="${fala(f, i)}">${x}</span>` : `<button type="button" class="${classe(f)}${eu ? ' eu' : ''}" data-x="fio" data-f="${l.f}" data-i="${i}" aria-pressed="${eu}" aria-label="${fala(f, i)}">${x}</button>`; }).join('')}</div>`;
 
 const janelas = d => `<p class="luz"><span class="jan" aria-hidden="true">${[...Array(Math.max(0, d.limite))].map((_, i) => `<i class="${i < d.limite - d.erros ? 'acesa' : ''}"></i>`).join('')}</span><span>${d.limite - d.erros === 1 ? 'Mais 1 erro e vem o apagão' : `Faltam ${d.limite - d.erros} erros para o apagão`}${d.fita ? '. <b>Fita no lugar</b>' : ''}</span></p>`;
+// Na TV, cada erro que ainda cabe é uma janela grande do prédio. A que acabou de apagar pisca antes.
+const fachada = d => { const sobra = d.limite - d.erros, u = d.ev.at(-1), agora = u && u.t >= d.turno - 1 && (u.o === 'errou' || u.o === 'parou') && !u.fita; return `<div class="fachada"><div class="vidros" aria-hidden="true">${[...Array(Math.max(0, d.limite))].map((_, i) => `<i class="${i < sobra ? 'acesa' : i === sobra && agora ? 'caiu' : ''}"></i>`).join('')}</div><p>${sobra === 1 ? 'Mais 1 erro e vem o apagão' : `Faltam ${sobra} erros para o apagão`}${d.fita ? '. <b>Fita no lugar</b>' : ''}</p></div>`; };
 const entre = l => l.map(x => `<span class="par">${x} e ${x + 1}</span>`).join('; ');
 function placar(d) {
   const cel = [...Array(d.n)].map((_, i) => { const n = i + 1, q = d.feitos[n], tr = d.tranca?.n === n && d.tranca.falta; return `<span class="num ${q === 4 ? 'cheio' : ''} ${tr ? 'tranca' : ''}" aria-label="${n}: ${q} de 4 ligados${tr ? ', trancado' : ''}"><b>${n}</b><span class="pt">${[0, 1, 2, 3].map(k => `<i class="${k < q ? 'x' : ''}"></i>`).join('')}</span>${d.esp.a.includes(n) ? '<em class="ea"></em>' : ''}${d.esp.d.includes(n) ? '<em class="ed"></em>' : ''}</span>`; }).join('');
   const notas = [d.total.a ? `<span><i class="ma"></i>amarelos: ${d.feitos.a} de ${d.total.a}</span>` : '', d.esp.d.length ? `<span><i class="md"></i>desencapado${d.esp.d.length > 1 ? 's' : ''}${d.esp.d.length > d.total.d ? `: ${d.total.d} destes ${d.esp.d.length}` : ''}</span>` : '', d.tranca?.falta ? `<span>${d.tranca.n} trancado: falta completar ${d.tranca.falta}</span>` : '', d.ult !== null ? `<span>Não repita: ${diz(d.ult)}</span>` : ''].filter(Boolean);
   return `<div class="placar" style="--n:${d.n}">${cel}</div>${notas.length ? `<p class="notas">${notas.join('')}</p>` : ''}`;
+}
+// Na minha vez o quadro vira uma linha, com o que não dá para esquecer.
+function resumo(d) {
+  const l = [d.esp.d.length ? `${d.esp.d.length > d.total.d ? 'Talvez desencapado' : 'Desencapado'} entre ${entre(d.esp.d)}` : '', d.tranca?.falta ? `${d.tranca.n} trancado` : '', d.ult !== null ? `Não repita: ${diz(d.ult)}` : ''].filter(Boolean);
+  return `<button type="button" class="dobra" data-x="quadro" aria-expanded="${quadro}"><b>${quadro ? 'Fechar o quadro' : 'Ver o quadro'}</b>${!quadro && l.length ? `<span>${l.join('. ')}</span>` : ''}</button>${quadro ? placar(d) : ''}`;
 }
 function conta(e, h) {
   const q = h.nome(e.quem), de = e.saiu != null ? h.esc(e.saiu) : e.de !== undefined ? h.nome(e.de) : '', com = e.com ? ` com ${e.com === 'benjamim' ? 'o benjamim' : 'a extensão'}` : '';
@@ -85,21 +93,21 @@ function inicio(v, h) {
   const onde = `${d.esp.a.length ? `<p class="onde"><i class="ma"></i>Amarelo entre ${entre(d.esp.a)}.</p>` : ''}${d.esp.d.length ? `<p class="onde"><i class="md"></i>${d.esp.d.length > d.total.d ? 'Talvez desencapado' : 'Desencapado'} entre ${entre(d.esp.d)}.</p>` : ''}${d.tranca ? `<p class="onde">O número trancado é o <b>${d.tranca.n}</b>.</p>` : ''}`;
   let pe;
   if (m.semPista) pe = joga ? `<div class="pe">${h.botao('Todos leram, começar', 'valendo')}</div>` : `<p>Leiam a missão. ${h.nome(d.comeca)} começa.</p>`;
-  else if (joga && d.escolhe) pe = `<div class="painel"><h2>Mostre a todos um fio seu, de pista</h2>${numeros(d.escolhe)}${h.botao(E.v === undefined ? 'Escolha um número' : `Mostrar o ${E.v}`, 'pista', { v: E.v }, 'go', E.v === undefined ? 'disabled' : '')}</div>`;
-  else pe = `<div class="pe"><p>${joga ? 'Pista dada. Faltam os tracejados.' : 'Cada pessoa mostra um fio, de pista.'}</p>${h.gente(gente, d.pista)}</div>`;
+  else if (joga && d.escolhe) pe = `<div class="painel"><h2>Mostre a todos um fio seu, de pista</h2><p class="sub">Toda fileira vai do menor para o maior, da esquerda para a direita. Quem vê a sua pista já imagina os vizinhos.</p>${numeros(d.escolhe)}${h.botao(E.v === undefined ? 'Escolha um número' : `Mostrar o ${E.v}`, 'pista', { v: E.v }, 'go', E.v === undefined ? 'disabled' : '')}</div>`;
+  else pe = `<div class="pe"><p>${joga ? 'Pista dada. Faltam os tracejados.' : 'Cada pessoa mostra um fio, de pista. Toda fileira vai do menor para o maior, da esquerda para a direita.'}</p>${h.gente(gente, d.pista)}</div>`;
   return `<div class="gam ini"><p class="sub">Missão ${d.m} de 8</p><h1>${m.nome}</h1><p>${m.texto}</p>${onde}${janelas(d)}${joga ? minhas(v) : ''}${pe}</div>`;
 }
 function vez(v, h) {
   const d = v.d, joga = v.eu !== null && !h.telao && !h.assiste, sou = joga && d.vez === v.eu;
-  const h1 = sou ? '<h1>Sua vez: toque em um fio</h1>' : `<h1>Vez de ${h.nome(d.vez)}</h1>`;
-  return `<div class="gam vez ${sou ? 'sou' : ''}">${janelas(d)}${placar(d)}${h1}${ultima(d, h)}${outras(v, h, sou && E.com !== 'lanterna' && E.com !== 'interfone' && !E.lista)}${joga ? minhas(v) + painel(v, h) : ''}</div>`;
+  const h1 = sou ? `<h1>Sua vez: toque ${E.com || E.f !== undefined || d.linhas.filter(l => !minha(v, l)).length <= 2 ? 'em um fio' : 'numa fileira'}</h1>` : `<h1>Vez de ${h.nome(d.vez)}</h1>`;
+  return `<div class="gam vez ${sou ? 'sou' : ''}">${h.telao ? fachada(d) : janelas(d)}${sou ? '' : placar(d)}${h1}${ultima(d, h)}${sou ? resumo(d) : ''}${h.telao ? '' : '<p class="sobe">Toda fileira: do menor para o maior →</p>'}${outras(v, h, sou && E.com !== 'lanterna' && E.com !== 'interfone' && !E.lista)}${joga ? minhas(v) + painel(v, h) : ''}</div>`;
 }
-const PREDIO = luz => `<div class="predio ${luz ? 'aceso' : ''}" aria-hidden="true">${'<i></i>'.repeat(24)}</div>`;
+const PREDIO = (luz, tv) => `<div class="predio ${luz ? 'aceso' : 'escuro'}" aria-hidden="true">${'<i></i>'.repeat(tv ? 40 : 24)}</div>`;
 function fim(v, h) {
   const d = v.d, luz = d.res === 'luz', prox = MISSOES[d.m + 1], u = d.ev.at(-1), solto = d.linhas.flatMap(l => l.fios).filter(f => f.e !== 'ok' && f.v !== 'd').length;
-  return `<div class="gam fim"><p class="sub">Missão ${d.m}: ${MISSOES[d.m].nome}</p><h1>${luz ? 'A luz voltou' : 'Apagão'}</h1>${PREDIO(luz)}${u ? `<p class="ult ${luz ? '' : 'ruim'}">${conta(u, h)}</p>` : ''}
+  return `<div class="gam fim ${luz ? '' : 'perdeu'}">${h.telao ? PREDIO(luz, true) : ''}<div class="placa"><p class="sub">Missão ${d.m}: ${MISSOES[d.m].nome}</p><h1>${luz ? 'A luz voltou' : 'Ficou tudo escuro'}</h1>${h.telao ? '' : PREDIO(luz)}${u ? `<p class="ult ${luz ? '' : 'ruim'}">${conta(u, h)}</p>` : ''}
     <p>${luz ? (d.erros ? `Tudo ligado, com ${h.plural(d.erros, 'erro', 'erros')}.` : 'Tudo ligado, sem nenhum erro.') + (prox ? ` A próxima partida já é a missão ${d.m + 1}: ${prox.nome}.` : ' Era a última missão.') : `${d.porque === 'desencapado' ? 'Era o fio desencapado.' : 'Foram erros demais.'} ${solto === 1 ? 'Faltava 1 fio.' : `Faltavam ${solto} fios.`}`}</p>
-    <section class="outros">${d.linhas.map(l => `<div class="alguem"><span class="quem" style="--p:${l.saiu !== null ? 'var(--cinza)' : h.cor(l.dono)}"><b>${dono(l, h)}</b></span>${curta(l)}</div>`).join('')}</section></div>`;
+    <section class="outros">${d.linhas.map(l => `<div class="alguem"><span class="quem" style="--p:${l.saiu !== null ? 'var(--cinza)' : h.cor(l.dono)}"><b>${dono(l, h)}</b></span>${curta(l)}</div>`).join('')}</section></div></div>`;
 }
 const TELAS = { inicio, vez, fim };
 const desenha = nome => (v, h) => { zera(v.d, nome); return TELAS[nome](v, h); };
@@ -110,7 +118,7 @@ const X = {
     E.i = E.i.includes(i) ? E.i.filter(x => x !== i) : [...E.i, i].slice(-q);
     const sei = E.i.map(x => v.d.linhas[f].fios[x].v).find(x => x !== null); if (sei !== undefined && v.d.pode.includes(sei)) E.v = sei; else if (!E.i.length) delete E.v;
   },
-  num(b) { E.v = b.v === 'a' ? 'a' : +b.v; }, lista() { E = { i: [], lista: true }; }, fecha() { E = { i: [] }; }, volta() { E = { i: [] }; }, usa(b) { E = { i: [], com: b.id }; },
+  quadro() { quadro = !quadro; }, num(b) { E.v = b.v === 'a' ? 'a' : +b.v; }, lista() { E = { i: [], lista: true }; }, fecha() { E = { i: [] }; }, volta() { E = { i: [] }; }, usa(b) { E = { i: [], com: b.id }; },
 };
 export default {
   inicio: desenha('inicio'), vez: desenha('vez'), fim: desenha('fim'),
@@ -124,6 +132,6 @@ export default {
       const el = E.f !== undefined && app.querySelector(`[data-x=fio][data-f="${E.f}"]`)?.closest('.alguem'), pn = app.querySelector('.painel');
       if (el) { const sobra = el.getBoundingClientRect().bottom + 10 - (pn ? pn.getBoundingClientRect().top : innerHeight); if (sobra > 0) scrollBy(0, sobra); }
     }; };
-    prende(); if (v.d.vez !== turno) { turno = v.d.vez; if (v.eu !== null && turno === v.eu) navigator.vibrate?.(80); }
+    prende();
   },
 };

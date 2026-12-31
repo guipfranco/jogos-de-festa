@@ -22,8 +22,10 @@ function mesa(v,h,conta){const d=v.d,m=d.minha,joga=m&&!h.telao&&!h.assiste,[n,.
  <div class="dois">${h.botao('Pedir pausa','parar',{},'')}${h.botao('Propor estrela','estrela',{k:d.k},'',conta||!d.estrelas?'disabled':'')}</div>`}</div>`}
 
 const PREMIO={vida:'O grupo ganhou uma vida.',estrela:'O grupo ganhou uma estrela.'};
-let livre=0,antes='',rel;
-// Logo depois de a mesa mudar, um toque que já estava a caminho não vale: meio segundo de trava em todos os botões do jogo.
+let livre=0,antes='',rel,solta,meu=0;
+// Logo depois de a mesa mudar, um toque que já estava a caminho não vale: os botões do jogo travam por 250 ms e ficam apagados enquanto isso.
+// Quem acabou de baixar espera até 500 ms do próprio toque, para o toque duplo não levar a carta seguinte.
+const TRAVA=250,DUPLO=500;
 document.addEventListener('click',e=>{if(performance.now()<livre&&e.target.closest?.('.mind button')){e.stopPropagation();e.preventDefault()}},true);
 
 export default{
@@ -38,19 +40,20 @@ export default{
   return`<div class="mind">${estado(v,h)}<div class="houve"><h1>${quem(v,h,d.sim[0])} ${eu(v,h,d.sim[0])?'propôs':'propõe'} usar uma estrela</h1><p>Se todos aceitarem, cada pessoa mostra e perde a sua menor carta.${joga&&n?` A sua é o <b>${n}</b>.`:''}</p></div>
   <p class="napilha">${d.topo?`Na pilha: <b>${d.topo}</b>`:'Pilha vazia'}</p>
   <div class="pe">${h.gente(d.quantas.map(x=>x[0]),d.sim)}${!joga?'<p>Esperando a resposta de todos.</p>':foi?`<p class="foi">Esperando os outros.</p>${h.botao('Desistir da estrela','votar',{sim:false,k:d.k},'')}`:h.botao('Aceitar','votar',{sim:true,k:d.k})+h.botao('Não usar agora','votar',{sim:false,k:d.k},'')}</div></div>`},
- passou(v,h){const d=v.d;return`<div class="mind">${estado(v,h)}<div class="feito"><h1>Fase ${d.fase} completa</h1>${d.premio?`<p>${PREMIO[d.premio]}</p>`:''}</div>${houve(v,h)}
+ passou(v,h){const d=v.d;return`<div class="mind${houve(v,h)?' com':''}"><div class="feito"><h1>Fase <strong>${d.fase}</strong> completa</h1>${d.premio?`<p>${PREMIO[d.premio]}</p>`:''}${estado(v,h)}</div>${houve(v,h)}
   <div class="pe">${h.telao||h.assiste?`<p>A próxima é a fase ${d.fase+1}.</p>`:h.botao(`Ir para a fase ${d.fase+1}`,'proxima',{k:d.k})}</div></div>`},
- fim(v,h){const d=v.d;return`<div class="mind acabou-m"><div class="pilha-m final"><span>${d.venceu?'Fases completas':'Vocês chegaram à fase'}</span><strong>${d.fase}</strong><span>de ${d.fases}</span></div>
-  <div class="houve"><h1>${d.venceu?'Vocês conseguiram, sem combinar nada':'As vidas acabaram'}</h1>${houve(v,h)}${d.venceu?`<p>Sobraram ${h.plural(d.vidas,'vida','vidas')} e ${h.plural(d.estrelas,'estrela','estrelas')}.</p>`:''}</div></div>`},
+ fim(v,h){const d=v.d,e=d.ev,ultima=e.o==='carta'?`${quem(v,h,e.j)} baixou a última carta, o ${e.n}.`:e.o==='erro'?`${quem(v,h,e.j)} baixou o ${e.n} antes da hora e custou uma vida, mas deu.`:e.o==='estrela'?'Uma estrela levou as últimas cartas.':'';return`<div class="mind acabou-m"><div class="pilha-m final"><span>${d.venceu?'Fases completas':'Vocês chegaram à fase'}</span><strong>${d.fase}</strong><span>de ${d.fases}</span></div>
+  <div class="houve"><h1>${d.venceu?'Vocês conseguiram, sem combinar nada':'As vidas acabaram'}</h1>${d.venceu?ultima&&`<p>${ultima}</p>`:houve(v,h)}${d.venceu?`<p>Sobraram ${h.plural(d.vidas,'vida','vidas')} e ${h.plural(d.estrelas,'estrela','estrelas')}.</p>`:''}</div></div>`},
  liga(v,h,app){
   const chave=v.cod+v.d.k,[,tela,topo]=antes.split('|'),mudou=antes&&!antes.startsWith(chave+'|');
   if(mudou){
    // Do fim da contagem para o jogo não trava: todos estão esperando esse instante.
-   if(!(tela==='contagem'&&v.tela==='jogo'))livre=performance.now()+500;
+   if(!(tela==='contagem'&&v.tela==='jogo'))livre=Math.max(performance.now()+TRAVA,meu+DUPLO);
    if(v.eu!=null&&!h.telao&&navigator.userActivation?.hasBeenActive!==false){if(v.d.ev.o==='erro'&&v.tela!=='passou'&&tela==='jogo')navigator.vibrate?.([120,80,120]);else if(topo!==String(v.d.topo)&&v.d.topo)navigator.vibrate?.(40)}}
   antes=[chave,v.tela,v.d.topo].join('|');
+  const falta=livre-performance.now(),m=app.querySelector('.mind');clearTimeout(solta);if(falta>0&&m){m.classList.add('trava');solta=setTimeout(()=>m.classList.remove('trava'),falta)}
   clearInterval(rel);const c=app.querySelector('#conta');if(c){const f=()=>{c.textContent=Math.min(3,Math.max(1,Math.ceil((v.fimEm-h.agora())/1000)))};f();rel=setInterval(f,100)}
-  const b=app.querySelector('#baixar');if(b&&!b.disabled)b.onclick=async()=>{b.disabled=true;b.classList.add('indo');
+  const b=app.querySelector('#baixar');if(b&&!b.disabled)b.onclick=async()=>{meu=performance.now();b.disabled=true;b.classList.add('indo');
    // tela vazia: a base não descarta calada o toque atrasado, e as regras explicam o que houve com a carta.
    await h.manda('baixar',{n:+b.dataset.n,k:+b.dataset.k,tela:''});if(b.isConnected){b.disabled=false;b.classList.remove('indo')}}}
 };

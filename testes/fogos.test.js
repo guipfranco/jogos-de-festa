@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { sala } from './ajuda.js'; import { entrar } from '../nucleo.js';
 // Nestes testes a pessoa i tem id i e aparelho d<i>.
-const comeca = (n, cfg, ja = true) => { const x = sala('fogos', n, cfg); x.faz(1, 'comecar'); if (ja) x.faz(1, 'valendo'); return x; };
+const comeca = (n, cfg, ja = true) => { const x = sala('fogos', n, { nivel: 'normal', tempo: 0, ...cfg }); x.faz(1, 'comecar'); if (ja) x.faz(1, 'valendo'); return x; };
 const d = x => x.S.d, vez = x => d(x).vez;
 const joga = (x, a, m = {}) => x.faz(vez(x), a, { k: d(x).n, ...m });
 const r = n => Math.floor(Math.random() * n), um = l => l[r(l.length)];
@@ -90,10 +90,22 @@ test('baralho acaba: cada um joga mais uma vez, inclusive quem comprou a última
     const a = vez(x); joga(x, 'descartar', { c: D.mao[a][0].id }); assert.deepEqual(D.finais, D.ordem); const q = []; while (x.S.tela !== 'fim') { q.push(vez(x)); joga(x, 'descartar', { c: D.mao[vez(x)][0].id }); }
     assert.equal(q.length, n); assert.equal(q.at(-1), a); assert.equal(new Set(q).size, n); assert.ok(D.ordem.every(i => D.mao[i].length === (n > 3 ? 3 : 4))); assert.equal(conta(x), 50); }
 });
-test('seguir e tempo: descarta a mais antiga, ou dá dica se não puder', () => {
+test('seguir e tempo: descarta a mais antiga sem dica, ou dá dica se não puder', () => {
   const x = comeca(3, { tempo: 60 }), D = d(x), a = vez(x), b = D.ordem[1]; assert.ok(x.S.fimEm); x.passa(59); assert.equal(vez(x), a); x.passa(2);
   assert.equal(vez(x), b); assert.equal(D.reg.at(-1).o, 'dica'); assert.equal(D.reg.at(-1).auto, true); assert.equal(D.dicas, 7);
-  const velha = D.mao[b][0]; x.faz(1, 'seguir'); assert.deepEqual(D.descarte, [[velha.c, velha.n]]); assert.equal(D.dicas, 8); assert.ok(x.S.fimEm); assert.equal(comeca(3).S.fimEm, null);
+  const velha = D.mao[b].find(c => !c.sn) ?? D.mao[b][0]; x.faz(1, 'seguir'); assert.deepEqual(D.descarte, [[velha.c, velha.n]]); assert.equal(D.dicas, 8); assert.ok(x.S.fimEm); assert.equal(comeca(3).S.fimEm, null);
+});
+test('o relógio poupa a carta apontada, e o 5 conhecido quando todas foram apontadas', () => {
+  for (const nada of ['passa', 'seguir']) {
+    const x = comeca(3, { tempo: 60 }), D = d(x), a = vez(x), anda = () => nada === 'passa' ? x.passa(61) : x.faz(1, 'seguir'); D.dicas = 5; troca(x, a, [[0, 5], [1, 2], [2, 3], [3, 3], [4, 4]]);
+    D.mao[a][0].sn = true; D.mao[a][1].sc = true; anda(); assert.deepEqual(D.descarte, [[2, 3]]); assert.equal(D.mao[a][0].n, 5);
+    D.vez = a; for (const c of D.mao[a]) c.sc = true; D.mao[a][0].sn = true; anda(); assert.deepEqual(D.descarte.at(-1), [1, 2]);
+    D.vez = a; troca(x, a, [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5]]); for (const c of D.mao[a]) c.sn = true; anda(); assert.deepEqual(D.descarte.at(-1), [0, 5]);
+  }
+});
+test('o fim diz a jogada que acabou a partida', () => {
+  const x = comeca(3); for (let i = 0; i < 3; i++) { troca(x, vez(x), [[0, 4]]); joga(x, 'soltar', { c: d(x).mao[vez(x)][0].id }); }
+  for (const k of [0, 1, 2, 3]) { const v = x.ve(k).d, e = v.reg.at(-1); assert.deepEqual([e.o, e.c, e.n, e.deu], ['solta', 0, 4, false]); assert.equal(v.finais, null); }
 });
 test('fora de hora, repetida ou estragada', () => {
   const x = comeca(3, {}, false), D = d(x), a = vez(x), b = D.ordem[1], c = D.mao[a][0].id; nega(() => x.faz(a, 'soltar', { k: D.n, c })); x.faz(2, 'valendo'); nega(() => x.faz(1, 'valendo'));

@@ -17,7 +17,7 @@ O que se faz quando acaba a luz
 Coisa que faz barulho de madrugada
 O que se pede emprestado ao vizinho
 Coisa que ninguém devolve
-Presente de amigo secreto que ninguém quer
+Presente de amigo-secreto que ninguém quer
 Presente de última hora
 Bicho que dá medo
 Bicho que todo mundo acha fofo
@@ -45,7 +45,7 @@ Coisa que dá preguiça
 Coisa que dá vergonha em público
 Coisa que faz chorar
 Coisa que deixa a mãe brava
-Coisa que deixa qualquer um feliz
+Coisa que se faz na folga
 Coisa que irrita no trânsito
 Coisa que irrita no elevador
 Coisa que irrita no cinema
@@ -58,10 +58,10 @@ Coisa que se faz no domingo
 Coisa que se faz quando o chefe sai
 Coisa que se faz antes de dormir
 Coisa que se faz ao acordar
-Coisa que se promete no Ano-Novo
+Coisa que se promete no ano-novo
 Coisa que se deixa para amanhã
 Coisa que se aprende na escola e nunca se usa
-Coisa que se diz ao telefone
+Palavra que se diz ao atender o telefone
 Coisa que se diz para um bebê
 Coisa que se diz no fim de um encontro
 Coisa que tio fala no almoço de domingo
@@ -77,7 +77,7 @@ Comida que divide a família
 Comida de quem está doente
 Comida de quem está com pressa
 Comida que é melhor no dia seguinte
-Comida que criança não gosta
+Comida de que criança não gosta
 Recheio de pastel
 Recheio de tapioca
 Recheio de sanduíche
@@ -95,7 +95,7 @@ O que se come no Natal
 O que se come na Páscoa
 O que se come na estrada
 O que se come de madrugada
-O que se esconde na geladeira
+O que sempre tem na porta da geladeira
 O que fica esquecido no fundo da geladeira
 O que vai no cachorro-quente
 O que se bebe no calor
@@ -190,14 +190,14 @@ Esporte que se joga com bola
 Esporte que todo mundo acha que sabe jogar
 O que se grita num jogo de futebol
 Fantasia de Carnaval
-Música que não sai da cabeça
-Música que todo mundo canta errado
+Música que toca em todo casamento
+Música que todo mundo sabe de cor
 Cantor ou cantora de karaokê
 Instrumento musical
 Estilo de música para dançar
 Desenho animado da infância
 Filme que sempre passa na televisão
-Filme que faz chorar
+Filme de animação que faz chorar
 Personagem que toda criança conhece
 Super-herói
 Superpoder que todo mundo queria
@@ -205,7 +205,7 @@ Vilão famoso
 Monstro ou assombração
 Lenda ou personagem do folclore
 Programa de televisão de domingo
-Pessoa famosa para convidar para jantar
+Apresentador ou apresentadora de televisão
 Aplicativo que toma tempo
 Foto que todo mundo tem no celular
 Motivo para olhar o celular
@@ -238,7 +238,7 @@ Coisa que se perde na praia
 Coisa que lembra o verão
 Coisa que lembra o inverno
 Coisa que lembra a infância
-Coisa que lembra o Brasil
+Comida que lembra o Brasil
 Motivo de briga entre irmãos
 Motivo de briga de casal
 Motivo para ligar para a mãe

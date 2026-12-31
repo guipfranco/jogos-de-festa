@@ -5,8 +5,8 @@
   "workers_dev": true,
   "preview_urls": false,
   "assets": { "directory": "./public", "binding": "ASSETS" },
-  "durable_objects": { "bindings": [{ "name": "SALA", "class_name": "Sala" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }],
+  "durable_objects": { "bindings": [{ "name": "SALA", "class_name": "Sala" }, { "name": "CADERNO", "class_name": "Caderno" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }, { "tag": "v2", "new_sqlite_classes": ["Caderno"] }],
   "ratelimits": [{ "name": "CRIAR", "namespace_id": "8800", "simple": { "limit": 10, "period": 60 } }],
   "observability": { "enabled": true }
 }

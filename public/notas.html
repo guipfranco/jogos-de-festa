@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Notas dos jogos</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><link rel="stylesheet" href="/base.css">
+<style>main{max-width:760px}.jogo{display:grid;gap:8px;padding:18px 0;border-top:1px solid var(--linha)}.barra{display:flex;height:34px;border-radius:8px;overflow:hidden;font-weight:700;font-size:16px;background:var(--linha)}.barra span{display:grid;place-items:center;min-width:28px}.s3{background:#1f6f43;color:#fff}.s2{background:#e9c46a}.s1{background:#a4262c;color:#fff}.legenda{display:flex;gap:18px;font-size:16px}.legenda i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-1px}ul{margin:0;padding-left:20px;display:grid;gap:6px}li{overflow-wrap:anywhere}</style></head>
+<body><main id="app"></main>
+<script type="module">
+import{LISTA,INFO}from'/jogos/indice.js';
+const app=document.getElementById('app'),esc=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),pl=(n,a,b)=>n+' '+(n===1?a:b);
+const meio=l=>{l=[...l].sort((a,b)=>a-b);const m=l.length>>1;return l.length%2?l[m]:(l[m-1]+l[m])/2},dia=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+// A chave vem no endereço, depois do #, e fica guardada só neste aparelho.
+if(location.hash.length>1){localStorage.setItem('chave-notas',decodeURIComponent(location.hash.slice(1)));history.replaceState(null,'','/notas')}
+function pede(erro=''){app.innerHTML=`<h1>Notas dos jogos</h1><form id="f"><label for="k"><b>Chave</b></label><input id="k" type="password" autocomplete="off" required><button class="go">Abrir</button></form><p role="status">${esc(erro)}</p>`;app.style.setProperty('--j','#1b1c20')}
+app.onsubmit=e=>{e.preventDefault();localStorage.setItem('chave-notas',document.getElementById('k').value);abre()};
+async function abre(){const k=localStorage.getItem('chave-notas');if(!k)return pede();let r;try{r=await fetch('/api/caderno',{headers:{Authorization:'Bearer '+k}})}catch{return pede('Sem conexão.')}if(!r.ok)return pede('Chave errada.');mostra(await r.json())}
+function mostra(d){
+ const jogos=[...new Set([...LISTA.map(x=>x[0]),...d.partidas.map(p=>p.jogo)])].map(id=>{const p=d.partidas.filter(x=>x.jogo===id),n=d.notas.filter(x=>x.jogo===id),r=d.recados.filter(x=>x.jogo===id),fim=p.filter(x=>x.acabou),q=[3,2,1].map(v=>n.filter(x=>x.nota===v).length);return{id,p,n,r,fim,q,media:n.length?n.reduce((a,x)=>a+x.nota,0)/n.length:0}});
+ // Com menos de 5 notas, um jogo não passa na frente de quem já foi mais avaliado.
+ const com=jogos.filter(j=>j.p.length||j.n.length||j.r.length).sort((a,b)=>(b.n.length>=5)-(a.n.length>=5)||b.media-a.media||b.p.length-a.p.length),sem=jogos.filter(j=>!com.includes(j));
+ const nome=id=>`${esc(INFO[id]?.nome??id)}`;
+ app.innerHTML=`<h1>Notas dos jogos</h1><p>${pl(d.partidas.length,'partida','partidas')}, ${pl(d.notas.length,'nota','notas')} e ${pl(d.recados.length,'recado','recados')}.</p><p class="legenda"><span><i class="s3"></i>Jogaria de novo</span><span><i class="s2"></i>Talvez</span><span><i class="s1"></i>Não</span></p>
+ ${com.map(j=>{const larg=j.p.filter(x=>!x.acabou),onde=[...new Set(larg.map(x=>x.tela))].join(', '),falas=j.n.filter(x=>x.texto);
+  return`<section class="jogo"><h2>${nome(j.id)}</h2>${j.n.length?`<div class="barra">${[3,2,1].map((v,i)=>j.q[i]?`<span class="s${v}" style="flex:${j.q[i]}">${j.q[i]}</span>`:'').join('')}</div>${j.n.length<5?'<p class="sub">Poucas notas ainda.</p>':''}`:'<p class="sub">Sem notas ainda.</p>'}
+  <p>${pl(j.p.length,'partida','partidas')}, ${pl(j.fim.length,'terminada','terminadas')}.${j.fim.length?` Costuma durar ${Math.max(1,Math.round(meio(j.fim.map(x=>x.fim-x.inicio))/60000))} min, com ${Math.round(meio(j.fim.map(x=>x.n)))} pessoas.`:''}${larg.length?` Largaram em: ${esc(onde)}.`:''}</p>
+  ${falas.length?`<b>Comentários</b><ul>${falas.map(x=>`<li>${esc(x.texto)} <small>${['','não','talvez','sim'][x.nota]}, ${dia(x.em)}</small></li>`).join('')}</ul>`:''}
+  ${j.r.length?`<b>Problemas avisados</b><ul>${j.r.map(x=>`<li>${esc(x.texto)} <small>etapa ${esc(x.tela)}, ${pl(x.n,'pessoa','pessoas')}, ${dia(x.em)}</small></li>`).join('')}</ul>`:''}</section>`}).join('')}
+ ${sem.length?`<section class="jogo"><h2>Ainda não jogados</h2><p>${sem.map(j=>esc(INFO[j.id].nome)).join(', ')}.</p></section>`:''}`}
+abre();
+</script></body></html>
