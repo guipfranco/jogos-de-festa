@@ -49,7 +49,7 @@ Padre surfando
 Dentista com medo do paciente
 Astronauta perdido na feira
 Pirata trabalhando no escritório
-Vampiro com dor de dente
+Vampiro pedindo sopa de tomate
 Múmia sem papel higiênico
 Lobisomem no pet shop
 Fantasma com medo do escuro
