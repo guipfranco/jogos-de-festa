@@ -1,0 +1,41 @@
+# Jogos de festa
+
+Jogos para jogar na mesma sala física, cada pessoa no próprio celular e, se houver, uma TV como telão. Protótipos para testar com gente. Português do Brasil em tudo. Nomes, textos e arte são próprios: nada copiado de jogo comercial.
+
+## Quem é dono do quê
+- Base, comum: `nucleo.js` (sala, gente, relógio, pausa, fim), `worker.js` (Cloudflare), `local.js` (servidor local), `public/sala.js`, `public/base.css`, `public/index.html`, `testes/ajuda.js`, `testes/navegador.mjs`, `testes/base.test.js`.
+- Cada jogo só mexe em: `jogos/<id>/`, `public/jogos/<id>/`, `testes/<id>.test.js`, `testes/<id>.foto.mjs`.
+
+## Contrato de um jogo
+`public/jogos/<id>/info.js` (servidor e navegador): `{ nome, resumo, min, max, cor, como: [3 a 5 frases], cfg: { chave: { rotulo, padrao, opcoes: [[valor, 'texto'], ...] } }, umCelular?: '/pagina.html' }`.
+
+`jogos/<id>/regras.js`, funções sobre a sala `S`, que é JSON puro (é gravada; nada de Set, Map, função ou undefined que importe):
+- `S.jog` pessoas `{id, nome, cor, pontos, fora}`; use `ativos(S)`. `S.cfg` opções. `S.tela` nome da etapa. `S.d` é todo seu.
+- `comeca(S, agora)`: monta `S.d` e põe `S.tela` na primeira etapa. Os pontos já chegam zerados.
+- `acoes: { nome(S, j, m, agora) }`: `j` é quem tocou, `m` os dados. Tudo que vem em `m` é suspeito: confira tipo, vez, etapa (`S.tela`) e se já respondeu, com `exige(condição, 'frase para a pessoa')`.
+- `segue(S, agora)`: chamada quando o prazo acaba OU quando quem criou a sala toca "Seguir sem esperar". Avança a etapa atual com o que houver, em qualquer etapa. Chamada repetidas vezes, chega a `S.tela = 'fim'`.
+- `saiu(S, j, agora)`: alguém foi tirado no meio (já não está em `S.jog`, e ainda há o mínimo). Limpe referências e não trave: se só faltava essa pessoa, avance; se era a vez dela, passe.
+- `visao(S, j, agora)`: o que o aparelho de `j` pode ver. `j` é `null` no telão e em quem assiste: só o que é público. SEGREDO NUNCA VAI PARA QUEM NÃO PODE VER, nem escondido no HTML: qualquer um abre as ferramentas do navegador.
+- Do núcleo: `exige, Recusa, texto(v, max), mix(lista), normal(t)` (compara sem acento, maiúscula nem pontuação), `ativos, pessoa(S, id), prazo(S, agora, segundos ou null), sorteia(S, chave, lista, n)` (sem repetir na sala). Ao mudar de etapa, chame sempre `prazo` (com null se não há tempo), senão o anterior continua valendo.
+- Telas reservadas: `lobby` e `fim`. No `fim`, a base já mostra ranking, "Jogar de novo" e "Trocar de jogo"; `telas.fim` é opcional e substitui só o miolo.
+
+`public/jogos/<id>/telas.js`: `export default { <tela>: (v, h) => html, liga?(v, h, app, mudou) }`. Uma função por valor de `S.tela`.
+- `v`: `eu` (meu id ou null), `host`, `jog`, `cfg`, `d` (o que a sua `visao` devolveu), `fimEm`. O cabeçalho com relógio e menu já vem da base.
+- `h`: `esc` (use em TODO texto que veio de gente), `botao(texto, acao, dados, classe, atributos)`, `gente(ids, idsProntos)`, `ranking()`, `nome(id)` (já escapado), `cor(id)`, `plural`, `telao` (letra grande, sem botões), `assiste` (quem não joga: sem botões), `manda(acao, dados)`, `aviso(texto)`.
+- `<form data-f="acao">` manda os campos pelo `name`. Campo com `id` guarda o que está sendo digitado quando a sala muda; dê id diferente a cada rodada (ex.: `resp-3`).
+- `liga` roda depois de cada desenho, para controles próprios (arrastar etc.).
+- O telão é opcional: o jogo tem de funcionar só com celulares. Tudo que é público também aparece no celular.
+- Estilo em `estilo.css`, sempre com `[data-jogo=<id>]` na frente. Cores: `--j` (do jogo), `--tinta`, `--linha`, `--cinza`, `--fundo`.
+
+## Jeito das telas
+- A pessoa olha para o celular por segundos, em festa, com barulho: uma frase dizendo o que fazer agora, letra grande, um botão principal. Sem emoji, sem enfeite, sem explicar o que já se vê.
+- Quem já respondeu vê que foi e quem falta. Quem espera sabe o que está esperando. Ninguém fica preso: toda etapa anda por prazo, por ação de alguém ou por "Seguir".
+- Passar de etapa de leitura (resultado, placar) é botão de qualquer pessoa.
+- Alvo de toque de pelo menos 44 px. Nada rola de lado em 360 px.
+
+## Testar
+- `node --test testes/<id>.test.js testes/base.test.js`. Em `testes/ajuda.js`: `sala(jogo, n, cfg)` com `faz(i, acao, dados)`, `ve(i)` (0 é o telão), `passa(segundos)`, `zera()`.
+- Todo jogo testa: partida inteira, pontuação, segredo (percorra `ve(k)` de todos em todas as etapas), saída de gente no meio, ação fora de hora ou repetida.
+- `node testes/<id>.foto.mjs` abre a sala de verdade no Edge, em vários celulares e no telão, e fotografa em `fotos/<id>/`. O PC tem pouca memória e só um navegador abre por vez: junte tudo num roteiro só, de menos de um minuto, com no máximo 4 celulares. Se disser que está ocupado, faça outra coisa e tente de novo.
+- Jogar à mão: `npm start` e abrir o endereço "Na rede" nos celulares do mesmo Wi-Fi.
+- Não suba `wrangler dev` (memória). Mantenha pelo menos 2 GB livres.

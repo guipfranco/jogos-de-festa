@@ -1,0 +1,14 @@
+{
+  "name": "jogos-de-festa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node local.js 8800",
+    "test": "node --test testes/*.test.js",
+    "publicar": "npx wrangler@4 deploy"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "ws": "^8.23.4"
+  }
+}

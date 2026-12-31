@@ -1,0 +1,135 @@
+import { DurableObject } from 'cloudflare:workers';
+import { Recusa, agir, conhece, entrar, novaSala, relogio, visao } from './nucleo.js';
+
+const VIDA = 6 * 3600e3, QUEDA = 3000, SEM_SINAL = 50e3, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ';
+const json = (st, o) => Response.json(o, { status: st, headers: { 'Cache-Control': 'no-store' } });
+const NAO_EXISTE = 'Essa sala não existe ou já acabou.';
+async function corpo(req) {
+  if (+req.headers.get('Content-Length') > 8000) throw new Recusa('Mensagem grande demais.');
+  const t = await req.text(); if (t.length > 8000) throw new Recusa('Mensagem grande demais.');
+  let m; try { m = JSON.parse(t); } catch {}
+  if (!m || typeof m !== 'object') throw new Recusa('Mensagem inválida.');
+  return m;
+}
+async function responde(f) {
+  try { return await f(); } catch (e) {
+    if (e instanceof Recusa) return json(400, { erro: e.message, cod: e.cod });
+    console.error(e); return json(500, { erro: 'Deu erro no servidor.' });
+  }
+}
+
+export default {
+  fetch: (req, env) => responde(async () => {
+    const url = new URL(req.url);
+    if (/^\/s\/[a-z]{4}$/i.test(url.pathname)) return env.ASSETS.fetch(new Request(new URL('/sala', url)));
+    if (req.method === 'POST' && url.pathname === '/api/salas') {
+      const { success } = await env.CRIAR.limit({ key: req.headers.get('CF-Connecting-IP') || 'local' });
+      if (!success) throw new Recusa('Muitas salas criadas agora. Tente daqui a um minuto.');
+      const m = await corpo(req);
+      for (let i = 0; i < 6; i++) {
+        const cod = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => LETRAS[n % LETRAS.length]).join('');
+        let r; try { r = await env.SALA.getByName(cod).criar(cod, m.jogo, m.nome); } catch (e) { console.warn('criar falhou, tentando outro código:', e.message); continue; }
+        if (r) return r.erro ? json(400, r) : json(200, r);
+      }
+      throw new Recusa('Não consegui criar a sala. Tente de novo.');
+    }
+    const r = url.pathname.match(/^\/api\/salas\/([a-z]{4})(?:\/(?:entrar|acao|ws))?$/i);
+    if (r) return env.SALA.getByName(r[1].toUpperCase()).fetch(req);
+    return json(404, { erro: 'Não encontrado.' });
+  }),
+};
+
+// Uma sala por objeto. O estado fica gravado; entre um toque e outro o objeto pode dormir com os celulares conectados.
+export class Sala extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+    ctx.blockConcurrencyWhile(async () => {
+      const d = await ctx.storage.get('sala');
+      this.S = d?.S ?? null; this.visto = d?.visto ?? 0; this.queda = 0;
+      this.gravado = this.S && JSON.stringify(this.S); this.alarme = await ctx.storage.getAlarm();
+    });
+  }
+  // Aparelhos com sinal de vida recente. `menos` é a conexão que está fechando.
+  vivos(menos) {
+    const agora = Date.now(), l = new Set();
+    for (const ws of this.ctx.getWebSockets()) {
+      if (ws === menos || ws.readyState !== WebSocket.OPEN) continue;
+      const a = ws.deserializeAttachment(), sinal = Math.max(a.em, this.ctx.getWebSocketAutoResponseTimestamp(ws)?.getTime() ?? 0);
+      if (a.dev && agora - sinal < SEM_SINAL) l.add(a.dev);
+    }
+    return d => l.has(d);
+  }
+  // Cada linha gravada conta na cota diária: só grava o que mudou.
+  async grava() {
+    const novo = JSON.stringify(this.S);
+    if (novo !== this.gravado) { this.visto = Date.now(); await this.ctx.storage.put('sala', { S: this.S, visto: this.visto }); this.gravado = novo; }
+    await this.agenda();
+  }
+  // Só existe um alarme por objeto: vale o que vier primeiro. Se já há um marcado para antes, ele toca e remarca.
+  async agenda() {
+    const l = [this.visto + VIDA];
+    if (this.S.fimEm) l.push(this.S.fimEm);
+    if (this.queda) l.push(this.queda);
+    const quando = Math.min(...l);
+    if (this.alarme === null || quando < this.alarme) { this.alarme = quando; await this.ctx.storage.setAlarm(quando); }
+  }
+  avisa(menos) {
+    const on = this.vivos(menos), agora = Date.now();
+    for (const ws of this.ctx.getWebSockets()) {
+      if (ws === menos) continue;
+      try { ws.send(JSON.stringify(visao(this.S, ws.deserializeAttachment().dev, agora, on))); } catch {}
+    }
+  }
+  async alarm() {
+    this.alarme = null; this.queda = 0;
+    if (!this.S) return;
+    const agora = Date.now();
+    relogio(this.S, agora);
+    if (agora >= this.visto + VIDA) {
+      if (!this.ctx.getWebSockets().length) { this.S = this.gravado = null; await this.ctx.storage.deleteAll(); return; }
+      this.gravado = null; // Ainda tem gente: grava de novo para renovar a validade.
+    }
+    await this.grava(); this.avisa();
+  }
+  async criar(cod, jogo, nome) {
+    if (this.S) return null;
+    const token = crypto.randomUUID(); let S;
+    try { S = novaSala(cod, jogo); entrar(S, token, nome); } catch (e) { if (e instanceof Recusa) return { erro: e.message }; throw e; }
+    this.S = S; await this.grava(); return { cod, token };
+  }
+  fetch(req) {
+    return responde(async () => {
+      if (!this.S) return json(404, { erro: NAO_EXISTE });
+      const url = new URL(req.url), oque = url.pathname.split('/')[4];
+      if (!oque) return json(200, { cod: this.S.cod });
+      if (oque === 'ws') {
+        if (req.headers.get('Upgrade') !== 'websocket') return json(426, { erro: 'Conexão inválida.' });
+        if (this.ctx.getWebSockets().length >= 80) throw new Recusa('A sala está cheia.');
+        const token = url.searchParams.get('token'), [cliente, ws] = Object.values(new WebSocketPair());
+        this.ctx.acceptWebSocket(ws);
+        ws.serializeAttachment({ dev: conhece(this.S, token) ? token : null, em: Date.now() });
+        this.avisa();
+        return new Response(null, { status: 101, webSocket: cliente });
+      }
+      if (req.method !== 'POST') return json(405, { erro: 'Método não aceito.' });
+      const m = await corpo(req);
+      if (oque === 'entrar') {
+        const token = crypto.randomUUID(); entrar(this.S, token, m.nome);
+        await this.grava(); this.avisa(); return json(200, { cod: this.S.cod, token });
+      }
+      if (typeof m.token !== 'string') throw new Recusa('Entre na sala primeiro.');
+      try { agir(this.S, m.token, m, Date.now(), this.vivos()(this.S.host)); } finally { await this.grava(); this.avisa(); }
+      return json(200, { ok: true });
+    });
+  }
+  // "ping" é respondido sem acordar a sala. "h<número>" pergunta a hora, para os celulares contarem juntos os segundos finais.
+  webSocketMessage(ws, m) { if (typeof m === 'string' && /^h\d{1,12}$/.test(m)) try { ws.send(m + ',' + Date.now()); } catch {} }
+  async webSocketClose(ws, code) {
+    try { code === 1005 || code === 1006 ? ws.close() : ws.close(code); } catch {}
+    if (!this.S) return;
+    // Dá uns segundos para o celular voltar antes de avisar que caiu.
+    this.queda = Date.now() + QUEDA; await this.agenda();
+  }
+  async webSocketError(ws) { await this.webSocketClose(ws, 1006); }
+}

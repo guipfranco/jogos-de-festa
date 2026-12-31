@@ -1,0 +1,79 @@
+// O que é igual em todos os jogos: sala, gente, configuração, relógio, pausa, fim. Sem rede: quem chama passa a hora.
+import { JOGOS } from './jogos/indice.js';
+
+export class Recusa extends Error { constructor(msg, cod) { super(msg); this.cod = cod; } }
+export const exige = (ok, msg) => { if (!ok) throw new Recusa(msg); };
+export const texto = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+export const mix = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+// Compara respostas sem ligar para acento, maiúscula, pontuação e espaço.
+export const normal = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+const jogo = S => JOGOS[S.jogo];
+const padroes = id => Object.fromEntries(Object.entries(JOGOS[id].info.cfg ?? {}).map(([k, c]) => [k, c.padrao]));
+export const ativos = S => S.jog.filter(j => !j.fora);
+export const pessoa = (S, id) => S.jog.find(j => j.id === id);
+export const prazo = (S, agora, seg) => { S.fimEm = seg ? agora + seg * 1000 : null; };
+// Sorteia n itens da lista sem repetir o que já saiu nesta sala. Guarda a posição de cada um; quando acaba, recomeça.
+export function sorteia(S, chave, lista, n) {
+  const u = (S.usadas ??= {})[chave] ??= [];
+  let livres = lista.map((_, i) => i).filter(i => !u.includes(i));
+  if (livres.length < n) { u.length = 0; livres = lista.map((_, i) => i); }
+  const l = mix(livres).slice(0, n); u.push(...l); return l.map(i => lista[i]);
+}
+
+export function novaSala(cod, id) {
+  exige(Object.hasOwn(JOGOS, id), 'Jogo desconhecido.');
+  return { cod, jogo: id, host: null, tela: 'lobby', seq: 1, jog: [], cfg: padroes(id), d: null, fimEm: null, resta: null, usadas: {} };
+}
+export const conhece = (S, dev) => S.jog.some(j => j.dev === dev);
+export function entrar(S, dev, nome) {
+  nome = texto(nome, 16); exige(nome, 'Escreva um nome.'); exige(S.jog.length < 20, 'A sala está cheia.');
+  exige(!S.jog.some(j => normal(j.nome) === normal(nome)), 'Já tem alguém com esse nome. Use outro.');
+  S.host ??= dev;
+  let cor = 0; while (S.jog.some(j => j.cor === cor)) cor++;
+  // Quem chega no meio assiste e entra na próxima partida.
+  S.jog.push({ id: S.seq++, nome, dev, cor, pontos: 0, fora: S.tela !== 'lobby' });
+}
+
+const paraLobby = S => { S.tela = 'lobby'; S.d = null; S.fimEm = S.resta = null; S.jog.forEach(j => { j.fora = false; j.pontos = 0; }); };
+const noJogo = S => !['lobby', 'fim'].includes(S.tela);
+export function relogio(S, agora) {
+  if (!S.fimEm || agora < S.fimEm) return false;
+  S.fimEm = null; if (noJogo(S)) jogo(S).segue(S, agora); return true;
+}
+const DO_HOST = {
+  escolher(S, m) { exige(!noJogo(S), 'Acabe a partida antes de trocar de jogo.'); exige(Object.hasOwn(JOGOS, m.jogo), 'Jogo desconhecido.'); paraLobby(S); S.jogo = m.jogo; S.cfg = padroes(m.jogo); },
+  cfg(S, m) { exige(S.tela === 'lobby', 'O jogo já começou.'); const c = jogo(S).info.cfg ?? {}; exige(Object.hasOwn(c, m.k) && c[m.k].opcoes.some(o => o[0] === m.v), 'Opção inválida.'); S.cfg[m.k] = m.v; },
+  comecar(S, m, agora) {
+    exige(!noJogo(S), 'O jogo já começou.'); const i = jogo(S).info;
+    exige(S.jog.length >= i.min, `Este jogo precisa de pelo menos ${i.min} pessoas.`); exige(S.jog.length <= i.max, `Este jogo vai até ${i.max} pessoas.`);
+    paraLobby(S); jogo(S).comeca(S, agora); exige(S.tela !== 'lobby', 'O jogo não abriu.');
+  },
+  lobby(S) { paraLobby(S); },
+  // Alguém travou ou saiu: segue sem esperar.
+  seguir(S, m, agora) { exige(noJogo(S), 'O jogo ainda não começou.'); S.resta = null; S.fimEm = null; jogo(S).segue(S, agora); },
+  pausar(S, m, agora) { if (S.fimEm) { S.resta = Math.max(1000, S.fimEm - agora); S.fimEm = null; } },
+  retomar(S, m, agora) { if (S.resta) { S.fimEm = agora + S.resta; S.resta = null; } },
+  tirar(S, m, agora) {
+    const j = pessoa(S, m.id); exige(j, 'Essa pessoa já saiu.'); exige(j.dev !== S.host, 'Quem criou a sala não pode ser removido.');
+    S.jog = S.jog.filter(x => x !== j);
+    if (noJogo(S) && !j.fora) ativos(S).length < jogo(S).info.min ? paraLobby(S) : jogo(S).saiu(S, j, agora);
+  },
+};
+export function agir(S, dev, m, agora, hostOn = true) {
+  relogio(S, agora);
+  const a = String(m.a), j = S.jog.find(x => x.dev === dev); exige(j, 'Entre na sala primeiro.');
+  if (a === 'virarHost') { exige(!hostOn, 'Quem criou a sala ainda está aqui.'); S.host = dev; return; }
+  if (Object.hasOwn(DO_HOST, a)) { exige(dev === S.host, 'Só quem criou a sala pode fazer isso.'); return void DO_HOST[a](S, m, agora); }
+  exige(noJogo(S), 'O jogo já passou dessa etapa.'); exige(!S.resta, 'O jogo está pausado.'); exige(!j.fora, 'Você entra na próxima partida.');
+  exige(Object.hasOwn(jogo(S).acoes, a), 'Ação desconhecida.');
+  // A tela de onde veio o toque: toque atrasado não vale na etapa seguinte.
+  if (m.tela && m.tela !== S.tela) throw new Recusa('O jogo já passou dessa etapa.', 'passou');
+  jogo(S).acoes[a](S, j, m, agora);
+}
+export function visao(S, dev, agora, on = () => true) {
+  const j = (dev && S.jog.find(x => x.dev === dev)) || null;
+  return { cod: S.cod, jogo: S.jogo, tela: S.tela, agora, eu: j?.id ?? null, fora: !!j?.fora, host: !!j && dev === S.host, hostOn: on(S.host), fimEm: S.fimEm, resta: S.resta, cfg: S.cfg,
+    jog: S.jog.map(x => ({ id: x.id, nome: x.nome, cor: x.cor, pontos: x.pontos, fora: x.fora, on: on(x.dev), dono: x.dev === S.host })),
+    d: S.tela === 'lobby' ? null : jogo(S).visao(S, j?.fora ? null : j, agora) };
+}

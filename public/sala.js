@@ -1,0 +1,73 @@
+// Página da sala, comum a todos os jogos. Cada jogo entrega as telas em /jogos/<id>/telas.js; o contrato está no CLAUDE.md.
+import{INFO}from'/jogos/indice.js';
+const $=id=>document.getElementById(id),app=$('app'),dlg=$('dlg'),cod=location.pathname.slice(3).toUpperCase(),chave='sala-'+cod;
+const PES=['#c62828','#1565c0','#2e7d32','#8e24aa','#b85c00','#00838f','#ad1457','#4e6b00','#5d4037','#3949ab','#00695c','#a0405c','#546e7a','#7b5e00','#6a1b9a','#1b5e20','#0277bd','#bf360c','#455a64','#880e4f'];
+let token=ler(chave),V=null,ws=null,dif=0,melhor=1e9,telao=sessionStorage.getItem('telao')===cod,html='',antes='',T=null,Tid='',avisoT,volta,acordado;
+function ler(k){try{return localStorage.getItem(k)}catch{return null}}
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),agora=()=>performance.now()+dif;
+export function aviso(t){$('aviso').textContent=t;clearTimeout(avisoT);avisoT=setTimeout(()=>$('aviso').textContent='',4000)}
+async function api(cam,corpo){let r;try{r=await fetch('/api/salas/'+cod+cam,corpo?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)}:{})}catch{throw Error('Sem conexão. Confira a internet.')}const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.erro||'Não deu certo. Tente de novo.'),{st:r.status,cod:j.cod});return j}
+const indo=new Set();
+async function manda(a,x={}){const k=a+JSON.stringify(x);if(indo.has(k))return false;indo.add(k);try{await api('/acao',{token,a,tela:V?.tela,...x});return true}catch(e){if(e.cod!=='passou')aviso(e.message);return false}finally{setTimeout(()=>indo.delete(k),250)}}
+// O que as telas dos jogos usam.
+const J=id=>V.jog.find(j=>j.id===id);
+const h={esc,J,manda,aviso,agora,get telao(){return telao||V?.eu==null},get assiste(){return V?.eu==null||V.fora},
+ plural:(n,um,varios)=>n+' '+(n===1?um:varios),
+ cor:id=>PES[(J(id)?.cor??0)%PES.length],
+ nome:id=>esc(J(id)?.nome??'Quem saiu'),
+ // Botão que manda a ação `a` com os dados `m`.
+ botao:(txt,a,m={},cls='go',extra='')=>`<button class="${cls}" data-a="${a}" data-m="${esc(JSON.stringify(m))}" ${extra}>${txt}</button>`,
+ // Quem já fez (ids em `ok`) aparece cheio; quem falta, tracejado.
+ gente:(ids,ok)=>`<ul class="gente">${ids.map(id=>`<li class="${!ok||ok.includes(id)?'':'falta'}" style="--p:${h.cor(id)}">${h.nome(id)}${J(id)?.on===false?' <small>caiu</small>':''}</li>`).join('')}</ul>`,
+ ranking:()=>`<ol class="rank">${[...V.jog].filter(j=>!j.fora).sort((a,b)=>b.pontos-a.pontos).map(j=>`<li><span>${esc(j.nome)}</span><b>${j.pontos}</b></li>`).join('')}</ol>`};
+function qr(){const q=qrcode(0,'M');q.addData(location.origin+'/s/'+cod);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+const topo=i=>`<div class="topo"><span>${esc(i.nome)} · ${cod}</span>${V.fimEm||V.resta?'<span id="tempo" role="timer"></span>':''}${V.eu!=null&&!telao?'<button class="link" data-loc="menu">Menu</button>':''}</div>`;
+const pausa=()=>`<h1>Pausado</h1><div class="pe">${V.host?h.botao('Continuar','retomar'):'<p>Quem criou a sala pausou.</p>'}</div>`;
+const ESPERA='<p>Esperando quem criou a sala.</p>';
+function entrada(){return`<h1>Entrar na sala ${esc(cod)}</h1><form id="entra"><label for="nome"><b>Seu nome</b></label><input id="nome" maxlength="16" autocomplete="given-name" required><button class="go">Entrar</button></form><div class="pe"><button data-loc="telao">Usar este aparelho como telão</button></div>`}
+function lobby(i){const n=V.jog.length;return`<h1>${esc(i.nome)}</h1><p>${esc(i.resumo)}</p><div class="qr">${qr()}<div><div class="cod">${esc(cod)}</div><p class="sub">Aponte a câmera ou abra ${esc(location.host)}/s/${esc(cod)}</p></div></div>
+ <ul class="gente">${V.jog.map(j=>`<li style="--p:${h.cor(j.id)}">${esc(j.nome)}${j.on?'':' <small>caiu</small>'}${V.host&&!j.dono&&!telao?`<button data-a="tirar" data-m="${esc(JSON.stringify({id:j.id}))}" aria-label="Tirar ${esc(j.nome)}">×</button>`:''}</li>`).join('')}</ul>
+ ${telao?'':`<ol>${i.como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`}
+ ${V.host&&!telao?Object.entries(i.cfg??{}).map(([k,c])=>`<div class="pilha"><b>${esc(c.rotulo)}</b><div class="seg">${c.opcoes.map(([val,r])=>`<button data-a="cfg" data-m="${esc(JSON.stringify({k,v:val}))}" aria-pressed="${V.cfg[k]===val}">${esc(r)}</button>`).join('')}</div></div>`).join(''):''}
+ <div class="pe">${V.host&&!telao?`${n<i.min?`<p>Faltam ${i.min-n} para começar.</p>`:''}<button class="go" data-a="comecar" ${n<i.min||n>i.max?'disabled':''}>Todo mundo entrou, começar</button><button data-loc="trocar">Trocar de jogo</button>`:ESPERA}</div>`}
+function fim(){return`<h1>Fim de jogo</h1>${h.ranking()}`}
+const peFim=()=>`<div class="pe">${V.host&&!telao?h.botao('Jogar de novo','comecar')+'<button data-loc="trocar">Trocar de jogo</button>':ESPERA}</div>`;
+async function carrega(id){if(Tid===id)return;Tid=id;T=null;let l=$('css-jogo');if(!l){l=document.createElement('link');l.id='css-jogo';l.rel='stylesheet';document.head.append(l)}l.href=`/jogos/${id}/estilo.css`;const m=await import(`/jogos/${id}/telas.js`);if(Tid===id){T=m.default;desenha()}}
+function desenha(){
+ let tela='entrada',x;
+ if(!V||V.eu==null&&!telao)x=entrada();
+ else{const i=INFO[V.jogo];carrega(V.jogo);app.style.setProperty('--j',i.cor);document.body.dataset.jogo=V.jogo;tela=V.resta?'pausa':V.tela;
+  x=topo(i)+(V.hostOn||telao?'':`<div class="cartao"><p>Quem criou a sala caiu.</p>${h.botao('Assumir a sala','virarHost')}</div>`);
+  if(tela==='lobby')x+=lobby(i);else if(tela==='pausa')x+=pausa();else if(!T)x+='<p>Abrindo…</p>';
+  else{x+=V.fora?'<p class="sub">Você entra na próxima partida. Por enquanto, assista.</p>':'';try{x+=tela==='fim'?(T.fim??fim)(V,h)+peFim():T[tela]?.(V,h)??`<p>Tela ${esc(tela)} não existe.</p>`}catch(e){console.error(e);x+='<p>Esta tela deu erro.</p>'}}}
+ app.className=telao?'telao':'';
+ if(x!==html){
+  // O que a pessoa está digitando não se perde quando a sala muda: todo campo com id guarda o valor na mesma tela.
+  const guarda={},foco=document.activeElement;if(tela===antes)for(const c of app.querySelectorAll('input[id],textarea[id]'))guarda[c.id]=c;
+  const fid=foco?.id,sel=foco?.type!=='range'&&foco?.selectionStart;
+  app.innerHTML=x;for(const[id,c]of Object.entries(guarda)){const n=$(id);if(n&&c.value!==c.defaultValue)n.value=c.value;if(n&&id===fid){n.focus();if(typeof sel==='number')try{n.setSelectionRange(sel,sel)}catch{}}}
+  html=x;app.dataset.tela=tela;if(tela!==antes){if(antes)scrollTo(0,0);if(antes&&V?.d?.vez===V?.eu)navigator.vibrate?.(80)}
+  if(V&&T&&V.tela!=='lobby'&&!V.resta)T.liga?.(V,h,app,tela!==antes)}
+ antes=tela;tique()}
+let rel;function tique(){clearTimeout(rel);const t=$('tempo');if(!t||!V)return;const s=Math.max(0,Math.ceil((V.resta??V.fimEm-agora())/1000));t.textContent=s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s;if(!V.resta)rel=setTimeout(tique,200)}
+function liga(){clearTimeout(volta);const w=ws=new WebSocket(`${location.origin.replace('http','ws')}/api/salas/${cod}/ws${token?'?token='+token:''}`);let vivo=Date.now();melhor=1e9;
+ const p=setInterval(()=>{if(Date.now()-vivo>35000)w.close();else if(w.readyState===1)w.send('ping')},15000);
+ w.onopen=()=>{for(let i=0;i<5;i++)setTimeout(()=>w.readyState===1&&w.send('h'+Math.round(performance.now())),i*150)};
+ w.onmessage=e=>{vivo=Date.now();if(ws!==w||e.data==='pong')return;if(e.data[0]==='h'){const[a,b]=e.data.slice(1).split(',').map(Number),n=performance.now(),m=(n-a)/2;if(m<melhor){melhor=m;dif=b+m-n}return}
+  V=JSON.parse(e.data);if(melhor===1e9)dif=V.agora-performance.now();if(token&&V.eu==null){token=null;try{localStorage.removeItem(chave)}catch{}aviso('Você saiu da sala.')}desenha();acorda()};
+ w.onclose=()=>{clearInterval(p);if(ws!==w)return;api('').then(()=>volta=setTimeout(liga,1000),e=>{if(e.st===404)app.innerHTML=`<h1>${esc(e.message)}</h1><a class="bt" href="/">Início</a>`;else{aviso('Sem conexão. Tentando voltar.');volta=setTimeout(liga,2500)}})}}
+async function acorda(){try{if(!acordado||acordado.released)acordado=await navigator.wakeLock?.request('screen')}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){acorda();if(ws?.readyState>1)liga()}});
+function abre(x){dlg.innerHTML=`<div class="pilha">${x}<button data-loc="fecha">Fechar</button></div>`;dlg.style.setProperty('--j',INFO[V.jogo].cor);dlg.showModal()}
+const LOC={fecha:()=>dlg.close(),
+ telao(){telao=!telao;telao?sessionStorage.setItem('telao',cod):sessionStorage.removeItem('telao');desenha()},
+ menu(){const jogando=!['lobby','fim'].includes(V.tela);abre(`<h2>Como se joga</h2><ol>${INFO[V.jogo].como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${h.ranking()}${V.host&&jogando?`${V.fimEm?h.botao('Pausar','pausar',{},''):''}${h.botao('Seguir sem esperar quem falta','seguir',{},'')}${V.jog.filter(j=>!j.dono).map(j=>h.botao('Tirar '+esc(j.nome),'tirar',{id:j.id},'link')).join('')}${h.botao('Encerrar e voltar para a sala','lobby',{},'')}`:''}`)},
+ trocar(){abre(`<h2>Trocar de jogo</h2>${Object.entries(INFO).map(([k,i])=>h.botao(esc(i.nome),'escolher',{jogo:k},k===V.jogo?'go':'')).join('')}`)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-loc]');if(!b||b.disabled)return;if(b.dataset.loc)return LOC[b.dataset.loc]();if(dlg.contains(b))dlg.close();manda(b.dataset.a,JSON.parse(b.dataset.m||'{}'))});
+// <form data-f="acao">: manda os campos pelo name.
+app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;
+ if(f.id==='entra'){try{const r=await api('/entrar',{nome:$('nome').value});token=r.token;try{localStorage.setItem(chave,token)}catch{}telao=false;const w=ws;ws=null;w?.close();liga()}catch(x){aviso(x.message)}}
+ else if(f.dataset.f)await manda(f.dataset.f,Object.fromEntries(new FormData(f)));
+ if(b?.isConnected)b.disabled=false});
+if(new URLSearchParams(location.search).has('telao')&&!telao){telao=true;sessionStorage.setItem('telao',cod)}
+desenha();liga();
