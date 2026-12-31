@@ -12,7 +12,7 @@ Noite fechada. O carro da pamonha passou pela última vez, em tom de ameaça.
 A cidade dorme. Em algum lugar, um grupo da família recebe um bom dia adiantado.
 Tudo quieto. Até o alarme do carro da esquina resolveu respeitar.
 A cidade dorme. Três pessoas juram que só vão ver mais um episódio.
-Noite sem lua. O gato da praça sabe de tudo e não vai contar.
+Noite de lua cheia. O gato da praça sabe de tudo e não vai contar.
 A cidade dorme. Alguém acaba de lembrar que deixou a roupa na máquina.
 Silêncio. O mosquito esperou exatamente você deitar.
 A cidade dorme. O semáforo continua trabalhando para ninguém.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<defs><radialGradient id="g" cx="330" cy="70" r="190" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8f1c50"/><stop offset=".55" stop-color="#4d1030"/><stop offset="1" stop-color="#2b0a1b"/></radialGradient></defs>
+<rect width="400" height="260" fill="#2b0a1b"/><rect x="140" width="260" height="260" fill="url(#g)"/>
+<!-- parede e chão molhado -->
+<path d="M236 158H400V260H196z" fill="#16040d"/>
+<g fill="#ff5c93"><path d="M286 172h92v4h-92zM268 188h70v3h-70zM350 196h50v3h-50zM246 250h60v3h-60zM322 252h70v3h-70z" opacity=".5"/></g>
+<!-- seta de neon -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#ff5c93"><path d="M392 24H300Q262 24 262 62V98M236 78 262 108 288 78" stroke-width="22" opacity=".18"/><path d="M392 24H300Q262 24 262 62V98M236 78 262 108 288 78" stroke-width="10"/></g><path d="M392 24H300Q262 24 262 62V98M236 78 262 108 288 78" stroke="#ffe3ec" stroke-width="3.500"/>
+<path d="M396 48H306Q286 48 286 62" stroke="#ff5c93" stroke-width="5"/></g>
+<!-- chuva -->
+<g stroke="#ff9dbd" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="m214 6-8 26M246 30l-7 22M330 62l-9 30M372 70l-8 26M392 104l-9 30M304 116l-7 24M226 60l-6 18M350 6l-3 10M318 34l-3 8M396 150l-5 16"/></g>
+<!-- pato de borracha, a arma do crime -->
+<path d="M262 222c0-6 60-10 124-4 14 2 14 14-2 16-40 6-122 4-122-12z" fill="#ff5c93" opacity=".28"/>
+<path d="M292 176c8 6 20 8 34 4 6-2 8-8 5-14-12-22 0-48 25-48 24 0 37 22 29 42-3 8 0 12 5 18 14 18 3 48-40 48-38 0-62-18-58-50z" fill="#ffc43d"/>
+<path d="M292 176c8 6 20 8 34 4 10 0 26 8 24 22-3 14-30 14-42 4-10-8-16-16-16-30z" fill="#e2951a"/><path d="M334 142c-14-4-24-2-28 4 4 8 18 12 30 8z" fill="#ff6a2b"/><circle cx="348" cy="138" r="5.500" fill="#16040d"/><path d="M372 124c10 6 16 18 13 32-3 8-1 13 4 19 13 17 4 45-34 48 40-14 18-44 14-60-3-12 8-24 3-39z" fill="#e2951a"/>
+<!-- placa de prova número 1 -->
+<path d="M248 254 262 192H300L318 254z" fill="#fff0f4"/><path d="M300 192 318 254 330 246 310 192z" fill="#c99aac"/><path d="M274 212 285 203V243M274 243H297" fill="none" stroke="#16040d" stroke-width="7.500" stroke-linejoin="round"/>
+</svg>

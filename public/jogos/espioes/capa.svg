@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<pattern id="l" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h9v9H0z" fill="#fff3da"/><path d="M0 0h4.500v9H0z" fill="#b8371d"/></pattern>
+<pattern id="b" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0h9v9H0z" fill="#f2b233"/><circle cx="4.500" cy="4.500" r="2.400" fill="#2a1c00"/></pattern>
+</defs>
+<rect width="400" height="260" fill="#0e4a54"/>
+<path d="M238 0 400 0V260H292z" fill="#f2b233"/>
+<!-- sombras compridas, recortadas em papel -->
+<path d="M306 24 240 62 60 260H400V70z" fill="#0a3740"/>
+<!-- agente das bolinhas, atrás -->
+<g transform="translate(364 34)"><path d="M-30 52 30 50 58 82 64 240H-62L-54 84z" fill="#fff3da"/><path d="M-17 4 19 2 15 34 1 46-13 34z" fill="#d98a5b"/><path d="m-32 58 15-36L2 58 20 20 34 56 4 108z" fill="#e2cfa6"/><path d="m-3 54 10-1 6 40-10 12-8-12z" fill="url(#b)"/><path d="M-18 15 19 13V23L3 24 1 20-3 24-17 25z" fill="#08272d"/><path d="M-48 7C-22-4 24-6 50 2 26 13-20 16-48 7z" fill="#08272d"/><path d="m-28 2 5-34Q0-24 22-34L30 0Q0 6-28 2z" fill="#08272d"/><path d="m-27.500-3 1.500-10Q0-6 27-15L29.500-4Q0 4-27.500-3z" fill="url(#b)"/><path d="M-58 142 60 138 61 152-59 156z" fill="#c9b27f"/></g>
+<!-- agente das listras, na frente -->
+<g transform="translate(290 56)"><path d="M-32 52 30 54 56 86 62 240H-66L-56 84z" fill="#c9862a"/><path d="M-18 3 18 4 14 34-1 46-15 34z" fill="#f3c79b"/><path d="M-34 57-18 21-1 58 17 22 32 58-3 110z" fill="#e5a53f"/><path d="M-7 54H4L9 94-1 107-12 94z" fill="url(#l)"/><path d="M-19 14 19 15 18 26 4 25 0 21-4 25-18 25z" fill="#08272d"/><path d="M-50 3C-26-5 24-5 48 5 24 15-22 15-50 3z" fill="#08272d"/><path d="m-29 1 6-35Q0-25 23-33L28 2Q0 8-29 1z" fill="#08272d"/><path d="M-28.500-4-27-14Q0-7 26-14L28-3Q0 5-28.500-4z" fill="url(#l)"/><path d="M-60 142 59 140 60 154-61 157z" fill="#8c5a14"/></g>
+</svg>
