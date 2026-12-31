@@ -1,4 +1,4 @@
-export default { nome: 'Espiões', resumo: 'Uma dica liga várias palavras do seu time.', min: 4, max: 16, cor: '#37474f', grupo: true,
+export default { nome: 'Codinomes', minutos: 20, tv: true, facil: false, melhor: [4, 10], resumo: 'Uma dica liga várias palavras do seu time.', min: 4, max: 16, cor: '#37474f', grupo: true,
   como: ['Dois times disputam a mesma grade de palavras. Em cada time, só uma pessoa sabe de quem é cada palavra.',
     'Na vez do time, ela diz uma palavra e um número: quantas palavras da grade combinam com a dica.',
     'O resto do time toca e confirma. Acertou, continua, até o número da dica mais um (com zero, sem limite). Abriu neutra ou do outro time, passa a vez.',

@@ -1,7 +1,7 @@
 // A versão de um celular só (/impostor-um.html) lê estas opções, mas não sabe jogar com o quadro de 16 nem com o número automático.
 const um = /impostor-um/.test(globalThis.location?.pathname ?? ''), so = (l, fora) => um ? l.filter(o => o[0] !== fora) : l;
 export default {
-  nome: 'Impostor', resumo: 'Todo mundo sabe a palavra, menos um.', min: 3, max: 15, cor: '#b3261e', umCelular: '/impostor-um.html',
+  nome: 'Impostor', minutos: 15, tv: false, facil: true, melhor: [5, 10], resumo: 'Todo mundo sabe a palavra, menos um.', min: 3, max: 15, cor: '#b3261e', umCelular: '/impostor-um.html',
   como: [
     'Todos recebem a mesma palavra em segredo, menos o impostor.',
     'Na ordem da tela, cada um diz em voz alta uma palavra ligada à secreta. Clara demais, ajuda o impostor; vaga demais, parece ele.',

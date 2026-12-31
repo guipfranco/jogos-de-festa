@@ -3,7 +3,7 @@ import { comSala } from './navegador.mjs'; import { LISTA } from '../public/jogo
 await comSala('impostor', ['Ana', 'Beto', 'Caio', 'Duda'], async ({ p, telao, toca, dorme, base, sala }) => {
   let gente = p.length; const a = p[0], tela = q => q.locator('#app').getAttribute('data-tela');
   for (const [id, i] of LISTA) {
-    await a.getByRole('button', { name: 'Trocar de jogo' }).click(); await a.locator('dialog').getByRole('button', { name: i.nome }).click(); await a.waitForSelector('#app[data-tela=lobby]'); await telao.waitForSelector(`body[data-jogo=${id}]`);
+    await a.getByRole('button', { name: 'Trocar de jogo' }).click(); await a.locator(`dialog [data-m='{"jogo":"${id}"}']`).click(); await a.waitForSelector('#app[data-tela=lobby]'); await telao.waitForSelector(`body[data-jogo=${id}]`);
     // Jogo que pede mais gente do que os celulares abertos: entram pela rede.
     for (; gente < i.min; gente++) await fetch(`${base}/api/salas/${sala.slice(-4)}/entrar`, { method: 'POST', body: JSON.stringify({ nome: 'Extra ' + gente }) });
     await dorme(150); await toca(a, 'começar'); await a.waitForSelector('#app:not([data-tela=lobby])');

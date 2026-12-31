@@ -3,7 +3,7 @@ export const FAIXAS = [[4, 4], [10, 3], [16, 2]];
 // Até quantas pessoas a opção "Conforme a mesa" joga com um ponteiro só.
 export const JUNTOS_ATE = 8;
 export default {
-  nome: 'Termômetro', resumo: 'Uma dica para acertar o ponto entre dois extremos.', min: 3, max: 16, cor: '#1a56b0', grupo: cfg => cfg.modo !== 'cada',
+  nome: 'Sintonia', minutos: 25, tv: false, facil: false, melhor: [4, 10], resumo: 'Uma dica para acertar o ponto entre dois extremos.', min: 3, max: 16, cor: '#1a56b0', grupo: cfg => cfg.modo !== 'cada',
   como: [
     'Uma pessoa vê em segredo um ponto entre dois extremos, como "Comida de rua ruim" e "Comida de rua boa".',
     'Ela dá uma dica curta que ficaria bem naquele ponto. Não vale número nem palavra da escala.',

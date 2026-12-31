@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<rect width="400" height="260" fill="#4a0f7d"/>
+<path d="M284 0h116v260H240z" fill="#ff6a13"/>
+<g fill="#ff8a3d"><path d="M300 128 400 20v34zM300 128 400 96v26zM300 128 400 176v30zM300 128 372 260h34v-22z"/></g>
+<g fill="#5f1c9b"><path d="M300 128 196 0h26zM300 128 150 0h18zM300 128 176 260h30zM300 128 226 260h18z"/></g>
+<!-- balão de trás -->
+<path d="M252 142c0-26 28-44 68-44s68 18 68 44-28 44-68 44c-8 0-16-1-23-2l-34 26 10-35c-13-8-21-20-21-33z" fill="#2b0550" transform="translate(5 7)"/>
+<path d="M252 142c0-26 28-44 68-44s68 18 68 44-28 44-68 44c-8 0-16-1-23-2l-34 26 10-35c-13-8-21-20-21-33z" fill="#ffd21f" stroke="#1d0238" stroke-width="5" stroke-linejoin="round"/>
+<path d="M291 135q8-11 17 0M333 135q8-11 17 0" fill="none" stroke="#1d0238" stroke-width="6" stroke-linecap="round"/>
+<path d="M296 149h50c0 19-11 27-25 27s-25-8-25-27z" fill="#1d0238"/><path d="M306 170c4-6 10-8 16-8s11 3 14 7c-4 5-9 7-15 7-6 0-11-2-15-6z" fill="#ff4d6d"/>
+<!-- balão da frente -->
+<path d="M212 66c0-25 26-42 62-42s62 17 62 42-26 42-62 42c-6 0-12 0-18-2l-30 27 7-34c-13-8-21-20-21-33z" fill="#2b0550" transform="translate(5 7)"/>
+<path d="M212 66c0-25 26-42 62-42s62 17 62 42-26 42-62 42c-6 0-12 0-18-2l-30 27 7-34c-13-8-21-20-21-33z" fill="#fff" stroke="#1d0238" stroke-width="5" stroke-linejoin="round"/>
+<path d="m246 48 17 9M302 48l-17 9" stroke="#1d0238" stroke-width="6" stroke-linecap="round"/><circle cx="257" cy="64" r="4.500" fill="#1d0238"/><circle cx="291" cy="64" r="4.500" fill="#1d0238"/>
+<path d="M254 80h40l-5 14h-30z" fill="#1d0238"/><path d="M260 80h28v5h-28z" fill="#fff"/>
+<!-- faísca do choque -->
+<path d="m352 60 8 17 19-6-8 18 17 10-20 4 2 20-15-13-14 14 1-20-20-3 17-11-9-17 19 5z" fill="#fff" stroke="#1d0238" stroke-width="4" stroke-linejoin="round"/>
+</svg>

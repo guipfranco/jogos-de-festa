@@ -1,21 +1,35 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Jogos de festa</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><link rel="stylesheet" href="/base.css"></head>
-<body><main id="app"></main><div id="aviso" role="status"></div>
+<body class="inicio"><main id="app"></main><div id="aviso" role="status"></div>
 <script type="module">
-import{INFO,LISTA}from'/jogos/indice.js';import{ORIGINAL,inspirado}from'/jogos/originais.js';
+import{INFO,LISTA}from'/jogos/indice.js';import{inspirado}from'/jogos/originais.js';import{cartaz,letra}from'/cartaz.js';
 const app=document.getElementById('app'),esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 let id=new URLSearchParams(location.search).get('jogo');
+// O que a pessoa escolheu para filtrar fica guardado no aparelho.
+const FAIXAS=[[2,3,'2 ou 3'],[4,5,'4 ou 5'],[6,8,'6 a 8'],[9,20,'9 ou +']],JEITOS=[['tv','Temos TV'],['rapido','Coisa rápida'],['facil','Fácil de explicar']];
+let f={n:null,j:[]},sala=null;try{f={...f,...JSON.parse(localStorage.getItem('filtro'))}}catch{}
+const passa=i=>f.j.every(j=>j==='rapido'?i.minutos<=15:i[j]);
+// Com o número de pessoas marcado, vem antes o jogo que fica melhor com essa gente; sem ele, vale a ordem da lista.
+function mural(){const g=FAIXAS[f.n],cabe=([,i])=>!g||i.min<=g[1]&&i.max>=g[0]&&(g[0]<9||i.max>=10),bom=([,i])=>g&&i.melhor[0]<=g[1]&&i.melhor[1]>=g[0]?1:0,l=LISTA.filter(([,i])=>passa(i)).filter(cabe).sort((a,b)=>bom(b)-bom(a));
+ return l.length?`<div class="mural">${l.map(([k])=>cartaz(k,{attr:`data-id="${k}"`})).join('')}</div>`:'<p class="vazio">Nenhum jogo serve para tudo isso. Desmarque alguma coisa.</p>'}
+const filtro=()=>`<div class="filtro"><b>Quantas pessoas?</b><div class="seg">${FAIXAS.map(([,,t],k)=>`<button data-n="${k}" aria-pressed="${f.n===k}">${t}</button>`).join('')}</div><div class="fichas corre">${JEITOS.map(([k,t])=>`<button data-j="${k}" aria-pressed="${f.j.includes(k)}">${t}</button>`).join('')}</div></div>`;
 function mostra(){const i=INFO[id];
- app.innerHTML=i?`<div class="topo"><button class="link" id="volta">Todos os jogos</button></div><h1>${esc(i.nome)}</h1><p>${esc(i.resumo)}</p><p class="sub">De ${i.min} a ${i.max} pessoas. ${esc(inspirado(id))}.</p><ol>${i.como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${i.umCelular?`<a class="bt" href="${i.umCelular}">Jogar com um celular só</a>`:''}<form class="pe" id="cria"><label for="nome"><b>Seu nome</b></label><input id="nome" maxlength="16" autocomplete="given-name" required><button class="go">Criar sala</button></form>`
- :`<h1>Jogos de festa</h1><p>Todo mundo na mesma sala, cada um no seu celular.</p><div id="aberta"></div><form id="entra"><label for="cod"><b>Já tem uma sala? Código de 4 letras</b></label><input id="cod" maxlength="4" pattern="[A-Za-z]{4}" autocomplete="off" autocapitalize="characters" required><button>Entrar</button></form><h2>Ou escolha um jogo</h2><div class="jogos">${LISTA.map(([k,i])=>`<button data-id="${k}" style="--j:${i.cor}">${esc(i.nome)}<span class="orig">Tipo ${esc(ORIGINAL[k]?.[0]??'')}</span><span>${esc(i.resumo)} De ${i.min} a ${i.max}.</span></button>`).join('')}</div>`;
- app.style.setProperty('--j',i?.cor??'#333');if(!i)aberta()}
+ app.innerHTML=i?`<div class="volta"><button class="link" id="volta">Todos os jogos</button></div>${cartaz(id,{tag:'div',classe:'alto',titulo:'h1'})}<div class="pagina"><div id="leva"></div><form id="cria"><label for="nome"><b>Seu nome</b></label><input id="nome" maxlength="16" autocomplete="given-name" required><button class="go">Criar sala</button></form><h2>Como se joga</h2><ol>${i.como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${i.umCelular?`<a class="bt" href="${i.umCelular}">Jogar com um celular só</a>`:''}<p class="sub">${esc(inspirado(id))}.</p></div>`
+ :`<div class="abre"><h1>Jogos de festa</h1><div id="aberta"></div><form id="entra"><input id="cod" aria-label="Código da sala, 4 letras" placeholder="Código da sala" maxlength="4" pattern="[A-Za-z]{4}" autocomplete="off" autocapitalize="characters" required><button>Entrar</button></form></div>${filtro()}<div id="mural">${mural()}</div>`;
+ document.body.style.setProperty('--j',i?.cor??'#17130a');aberta()}
 // Quem saiu da sala sem querer volta para ela num toque, se ela ainda existir.
-async function aberta(){let c;try{c=localStorage.getItem('ultima-sala')}catch{}if(!c||!/^[A-Z]{4}$/.test(c))return;const r=await fetch('/api/salas/'+c).catch(()=>null),l=document.getElementById('aberta');if(r?.ok&&l)l.innerHTML=`<a class="bt" href="/s/${c}">Voltar para a sala ${c}</a>`}
+async function aberta(){let c;try{c=localStorage.getItem('ultima-sala')}catch{}if(!c||!/^[A-Z]{4}$/.test(c))return;if(sala!==c){const r=await fetch('/api/salas/'+c).catch(()=>null);if(!r?.ok)return;sala=c}
+ const l=document.getElementById('aberta'),v=document.getElementById('leva');if(l)l.innerHTML=`<a class="bt" href="/s/${c}">Voltar para a sala ${c}</a>`;if(v)v.innerHTML=`<button class="go" data-leva="${c}">Jogar com a turma da sala ${c}</button><p class="sub">Ou crie outra sala:</p>`}
+// Leva a sala que já existe para este jogo, sem ninguém precisar entrar de novo.
+async function leva(b){b.disabled=true;const c=b.dataset.leva;try{const r=await fetch(`/api/salas/${c}/acao`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:localStorage.getItem('sala-'+c),a:'escolher',jogo:id})}),j=await r.json();if(!r.ok)throw Error(j.erro);location.href='/s/'+c}catch(x){diz(x.message);b.disabled=false}}
+let some;function diz(t){const a=document.getElementById('aviso');a.textContent=t;clearTimeout(some);some=setTimeout(()=>a.textContent='',4000)}
 // O botão voltar do celular volta para a lista, não para fora do site.
 const vai=j=>{id=j;history.pushState(null,'',j?'/?jogo='+j:'/');mostra();scrollTo(0,0)};onpopstate=()=>{id=new URLSearchParams(location.search).get('jogo');mostra()};
-app.onclick=e=>{const b=e.target.closest('[data-id]');if(b)vai(b.dataset.id);if(e.target.id==='volta')vai(null)};
+app.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.id)return vai(d.id);if(d.leva)return leva(b);if(b.id==='volta')return vai(null);
+ if(d.n)f.n=f.n===+d.n?null:+d.n;else if(d.j)f.j=f.j.includes(d.j)?f.j.filter(x=>x!==d.j):[...f.j,d.j];else return;try{localStorage.setItem('filtro',JSON.stringify(f))}catch{}
+ document.querySelector('.filtro').outerHTML=filtro();document.getElementById('mural').innerHTML=mural()};
 app.onsubmit=async e=>{e.preventDefault();if(e.target.id==='entra')return location.href='/s/'+document.getElementById('cod').value.toUpperCase();
  const b=e.target.querySelector('button');b.disabled=true;
- try{const r=await fetch('/api/salas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jogo:id,nome:document.getElementById('nome').value})}),j=await r.json();if(!r.ok)throw Error(j.erro);localStorage.setItem('sala-'+j.cod,j.token);location.href='/s/'+j.cod}catch(x){document.getElementById('aviso').textContent=x.message;b.disabled=false}};
+ try{const r=await fetch('/api/salas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jogo:id,nome:document.getElementById('nome').value})}),j=await r.json();if(!r.ok)throw Error(j.erro);localStorage.setItem('sala-'+j.cod,j.token);location.href='/s/'+j.cod}catch(x){diz(x.message);b.disabled=false}};
 mostra();
 </script></body></html>

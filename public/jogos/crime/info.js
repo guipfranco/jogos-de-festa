@@ -1,4 +1,4 @@
-export default { nome: 'Quem Foi?', resumo: 'Um crime absurdo, um perito que só dá pistas tortas e o culpado sentado à mesa.', min: 4, max: 12, cor: '#7a1f3d', grupo: true,
+export default { nome: 'Deception', minutos: 25, tv: false, facil: false, melhor: [5, 10], resumo: 'Um crime absurdo, um perito que só dá pistas tortas e o culpado sentado à mesa.', min: 4, max: 12, cor: '#7a1f3d', grupo: true,
   como: ['Uma pessoa é o perito. Ele conhece a solução, mas não pode falar: só marca pistas.',
     'Cada um dos outros tem armas e vestígios à vista de todos. Em segredo, a pessoa culpada escolhe uma arma e um vestígio dos seus.',
     'Conversem sobre as pistas. São 3 rodadas, e em cada nova rodada o perito troca um painel.',

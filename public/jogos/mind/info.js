@@ -1,6 +1,6 @@
 // Quem inclui 5 a 8 pessoas é variação nossa: o jogo original vai de 2 a 4.
 export default {
-  nome: 'Sem Combinar', resumo: 'Baixem as cartas em ordem, sem dizer uma palavra.', min: 2, max: 8, cor: '#1f2a44', grupo: true,
+  nome: 'The Mind', minutos: 15, tv: false, facil: true, melhor: [2, 4], resumo: 'Baixem as cartas em ordem, sem dizer uma palavra.', min: 2, max: 8, cor: '#1f2a44', grupo: true,
   como: [
     'Todos jogam juntos. Na fase 1 cada pessoa recebe uma carta de 1 a 100; na fase 2, duas; e assim por diante.',
     'Baixem todas as cartas em ordem crescente. Não há vez: quem acha que tem a menor, baixa. É proibido falar, fazer sinal ou mostrar a tela.',

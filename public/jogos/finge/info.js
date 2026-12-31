@@ -1,5 +1,5 @@
 export default {
-  nome: 'Disfarça', resumo: 'Todo mundo cumpre a mesma ordem com o corpo, menos uma pessoa, que não sabe qual é.', min: 3, max: 10, cor: '#9f1239',
+  nome: 'Fakin\' It', minutos: 15, tv: false, facil: true, melhor: [4, 7], resumo: 'Todo mundo cumpre a mesma ordem com o corpo, menos uma pessoa, que não sabe qual é.', min: 3, max: 10, cor: '#9f1239',
   como: [
     'Todos recebem no celular a mesma ordem secreta: levantar a mão, mostrar um número, apontar, fazer uma cara. Uma pessoa não recebe e finge.',
     'Na contagem, todos fazem o gesto juntos e seguram. Tudo dá para fazer sentado. Quem não ergue os braços joga bem com os tipos cabeça e cara.',

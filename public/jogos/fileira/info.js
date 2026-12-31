@@ -1,5 +1,5 @@
 export default {
-  nome: 'Fileira', resumo: 'Baixe um grupo mais forte ou pegue uma da mesa. Sem mudar a ordem da mão.', min: 2, max: 5, cor: '#8a5a00',
+  nome: 'Scout', minutos: 20, tv: false, facil: false, melhor: [3, 5], resumo: 'Baixe um grupo mais forte ou pegue uma da mesa. Sem mudar a ordem da mão.', min: 2, max: 5, cor: '#8a5a00',
   como: [
     'Sua mão é uma fileira de bandeirinhas e a ordem nunca muda. Vale o número grande. Só no começo da rodada você pode virar todas de uma vez.',
     'Na sua vez, baixe uma bandeirinha ou várias vizinhas, iguais (5 5 5) ou em sequência (3 4 5), que vençam a mesa. Cada uma que você vence dá 1 ficha.',

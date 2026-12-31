@@ -1,5 +1,5 @@
 export default {
-  nome: 'Fogos às Cegas', resumo: 'Todo mundo vê as suas cartas, menos você.', min: 2, max: 5, cor: '#3f2b96', grupo: true,
+  nome: 'Hanabi', minutos: 25, tv: false, facil: false, melhor: [3, 4], resumo: 'Todo mundo vê as suas cartas, menos você.', min: 2, max: 5, cor: '#3f2b96', grupo: true,
   como: [
     'Todos juntos montam a queima de fogos: cada cor sobe na ordem, do 1 ao 5. De cada cor há três cartas 1, duas de 2, 3 e 4, e um só 5.',
     'Você vê as cartas dos outros, mas não as suas. Na sua vez, faça uma coisa só: dar uma dica, soltar uma carta ou descartar.',

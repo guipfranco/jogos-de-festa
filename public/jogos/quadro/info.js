@@ -1,5 +1,5 @@
 export default {
-  nome: 'Título Falso', resumo: 'Desenhe uma frase maluca, invente títulos falsos e ache o verdadeiro.', min: 3, max: 8, cor: '#15803d',
+  nome: 'Drawful', minutos: 20, tv: true, facil: true, melhor: [4, 7], resumo: 'Desenhe uma frase maluca, invente títulos falsos e ache o verdadeiro.', min: 3, max: 8, cor: '#15803d',
   como: [
     'Cada pessoa desenha uma frase maluca que só ela vê. Não vale escrever no desenho.',
     'Os desenhos aparecem um a um, e todos, menos quem desenhou, inventam um título que pareça o verdadeiro.',

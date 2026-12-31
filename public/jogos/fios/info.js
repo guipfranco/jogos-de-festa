@@ -1,6 +1,6 @@
 import { MISSOES } from './missoes.js';
 export default {
-  nome: 'Apagão', resumo: 'Religuem a luz do prédio juntos, sem mostrar os fios.', min: 2, max: 5, cor: '#0b5c8a', grupo: true,
+  nome: 'Bomb Busters', minutos: 25, tv: false, facil: false, melhor: [3, 5], resumo: 'Religuem a luz do prédio juntos, sem mostrar os fios.', min: 2, max: 5, cor: '#0b5c8a', grupo: true,
   como: [
     'Toda fileira vai do menor para o maior, da esquerda para a direita, inclusive as dos outros. Você só vê os números dos seus fios. Há quatro de cada número.',
     'Na sua vez, aponte um fio de alguém e diga o número. Você precisa ter um igual. Acertou, os dois ficam ligados.',

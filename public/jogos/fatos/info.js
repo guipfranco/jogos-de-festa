@@ -1,5 +1,5 @@
 export default {
-  nome: 'Quanto de Você', resumo: 'Perguntas de número sobre a turma, e cada um acha o seu lugar na fila.', min: 4, max: 8, cor: '#0f766e', grupo: true,
+  nome: 'Fun Facts', minutos: 20, tv: false, facil: true, melhor: [5, 8], resumo: 'Perguntas de número sobre a turma, e cada um acha o seu lugar na fila.', min: 4, max: 8, cor: '#0f766e', grupo: true,
   como: [
     'Sai uma pergunta que se responde com um número sobre você. Cada um responde em segredo.',
     'Um por vez, cada pessoa põe a sua seta fechada na fila: maior em cima, menor embaixo. Não vale dar pista da resposta.',

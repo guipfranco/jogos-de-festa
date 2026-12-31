@@ -1,5 +1,5 @@
 export default {
-  nome: 'Pensei Igual', resumo: 'Escreva o mesmo que outra pessoa. Melhor ainda se for uma só.', min: 3, max: 8, cor: '#b0126b',
+  nome: 'Dito!', minutos: 15, tv: false, facil: true, melhor: [4, 8], resumo: 'Escreva o mesmo que outra pessoa. Melhor ainda se for uma só.', min: 3, max: 8, cor: '#b0126b',
   como: [
     'Sai uma categoria. Todo mundo escreve, em segredo, três respostas que os outros também escreveriam.',
     'Cada resposta vai numa casa da sua grade. Você escolhe qual.',

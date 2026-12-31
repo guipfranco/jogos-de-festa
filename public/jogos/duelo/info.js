@@ -1,5 +1,5 @@
 export default {
-  nome: 'Duelo', resumo: 'Duas respostas se enfrentam e a sala vota na mais engraçada.', min: 3, max: 12, cor: '#6a1b9a',
+  nome: 'Quiplash', minutos: 20, tv: true, facil: true, melhor: [4, 8], resumo: 'Escreva a resposta mais engraçada. A sala vota entre duas.', min: 3, max: 12, cor: '#6a1b9a', capa: { cor: '#4a0f7d', tinta: '#ffffff', tam: 1.25 },
   como: [
     'Cada pessoa completa em segredo duas frases com a resposta mais engraçada que conseguir.',
     'Cada frase foi para duas pessoas. As duas respostas aparecem sem nome e o resto da sala vota.',

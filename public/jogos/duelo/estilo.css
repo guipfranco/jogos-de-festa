@@ -1,3 +1,8 @@
+/* Quiplash: quadrinho de briga. Papel creme, traço grosso e sombra dura. */
+body[data-jogo=duelo]{--fundo:#fff4d6;--tinta:#1d0238;--cinza:#5c4470;--linha:#d9c59a;--papel:#fff;--canto:14px}
+[data-jogo=duelo] h1{font-size:40px;line-height:1.02;letter-spacing:.01em}[data-jogo=duelo] .telao h1{font-size:2.5em}
+[data-jogo=duelo] :is(button:not(.link,.cartaz,.gente button,:disabled),a.bt){border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta)}[data-jogo=duelo] :is(button:not(.link,.cartaz,.gente button,:disabled),a.bt):active{transform:translate(4px,4px);box-shadow:none}
+[data-jogo=duelo] :is(input,textarea){border:3px solid var(--tinta)}
 /* Só regras que começam com [data-jogo=duelo]. Os dois cantos do duelo: roxo (--j) e laranja. */
 [data-jogo=duelo] .frase{font-size:28px;line-height:1.25}
 [data-jogo=duelo] .vao{display:inline-block;width:3.2em;height:.9em;border-bottom:3px solid var(--j);vertical-align:baseline}
