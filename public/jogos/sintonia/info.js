@@ -1,1 +1,14 @@
-export default { nome: 'Sintonia', resumo: 'Escreva o mesmo que outra pessoa. Mas só uma.', min: 3, max: 8, cor: '#b0126b', como: ['Em construção.'], cfg: {} };
+export default {
+  nome: 'Pensei Igual', resumo: 'Escreva o mesmo que outra pessoa. Melhor ainda se for uma só.', min: 3, max: 8, cor: '#b0126b',
+  como: [
+    'Sai uma categoria. Todo mundo escreve, em segredo, três respostas que os outros também escreveriam.',
+    'Cada resposta vai numa casa da sua grade. Você escolhe qual.',
+    'Mais gente escreveu a mesma coisa: 1 ponto. Exatamente uma pessoa: 3 pontos (2 pontos se vocês são três).',
+    'Linha ou coluna só com acertos: mais 3 pontos.',
+    'Cada rodada tem três categorias e enche a grade.',
+  ],
+  cfg: {
+    rodadas: { rotulo: 'Rodadas', padrao: 2, opcoes: [[1, '1'], [2, '2'], [3, '3']] },
+    tempo: { rotulo: 'Tempo para escrever', padrao: 60, opcoes: [[45, '45 s'], [60, '60 s'], [90, '90 s']] },
+  },
+};
