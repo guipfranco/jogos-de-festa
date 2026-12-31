@@ -1,1 +1,52 @@
-/* Só regras que começam com [data-jogo=crime] */
+/* Só regras que começam com [data-jogo=crime]. Pasta de inquérito: papel pardo, carimbo vinho. Arma é cheia, vestígio é tracejado. */
+[data-jogo=crime]{--fundo:#f6efe1;--pardo:#e6d5b4;--ocre:#8a5a00;--linha:#cdbb98;--cinza:#5f5646}
+[data-jogo=crime] .crime{flex:1;display:flex;flex-direction:column;gap:12px}[data-jogo=crime] main:not(.telao){padding-inline:14px}
+[data-jogo=crime] h1{font-size:28px}[data-jogo=crime] small{font-size:14px}
+[data-jogo=crime] button.link{min-height:44px;font-size:16px;justify-self:start}
+[data-jogo=crime] .papel{align-content:center;gap:2px;width:100%;border-style:dashed;background:var(--pardo);color:var(--tinta);font-weight:400}
+[data-jogo=crime] .papel>b{color:var(--j);font-size:20px}
+[data-jogo=crime] .aberto{height:216px;gap:6px;border-style:solid;background:#fff}[data-jogo=crime] .aberto>b{font-size:30px}[data-jogo=crime] .aberto strong{font-size:19px}
+[data-jogo=crime] .nota{padding:10px 12px;border:2px solid var(--j);border-radius:8px;background:#fff}
+[data-jogo=crime] :is(.duas,.ops){display:grid;grid-template-columns:1fr 1fr;gap:6px}[data-jogo=crime] .duas{gap:10px}
+[data-jogo=crime] .col{display:grid;gap:6px;align-content:start}
+[data-jogo=crime] .k{min-height:46px;padding:4px 6px;font-size:16px;line-height:1.15;border-color:var(--j);border-radius:6px;color:var(--tinta);font-weight:600}
+[data-jogo=crime] .v .k{border-style:dashed;border-color:var(--ocre)}
+[data-jogo=crime] .k.suspeita{background:#ffd84d;border-style:solid;border-color:var(--tinta)}[data-jogo=crime] .k.descartada{background:none;color:#6d6454;text-decoration:line-through;border-color:var(--linha);font-weight:400}
+[data-jogo=crime] .k[aria-pressed=true]{background:var(--j);border-color:var(--j);color:#fff;text-decoration:none}[data-jogo=crime] .v .k[aria-pressed=true]{background:var(--ocre);border-color:var(--ocre)}
+[data-jogo=crime] .ops button{min-height:50px;padding:6px;font-size:17px}[data-jogo=crime] .ops small{display:block;font-weight:400;color:inherit}
+[data-jogo=crime] .faixa{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-inline:-14px;padding:6px 14px;background:var(--pardo);border-block:2px solid var(--linha)}
+[data-jogo=crime] .faixa button{min-height:52px;padding:3px;border:1px solid var(--linha);border-radius:4px;color:var(--tinta);font-size:15px;line-height:1.1;gap:2px}[data-jogo=crime] .faixa small{font-size:12px;font-weight:400}[data-jogo=crime] .faixa b{color:var(--j)}
+[data-jogo=crime] .faixa .vazia{background:none;border-style:dashed}[data-jogo=crime] .faixa .nova{border:2px solid var(--j)}[data-jogo=crime] .faixa [aria-expanded=true]{outline:2px solid var(--tinta)}
+[data-jogo=crime] .inteiro{grid-column:1/-1;padding:8px;background:#fff;border-radius:6px;font-size:16px}[data-jogo=crime] .inteiro ul{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+[data-jogo=crime] .sim{font-weight:800;color:var(--j);text-decoration:underline;text-underline-offset:3px}
+[data-jogo=crime] .tit{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:-12px}[data-jogo=crime] .sub{font-size:15px}
+[data-jogo=crime] :is(.gentes,.paineis){display:grid;gap:6px}
+[data-jogo=crime] :is(.gentes,.paineis) section{display:grid;gap:8px;border:2px solid var(--linha);border-left:8px solid var(--p,var(--j));border-radius:8px;background:#fff;padding:0 8px}
+[data-jogo=crime] .paineis section:not(:has(.cab)){padding-block:10px}[data-jogo=crime] :is(.gentes,.paineis) section:has(.ops,.duas){padding-bottom:8px}
+[data-jogo=crime] .cab{display:flex;justify-content:flex-start;gap:8px;min-height:46px;padding:4px 0;border:0;background:none;color:var(--tinta);text-align:left}[data-jogo=crime] .cab small{font-weight:400}[data-jogo=crime] .cab span small{display:block;line-height:1.2;color:var(--tinta)}
+[data-jogo=crime] .cab i{margin-left:auto;flex:none;width:10px;height:10px;border:solid var(--tinta);border-width:0 3px 3px 0;transform:rotate(45deg);margin-right:6px}[data-jogo=crime] .cab[aria-expanded=true] i{transform:rotate(225deg)}
+[data-jogo=crime] .fora{background:none}[data-jogo=crime] .fora .cab b{text-decoration:line-through;font-weight:400}
+[data-jogo=crime] .fixo{position:sticky;bottom:0;z-index:3;margin-inline:-14px;padding:10px 14px 14px;margin-bottom:-20px;background:var(--fundo);border-top:2px solid var(--linha)}[data-jogo=crime] .dois{grid-template-columns:3fr 2fr;align-items:center}[data-jogo=crime] .dois button{padding-inline:6px}[data-jogo=crime] .fixo p{font-size:16px;text-align:center}
+[data-jogo=crime] :is(.acus,.papeis){list-style:none;margin:0;padding:0;display:grid;gap:6px}
+[data-jogo=crime] .acus li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:#fff;border:2px solid var(--linha);border-radius:8px;font-size:16px;line-height:1.25}
+[data-jogo=crime] :is(.errado,.certo){padding:2px 8px;border:3px solid;border-radius:4px;transform:rotate(-4deg);text-transform:uppercase;font-size:.9em;white-space:nowrap;display:inline-block;flex:none}[data-jogo=crime] .errado{color:#a3121f}[data-jogo=crime] .certo{color:#1b6b2a}
+[data-jogo=crime] .solucao{justify-items:center;text-align:center}[data-jogo=crime] .quem{font-size:1.7em;line-height:1.1;color:var(--j)}
+[data-jogo=crime] .papeis{grid-template-columns:1fr 1fr}[data-jogo=crime] .papeis li{display:grid;padding:6px 10px;border-left:6px solid var(--p);background:#fff;border-radius:4px;line-height:1.25;overflow-wrap:anywhere}[data-jogo=crime] .papeis span{font-size:.85em}
+/* Telão */
+[data-jogo=crime] .telao h1{font-size:1.8em}
+[data-jogo=crime] .telao:has(.quadro){padding:1vh 2vw;gap:0;height:100dvh;min-height:0;overflow:hidden}
+[data-jogo=crime] .telao:has(.quadro) .topo{font-size:2.6vh;min-height:4.5vh}
+[data-jogo=crime] .quadro{flex:1;display:flex;flex-direction:column;gap:1.2vh;min-height:0}
+[data-jogo=crime] .telao .quadro h1{font-size:4.6vh}[data-jogo=crime] .linha{display:flex;justify-content:space-between;align-items:baseline;gap:2vw;font-size:2.8vh}
+[data-jogo=crime] .tpis{display:grid;grid-template-columns:repeat(6,1fr);gap:.6vw}
+[data-jogo=crime] .tpis section{padding:.8vh .7vw;background:var(--pardo);border:2px solid var(--linha);border-radius:6px;font-size:2.3vh;line-height:1.25}[data-jogo=crime] .tpis ul{list-style:none;margin:0;padding:0}[data-jogo=crime] .tpis .nova{border-color:var(--j)}
+[data-jogo=crime] .tpis li{padding:0 .3vw;white-space:nowrap}[data-jogo=crime] .tpis .nao{color:#6d6454}[data-jogo=crime] .tpis .sim{background:var(--j);color:#fff;border-radius:3px;text-decoration:none}
+[data-jogo=crime] .ultima{font-size:2.8vh}
+[data-jogo=crime] .tgente{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--col),1fr);grid-template-rows:repeat(var(--lin),1fr);gap:.8vh .7vw;font-family:"Roboto Condensed","Arial Narrow",system-ui,"Segoe UI",sans-serif;font-size:min(4.75vw/var(--col),54vh/(var(--lin)*(var(--n) + 1.6)*1.2),3.6vh)}
+[data-jogo=crime] .pilhada{font-size:min(9vw/var(--col),52vh/((var(--n)*2 + 3)*1.2),4.4vh)}[data-jogo=crime] .pilhada .duas{grid-template-columns:1fr}
+[data-jogo=crime] .tgente section{border-left:.6vw solid var(--p);background:#fff;border-radius:6px;padding:.3em .5em;line-height:1.2;overflow:hidden}
+[data-jogo=crime] .tgente .q{display:block;margin:-.3em -.5em .15em;padding:.1em .5em;background:color-mix(in srgb,var(--p) 18%,#fff);white-space:nowrap}
+[data-jogo=crime] .tgente small{font-size:.8em;font-weight:400}[data-jogo=crime] .tgente .duas{gap:.4em}[data-jogo=crime] .tgente .col{gap:0}[data-jogo=crime] .tgente .col>small{display:none}
+[data-jogo=crime] .tgente .col .k{min-height:0;padding:0;border:0;font-size:1em;line-height:1.2;font-weight:700;white-space:nowrap}[data-jogo=crime] .tgente .v{border-left:3px dashed var(--ocre);padding-left:.4em}[data-jogo=crime] .tgente .v .k{font-weight:400}
+[data-jogo=crime] .pilhada .v{border-left:0;border-top:3px dashed var(--ocre);padding:.3em 0 0}
+[data-jogo=crime] .telao .papeis{grid-template-columns:repeat(4,1fr);font-size:.8em}[data-jogo=crime] .telao .crime{gap:1.4vh}[data-jogo=crime] .telao .solucao small{display:none}[data-jogo=crime] .telao .solucao{padding:1vh}[data-jogo=crime] .telao[data-tela=fim] h1{font-size:1.6em}

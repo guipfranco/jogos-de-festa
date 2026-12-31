@@ -1,1 +1,9 @@
-export default { nome: 'Quem Foi?', resumo: 'Um crime, um perito que só dá pistas tortas e o culpado na mesa.', min: 4, max: 12, cor: '#7a1f3d', como: ['Em construção.'], cfg: {} };
+export default { nome: 'Quem Foi?', resumo: 'Um crime absurdo, um perito que só dá pistas tortas e o culpado sentado à mesa.', min: 4, max: 12, cor: '#7a1f3d', grupo: true,
+  como: ['Uma pessoa é o perito. Ele conhece a solução, mas não pode falar: só marca pistas.',
+    'Cada um dos outros tem armas e vestígios à vista de todos. Em segredo, a pessoa culpada escolhe uma arma e um vestígio dos seus.',
+    'Conversem sobre as pistas. São 3 rodadas, e em cada nova rodada o perito troca um painel.',
+    'Cada um tem uma única tentativa: a pessoa, a arma e o vestígio, os três certos.',
+    'Com 6 ou mais, há um cúmplice e uma testemunha. Se a mesa acertar, a pessoa culpada ainda vence se apontar a testemunha.'],
+  cfg: { cartas: { rotulo: 'Armas e vestígios por pessoa', padrao: 4, opcoes: [[3, '3 de cada'], [4, '4 de cada'], [5, '5 de cada']] },
+    tempo: { rotulo: 'Conversa por rodada', padrao: 180, opcoes: [[0, 'Sem limite'], [120, '2 min'], [180, '3 min'], [300, '5 min']] },
+    extras: { rotulo: 'Cúmplice e testemunha, com 6 ou mais', padrao: true, opcoes: [[true, 'Com'], [false, 'Sem']] } } };
