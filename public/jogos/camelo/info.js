@@ -9,6 +9,6 @@ export default {
   ],
   cfg: {
     edicao: { rotulo: 'Corrida', padrao: 'cinco', opcoes: [['cinco', 'Só os cinco jegues'], ['bodes', 'Com dois bodes na contramão']] },
-    tempo: { rotulo: 'Tempo por vez', padrao: 60, opcoes: [[0, 'Sem limite'], [30, '30 s'], [60, '60 s']] },
+    tempo: { rotulo: 'Tempo por vez (auto: 60 s, ou 30 s com 6 ou mais pessoas)', padrao: 'auto', opcoes: [['auto', 'Auto'], [30, '30 s'], [60, '60 s'], [0, 'Sem limite']] },
   },
 };

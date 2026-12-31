@@ -137,6 +137,10 @@ test('tempo e seguir: rola o dado de quem está na vez', () => {
   const x = comeca(3, { tempo: 30 }), a = vez(x); x.passa(29); assert.equal(vez(x), a); x.passa(2); assert.notEqual(vez(x), a); assert.equal(din(x, a), 4); assert.equal(d(x).reg.at(-1).auto, true); assert.ok(x.S.fimEm);
   let i = 0; while (x.S.tela !== 'fim') { x.faz(1, 'seguir'); assert.ok(i++ < 200); }
 });
+test('tempo automático: 60 s por vez, 30 s com 6 ou mais, e volta a 60 se a mesa diminui', () => {
+  for (let n = 3; n <= 8; n++) { const x = comeca(n), s = n >= 6 ? 30 : 60; assert.equal(x.S.fimEm - x.agora, s * 1000); x.passa(5); joga(x, 'etapa', { b: 0 }); assert.equal(x.S.fimEm - x.agora, s * 1000); }
+  const x = comeca(6); x.faz(1, 'tirar', { id: d(x).ordem.find(k => k !== 1 && k !== vez(x)) }); joga(x, 'etapa', { b: 0 }); assert.equal(x.S.fimEm - x.agora, 60000); assert.equal(comeca(8, { tempo: 60 }).S.fimEm, 1e6 + 60000);
+});
 test('fora de hora, repetida ou estragada', () => {
   const x = comeca(3), a = vez(x), b = d(x).ordem[1], k = d(x).n; nega(() => x.faz(a, 'continuar'));
   for (const q of ['rolar', 'etapa', 'corrida', 'placa']) { nega(() => x.faz(b, q, { k, b: 1, em: 'vence', casa: 9, lado: 1 }), /vez/); nega(() => x.faz(a, q, { b: 1, em: 'vence', casa: 9, lado: 1 }), /andou/); }

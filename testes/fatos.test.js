@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { sala } from './ajuda.js'; import { normal, entrar } from '../nucleo.js'; import { ficam } from '../jogos/fatos/regras.js'; import { PACOTES } from '../jogos/fatos/conteudo.js'; import { escreve, le } from '../public/jogos/fatos/numero.js'; import { JOGOS } from '../jogos/indice.js';
+import { sala } from './ajuda.js'; import { normal, entrar } from '../nucleo.js'; import { ficam } from '../jogos/fatos/regras.js'; import { PACOTES } from '../jogos/fatos/conteudo.js'; import { escreve, le } from '../public/jogos/fatos/numero.js'; import { JOGOS } from '../jogos/indice.js'; import telas from '../public/jogos/fatos/telas.js';
 const Q = { t: 'Quantos tios você tem?', um: 'tio', varios: 'tios', min: 0, max: 1e6, dec: 0 };
 const dev = (x, id) => +x.S.jog.find(j => j.id === id).dev.slice(1), id = (x, i) => x.S.jog.find(j => j.dev === 'd' + i).id;
 const abre = (n, cfg) => { const x = sala('fatos', n, cfg); x.faz(1, 'comecar'); x.S.d.q = Q; return x; };
@@ -35,7 +35,7 @@ test('pontos: tira o mínimo de setas; empate vale; exemplo do livreto', () => {
   }
 });
 for (const n of [4, 8]) test('partida inteira, ' + n, () => {
-  const x = abre(n), comecou = [];
+  const x = abre(n, { rodadas: 8 }), comecou = [];
   for (let r = 1; r <= 8; r++) {
     x.S.d.q = Q; assert.equal(x.S.d.rodada, r); assert.equal(x.S.fimEm, x.agora + 60000); comecou.push(x.S.d.ordem[0]);
     joga(x, r === 1 ? [3, 1, 2, 2, 5, 5, 6, 7] : [1, 2, 3, 4, 5, 6, 7, 8]); assert.equal(x.S.tela, 'ajuste'); assert.equal(x.S.d.vez, comecou.at(-1)); assert.equal(x.S.d.fila[0], x.S.d.vez); fica(x);
@@ -43,6 +43,19 @@ for (const n of [4, 8]) test('partida inteira, ' + n, () => {
     assert.equal(x.S.tela, 'resultado'); assert.equal(x.S.d.res.pts, r === 1 ? n - 1 : n); x.faz(2, 'proxima', { k: x.S.d.k });
   }
   assert.equal(x.S.tela, 'fim'); assert.equal(new Set(comecou.slice(0, n)).size, n); const d = x.ve(0).d; assert.deepEqual([d.pts, d.de, d.feitas.length], [8 * n - 1, 8 * n, 8]);
+});
+test('padrão: cinco perguntas', () => { const x = abre(4); let n = 0; while (x.S.tela !== 'fim') { joga(x, [1, 2, 3, 4]); fica(x); while (x.S.tela === 'revelar') abrir(x); n++; x.faz(1, 'proxima', { k: x.S.d.k }); if (x.S.tela !== 'fim') x.S.d.q = Q; } assert.equal(n, 5); });
+// h de mentira, só para ler o texto das telas.
+const hTela = { esc: String, nome: i => 'P' + i, cor: () => '#000', gente: () => '', botao: t => t, plural: (n, a, b) => n + ' ' + (n === 1 ? a : b), telao: true, assiste: false };
+test('abertura das setas: diz que uma vai sair, sem acusar quem', () => {
+  const x = abre(4); joga(x, [9, 1, 2, 3]); fica(x); const fala = () => telas.revelar(x.ve(0), hTela); abrir(x); assert.match(fala(), /É a primeira/); abrir(x); assert.match(fala(), /É menor que a anterior\. Uma das setas vai sair\./); assert.doesNotMatch(fala(), /Quebrou/);
+  abrir(x); assert.match(fala(), /Cabe na ordem/); abrir(x); assert.deepEqual(x.S.d.res.fila.filter(f => !f.fica).map(f => f.v), [9]);
+  // 3 é maior que a anterior, mas não cabe com 1, 5 e 9.
+  const y = abre(5); joga(y, [1, 5, 9, 2, 3]); fica(y); for (let i = 0; i < 4; i++) abrir(y); assert.match(telas.revelar(y.ve(0), hTela), /É menor que a anterior\. Uma/); const l = y.ve(0); l.d.abertas.push({ id: y.S.d.fila[4], v: 3 }); l.d.fila = [...l.d.fila, 99]; Object.assign(l.d, { cabe: false, certas: 3 }); assert.match(telas.revelar(l, hTela), /Ainda não cabe com as de baixo\. 2 setas vão sair\./);
+});
+test('fim: elogio desconta o acaso e conta as filas perfeitas', () => {
+  const fim = (n, pts) => telas.fim({ d: { pts: pts.reduce((a, b) => a + b), de: n * pts.length, total: 5, feitas: pts.map(p => ({ t: 'Q', pts: p, de: n })) } }, hTela);
+  assert.match(fim(4, [3, 3, 2, 2, 2]), /Hora de conversar/); assert.match(fim(8, [6, 6, 6, 6, 6]), /se conhecem bem/); assert.match(fim(4, [4, 4, 4, 4, 4]), /Perfeito/); assert.match(fim(4, [4, 3, 4, 2, 4]), /<b>3<\/b> de 5/); assert.match(telas.fim({ d: { pts: 0, de: 0, total: 5, feitas: [] } }, hTela), /Nenhuma/);
 });
 test('quem começou muda só a própria seta; outros não', () => {
   const x = abre(4), o = joga(x, [9, 1, 2, 3]), antes = [...x.S.d.fila];

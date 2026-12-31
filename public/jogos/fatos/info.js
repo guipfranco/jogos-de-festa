@@ -8,7 +8,7 @@ export default {
   ],
   cfg: {
     pacotes: { rotulo: 'Pacotes', varios: true, padrao: ['geral'], opcoes: [['geral', 'Geral'], ['reveillon', 'Réveillon e verão'], ['praia', 'Praia'], ['saopaulo', 'São Paulo'], ['minas', 'Minas Gerais'], ['adulto', 'Só adultos (18+)']] },
-    rodadas: { rotulo: 'Perguntas', padrao: 8, opcoes: [[5, '5'], [8, '8'], [12, '12']] },
+    rodadas: { rotulo: 'Perguntas', padrao: 5, opcoes: [[5, '5'], [8, '8'], [12, '12']] },
     tempo: { rotulo: 'Tempo para responder e para colocar a seta', padrao: 60, opcoes: [[30, '30 s'], [60, '60 s'], [0, 'Sem limite']] },
   },
 };

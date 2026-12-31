@@ -15,7 +15,7 @@ await comSala('topten', ['Ana', 'Beto', 'Maria Fernanda S', 'Zé'], async ({ p, 
   const o = p.filter(q => q !== c), lento = o[1];
   await foto(c, '02-tema-ordena'); await foto(o[0], '03-tema-espera'); await foto(telao, '03-telao'); await alvos(c); await cabe('tema');
   await c.locator('.temas button').first().click(); await tela(telao, 'falar'); await dorme(150);
-  await foto(o[0], '04-falar'); await foto(telao, '04-telao'); await toca(o[0], 'Já falei'); await dorme(200); await foto(o[0], '05-falou');
+  await foto(o[0], '04-falar'); await foto(telao, '04-telao'); assert.equal(await o[0].locator('.num').count(), 0); await toca(o[0], 'Ver meu número'); await o[0].locator('.num').waitFor(); await foto(o[0], '04b-numero'); await toca(o[0], 'Já falei'); await dorme(200); await foto(o[0], '05-falou');
   // Quem ordena digita enquanto os outros marcam que falaram: o texto e o foco ficam. Enter passa de campo.
   const campos = c.locator('.notas input'); assert.equal(await campos.count(), 8); await campos.nth(0).click();
   for (const l of 'pastel frio ') { await c.keyboard.type(l); if (l === 'e') await post('acao', { token: tk[0], a: 'falei' }); if (l === 'f') await post('acao', { token: tk[1], a: 'falei' }); }
@@ -38,9 +38,9 @@ await comSala('topten', ['Ana', 'Beto', 'Maria Fernanda S', 'Zé'], async ({ p, 
   let fotoErro = false, fotoVez = false;
   while (!await c.locator('[data-a=proxima]').count()) {
     for (const [i, q] of o.entries()) if (!fotoVez && await q.getByRole('button', { name: 'Virar meu' }).count()) { fotoVez = true; await dorme(1500); await foto(q, '14-minha-vez'); }
-    await vira(); if (!fotoErro && await telao.locator('.agora.ruim').count()) { fotoErro = true; await dorme(1900); await foto(telao, '15-telao-erro'); await foto(o[0], '15-erro'); }
+    await vira(); if (!fotoErro && await telao.locator('.agora.ruim').count()) { fotoErro = true; await dorme(1900); await foto(telao, '15-telao-erro'); await foto(o[0], '15-erro'); await dorme(1800); assert.equal(await o[0].locator('.titulo.erro').count(), 0); assert.ok(await o[0].locator('.titulo > h1').isVisible(), 'o título não voltou'); await foto(o[0], '15b-depois-do-erro'); }
   }
-  await dorme(1900); await o[1].setViewportSize({ width: 360, height: 640 }); await dorme(100); await foto(o[1], '16-fim-rodada-360'); await longo(o[1], 'revelar 360'); await foto(o[1], '18-longo-360'); await longo(telao, 'revelar'); await foto(telao, '18-telao-longo'); await cheia(c, '16-fim-rodada'); await foto(telao, '16-telao'); await cabe('revelar');
+  await dorme(1900); for (const q of o) await q.setViewportSize({ width: 360, height: 640 }); await o[1].setViewportSize({ width: 360, height: 640 }); await dorme(100); await foto(o[1], '16-fim-rodada-360'); await longo(o[1], 'revelar 360'); await foto(o[1], '18-longo-360'); await longo(telao, 'revelar'); await foto(telao, '18-telao-longo'); await cheia(c, '16-fim-rodada'); await foto(telao, '16-telao'); await cabe('revelar');
   for (let i = 0; i < 90 && !await p[0].locator('#app[data-tela=fim]').count(); i++) { await toca(p[0], 'Menu'); await toca(p[0], 'Seguir sem'); await dorme(60); }
   await tela(telao, 'fim'); await dorme(150); await cheia(p[0], '17-fim'); await foto(telao, '17-telao'); await cabe('fim');
 
@@ -48,5 +48,5 @@ await comSala('topten', ['Ana', 'Beto', 'Maria Fernanda S', 'Zé'], async ({ p, 
   await toca(p[0], 'Trocar de jogo'); await p[0].locator('dialog').getByRole('button', { name: 'Escala da Vergonha' }).click(); await tela(p[0], 'lobby'); await toca(p[0], 'Responde também'); await p[0].getByRole('button', { name: 'Tirar Rô' }).click(); await dorme(200);
   for (c = null; ;) { await toca(p[0], 'começar'); await tela(p[3], 'tema'); await dorme(200); for (const q of p) if (await q.locator('.temas').count()) c = q; if (c) break; await toca(p[0], 'Menu'); await toca(p[0], 'Encerrar'); await tela(p[3], 'lobby'); }
   await c.locator('.temas button').last().click(); await tela(c, 'falar'); await toca(c, 'Já falei a minha'); await dorme(200); await cheia(c, '19-ordena-e-responde'); await toca(c, 'Pôr em ordem'); await tela(c, 'ordenar'); await dorme(200); assert.equal(await c.locator('.solta').count(), 8); await cheia(c, '20-ordena-e-responde');
-});
+}, { largura: 360, altura: 640 });
 console.log('ok');

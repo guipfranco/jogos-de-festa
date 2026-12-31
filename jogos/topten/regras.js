@@ -7,6 +7,8 @@ import { ativos, exige, mix, prazo, sorteiaPacotes, texto } from '../../nucleo.j
 //   notas: { id: texto }, ordem: ids do menor ao maior, abertos: quantos já viraram, erros: ids que vieram menores que o anterior }
 // Um tema é [situação, nível 1, nível 10].
 const acabouRodada = S => S.d.vidas <= 0 || S.d.r.abertos >= S.d.r.ordem.length;
+// As vidas param em 8 e os erros crescem com a mesa: com 6 ou mais, cinco rodadas quase sempre acabam em derrota.
+const rodadas = (c, n) => c === 'auto' ? n >= 6 ? 3 : 5 : c;
 const na = (S, tela) => exige(S.tela === tela, 'O jogo já passou dessa etapa.');
 const chefe = (S, j) => exige(j.id === S.d.r.chefe, 'Nesta rodada, outra pessoa ordena.');
 
@@ -40,7 +42,7 @@ export default {
   info,
   comeca(S, agora) {
     const fila = mix(ativos(S).map(j => j.id)), volta = S.cfg.rodadas === 'volta', vidas = Math.min(8, fila.length);
-    S.d = { fila, volta, total: volta ? fila.length : S.cfg.rodadas, foram: [], vidas, max: vidas, feitas: [], seq: 0, r: null };
+    S.d = { fila, volta, total: volta ? fila.length : rodadas(S.cfg.rodadas, fila.length), foram: [], vidas, max: vidas, feitas: [], seq: 0, r: null };
     abre(S, agora);
   },
   acoes: {
@@ -89,7 +91,7 @@ export default {
     Object.assign(v, { tema: r.tema, quem: r.quem });
     if (j && r.nums[j.id]) v.meu = r.nums[j.id];
     if (sou) v.notas = r.notas;
-    if (S.tela === 'falar') { v.falou = r.falou; if (v.meu) v.vez = j.id; return v; }
+    if (S.tela === 'falar') { v.falou = r.falou; if (v.meu && !r.falou.includes(j.id) || sou && r.falou.length === r.quem.length) v.vez = j.id; return v; }
     v.ordem = r.ordem;
     if (S.tela === 'ordenar') { if (sou) v.vez = j.id; return v; }
     const acabou = acabouRodada(S);
