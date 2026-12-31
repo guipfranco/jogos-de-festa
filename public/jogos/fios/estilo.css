@@ -1,1 +1,50 @@
-/* Só regras que começam com [data-jogo=fios] */
+/* Só regras que começam com [data-jogo=fios]. Quadro de luz: fio fechado é azul, conhecido é branco, ligado é cinza. */
+[data-jogo=fios]{--am:#ffd02e;--de:#b3261e;--lig:#e4e6e9}
+[data-jogo=fios] main:not(.telao){padding-inline:12px;gap:8px}
+[data-jogo=fios] main[data-tela=lobby] .seg:has(>:nth-child(8)){grid-auto-flow:row;grid-template-columns:1fr 1fr}[data-jogo=fios] main[data-tela=lobby] .seg:has(>:nth-child(8)) button{justify-items:start;text-align:left;padding-inline:12px}
+[data-jogo=fios] .gam{flex:1;display:flex;flex-direction:column;gap:8px}[data-jogo=fios] .gam h1{font-size:26px}[data-jogo=fios] .gam h2{font-size:18px}
+/* Erros que faltam: janelas acesas */
+[data-jogo=fios] .luz{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;line-height:1.2}
+[data-jogo=fios] .jan{display:flex;gap:4px;padding:5px;border-radius:5px;background:#26313d;flex:none}[data-jogo=fios] .jan i{width:13px;height:17px;border-radius:2px;background:#4a5663}[data-jogo=fios] .jan .acesa{background:var(--am)}
+/* O que já foi ligado de cada número */
+[data-jogo=fios] .placar{display:grid;grid-template-columns:repeat(var(--n),1fr);padding-bottom:9px}
+[data-jogo=fios] .num{position:relative;display:grid;justify-items:center;gap:3px;padding:2px 0 4px;border-block:1px solid var(--linha);font-size:16px;line-height:1.1;background:#fff}
+[data-jogo=fios] .num:first-child{border-left:1px solid var(--linha);border-radius:6px 0 0 6px}[data-jogo=fios] .num:last-child{border-right:1px solid var(--linha);border-radius:0 6px 6px 0}
+[data-jogo=fios] .pt{display:grid;grid-template-columns:6px 6px;gap:2px}[data-jogo=fios] .pt i{width:6px;height:6px;border-radius:50%;border:1px solid var(--j)}[data-jogo=fios] .pt .x{background:var(--j)}
+[data-jogo=fios] .cheio{background:var(--lig)}[data-jogo=fios] .cheio b{color:var(--cinza);text-decoration:line-through}[data-jogo=fios] .tranca{background:var(--tinta);color:#fff}[data-jogo=fios] .tranca .pt i{border-color:#fff}
+[data-jogo=fios] .num em{position:absolute;right:-5px;bottom:-9px;width:10px;height:10px;z-index:1}[data-jogo=fios] :is(.ea,.ma){background:var(--am);border:1px solid var(--tinta);border-radius:50%}[data-jogo=fios] :is(.ed,.md){background:var(--de);transform:rotate(45deg)}
+[data-jogo=fios] .num .ea:has(+.ed){right:1px}[data-jogo=fios] .ea+.ed{right:-11px}
+[data-jogo=fios] :is(.ma,.md){display:inline-block;width:10px;height:10px;margin-right:6px}
+[data-jogo=fios] .notas{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.35}
+[data-jogo=fios] .ult{padding:6px 10px;border-left:4px solid var(--j);background:#fff;font-size:16px;line-height:1.3;text-wrap:wrap}[data-jogo=fios] .ruim{border-color:var(--de);background:#fdecea}
+/* Fios */
+[data-jogo=fios] .fileira{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:2px;width:100%}
+[data-jogo=fios] .f{position:relative;display:grid;place-items:center;min-height:34px;padding:0;border:2px solid var(--j);border-radius:5px;background:#fff;color:var(--tinta);font-size:15px;line-height:1;font-variant-numeric:tabular-nums}
+[data-jogo=fios] .f.costas{background:linear-gradient(90deg,transparent 38%,#ffffff59 38% 48%,transparent 48%),var(--j);color:#fff}
+[data-jogo=fios] .f.am{background:var(--am);border-color:#8a6a00}[data-jogo=fios] .f.de{background:repeating-linear-gradient(135deg,var(--de) 0 5px,#8c1a14 5px 10px);border-color:#6d120d;color:#fff}
+[data-jogo=fios] .f.ok{background:var(--lig);border-color:transparent;color:#5d616b;font-weight:400}[data-jogo=fios] .f.ok b{font-weight:500}[data-jogo=fios] .f.ok.am{background:#fbeeb8}[data-jogo=fios] .f.ok.de{background:#e9c9c6;color:#6d120d}
+[data-jogo=fios] .f .pi{font-size:10px;letter-spacing:-.02em}
+[data-jogo=fios] .f u{position:absolute;z-index:1;right:-9px;top:50%;translate:0 -50%;width:16px;height:16px;border-radius:50%;background:var(--tinta);color:#fff;font:700 13px/15px system-ui,"Segoe UI",sans-serif;text-align:center;text-decoration:none}
+[data-jogo=fios] .sabem::after{content:"";position:absolute;bottom:2px;width:6px;height:6px;border-radius:50%;background:var(--tinta)}[data-jogo=fios] .sabem b{margin-bottom:8px}
+[data-jogo=fios] .grande{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}[data-jogo=fios] .grande .f{min-height:46px;font-size:20px}[data-jogo=fios] .grande .pi{font-size:15px}[data-jogo=fios] .grande .eu{outline:4px solid var(--tinta);outline-offset:-1px;background:#ff9d2e;color:var(--tinta);z-index:1}
+/* Gente */
+[data-jogo=fios] .outros{display:grid;gap:6px}[data-jogo=fios] .alguem{display:grid;gap:3px;width:100%;min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font-weight:400;text-align:left;place-items:stretch}
+[data-jogo=fios] .quem{display:flex;align-items:baseline;gap:6px;font-size:16px;line-height:1.25}[data-jogo=fios] .quem b{color:var(--p);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}[data-jogo=fios] .quem small{margin-left:auto;font-size:14px;white-space:nowrap}[data-jogo=fios] .quem em{font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}
+[data-jogo=fios] .meus{display:grid;gap:4px;padding-top:6px;border-top:2px solid var(--tinta)}[data-jogo=fios] .meus h2{font-size:16px}[data-jogo=fios] .meus small{font-size:14px;font-weight:400}[data-jogo=fios] .meus .f{min-height:40px;font-size:16px}
+/* Painel de escolha: gruda embaixo */
+[data-jogo=fios] .painel{position:sticky;bottom:0;z-index:2;display:grid;gap:8px;margin:auto -12px -20px;padding:12px 12px 16px;background:#fff;border-top:2px solid var(--j)}
+[data-jogo=fios] .nums{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}[data-jogo=fios] .nums button{min-height:46px;padding:0;font-size:20px}[data-jogo=fios] .nums .am{background:var(--am);border-color:#8a6a00;color:var(--tinta)}[data-jogo=fios] .nums [aria-pressed=true]{background:#ff9d2e;border-color:var(--tinta);color:var(--tinta)}
+[data-jogo=fios] .caixa{list-style:none;margin:0;padding:0;display:grid}[data-jogo=fios] .caixa li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--linha);font-size:15px;line-height:1.3}[data-jogo=fios] .caixa small{font-size:14px}[data-jogo=fios] .caixa button{min-height:44px;padding:4px 14px}[data-jogo=fios] .usada{color:var(--cinza)}[data-jogo=fios] .usada b{text-decoration:line-through}
+/* Fim */
+[data-jogo=fios] .predio{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;width:min(100%,300px);padding:12px 12px 0;border-radius:6px 6px 0 0;background:#26313d}[data-jogo=fios] .predio i{height:24px;border-radius:2px;background:#3b4754}[data-jogo=fios] .aceso i{background:var(--am);animation:acende .3s backwards}
+@keyframes acende{from{background:#3b4754}}
+[data-jogo=fios] .aceso i:nth-child(3n){animation-delay:.25s}[data-jogo=fios] .aceso i:nth-child(5n){animation-delay:.5s}[data-jogo=fios] .aceso i:nth-child(7n){animation-delay:.75s}
+/* Telão */
+[data-jogo=fios] .telao .gam{gap:1.3vh}[data-jogo=fios] main.telao{gap:1vh;padding-block:2vh}[data-jogo=fios] .telao .gam h1{font-size:1.4em}[data-jogo=fios] .telao :is(.luz,.ult){font-size:.9em}[data-jogo=fios] .telao .notas{font-size:.7em}[data-jogo=fios] .telao .num{font-size:.9em}
+[data-jogo=fios] .telao .jan i{width:22px;height:28px}[data-jogo=fios] .telao .pt{grid-template-columns:repeat(4,10px)}[data-jogo=fios] .telao .pt i{width:10px;height:10px}
+[data-jogo=fios] .telao .vez .alguem,[data-jogo=fios] .telao .fim .alguem{grid-template-columns:22% 1fr;align-items:center;gap:2vw}[data-jogo=fios] .telao .outros{gap:.8vh}
+[data-jogo=fios] .telao .quem{flex-wrap:wrap;gap:0 .6em;font-size:.85em}[data-jogo=fios] .telao .quem b{width:100%}[data-jogo=fios] .telao .quem :is(small,em){margin:0;font-size:.7em}[data-jogo=fios] .telao .f{min-height:5.2vh;font-size:.95em}[data-jogo=fios] .telao .f .pi{font-size:.65em}
+[data-jogo=fios] .telao .f u{width:26px;height:26px;right:-14px;font-size:20px;line-height:25px}
+[data-jogo=fios] .telao .fim .predio{width:32vw}[data-jogo=fios] .telao .predio i{height:2.6vh}[data-jogo=fios] .telao .fim .f{min-height:5vh}
+[data-jogo=fios] .ini .painel{position:static}[data-jogo=fios] .par{white-space:nowrap}[data-jogo=fios] .onde{font-size:16px;line-height:1.35}[data-jogo=fios] .telao .onde{font-size:1em}
+[data-jogo=fios] .telao .quem b{white-space:normal}
