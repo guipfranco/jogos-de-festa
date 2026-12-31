@@ -84,7 +84,7 @@ const geral = [
   // Trabalho e escola
   'A desculpa mais absurda para um atraso, e o chefe acreditou',
   'O pior jeito de responder “qual é o seu maior defeito?” numa entrevista',
-  'O que vazou na reunião on-line com o microfone aberto?',
+  'O que vazou na reunião online com o microfone aberto?',
   'O parabéns no escritório acabou em confusão porque ___',
   'O motivo mais estranho para pedir folga numa terça-feira',
   'O que não dizer quando te pegam cochilando no trabalho',
