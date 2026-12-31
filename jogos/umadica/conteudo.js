@@ -2,7 +2,9 @@
 // e tem uma dica óbvia que tenta a mesa inteira a repetir. Parte veio dos papéis já aprovados do Papelitos.
 const lista = t => t.trim().split(/\s*[|\n]\s*/);
 
-export const FACEIS = lista(`
+// Por pacote, os mesmos ids nas duas. Palavra nova entra no fim: a sala guarda posições.
+export const FACEIS = {
+  geral: lista(`
 Capivara|Polvo|Jacaré|Galinha|Papagaio|Tartaruga|Elefante|Macaco|Cobra|Sapo|Pinguim|Girafa|Borboleta|Formiga|Tubarão|Vaca|Caranguejo|Morcego|Barata|Coruja
 Abelha|Cavalo|Leão|Baleia|Coelho|Camelo|Aranha|Dinossauro|Dragão|Pérola
 Guarda-chuva|Óculos|Geladeira|Ventilador|Chinelo|Violão|Bicicleta|Espelho|Tesoura|Vassoura|Martelo|Relógio|Celular|Travesseiro|Mochila|Liquidificador|Chave|Escada|Piano|Batom
@@ -15,9 +17,16 @@ Papai Noel|Batman|Homem-Aranha|Mônica|Cinderela|Pinóquio|Sereia|Palhaço|Pirat
 Dentista|Goleiro|Bombeiro|Futebol|Abraço|Karaokê|Ronco|Garçom|Mágico|Professor|Médico|Detetive|Rei
 Natal|Carnaval|Casamento|Aniversário|Circo|Videogame|Festa junina|Presente|Férias|Dança
 Medo|Fome|Sono|Amor|Frio|Segredo|Sonho|Beijo|Sorriso|Bebê
-`);
+`),
+  reveillon: lista(`Champanhe|Calendário|Verão|Piscina|Panetone|Taça|Brinde|Calor|Leque|Mala|Viagem|Sorte|Peru|Meia-noite|Festa|Flor|Óculos escuros|Suor|Cigarra|Trovão|Convite|Picolé|Mosquito|Janeiro`),
+  praia: lista(`Areia|Onda|Biquíni|Sunga|Concha|Peixe|Golfinho|Barco|Tesouro|Surfista|Siri|Camarão|Toalha|Boné|Vôlei|Gaivota|Pescador|Prancha|Estrela-do-mar|Chapéu|Balde|Sede|Vento|Ostra`),
+  saopaulo: lista(`Metrô|Ônibus|Prédio|Táxi|Buzina|Skate|Sushi|Parque|Shopping|Escritório|Moto|Loja|Corrida|Samba|Estádio|Teatro|Helicóptero|Capacete|Pombo|Sanduíche|Pressa|Túnel|Porteiro|Turista`),
+  minas: lista(`Montanha|Igreja|Sino|Ouro|Fogueira|Doce de leite|Fogão|Couve|Galo|Trator|Feijão|Panela|Biscoito|Bolo|Fazendeiro|Raposa|Pedra|Burro|Porco|Padre|Cobertor|Goiaba|Frango|Sítio`),
+  adulto: lista(`Cerveja|Vinho|Boteco|Namoro|Motel|Cama|Perfume|Sogra|Ex-namorado|Cueca|Sutiã|Balada|Ressaca|Lua de mel|Aliança|Paixão|Divórcio|Solteiro|Noiva|Morango|Salto alto|Cassino|Garçonete|Lençol`),
+};
 
-export const DIFICEIS = lista(`
+export const DIFICEIS = {
+  geral: lista(`
 Pernilongo|Bicho-preguiça|Tamanduá|Tucano|Urubu|Vaga-lume|Camaleão|Escorpião|Avestruz|Lagartixa|Piranha|Gambá|Ornitorrinco|Carrapato|Pavão|Ouriço|Caracol|Cupim
 Despertador|Boia|Extintor|Grampeador|Lupa|Termômetro|Berimbau|Cofre|Algema|Bússola|Orelhão|Varal|Rodo|Catraca|Estetoscópio|Dobradiça|Retrovisor|Abajur|Ralo|Rede
 Controle remoto|Escova de dentes|Papel higiênico|Micro-ondas|Fio dental|Âncora|Ampulheta|Parafuso|Agulha|Alfinete|Balança|Cadeado|Bengala|Paraquedas|Periscópio|Ímã|Guindaste|Carimbo|Isqueiro|Peneira
@@ -29,4 +38,10 @@ Espirro|Cambalhota|Selfie|Cócega|Surfe|Boxe|Bocejo|Soluço|Capoeira|Faxina|Merg
 Frevo|Forró|Montanha-russa|Novela|Amigo-secreto|Loteria|Ensaio|Aplauso|Maratona|Xadrez|Tatuagem|Autógrafo
 Saudade|Preguiça|Raiva|Fofoca|Burocracia|Ciúme|Azar|Timidez|Mentira|Silêncio|Insônia|Ironia|Destino|Coragem|Memória|Gravidade|Infância|Trânsito|Senha|Fila
 Eclipse|Terremoto|Neblina|Maré|Raiz|Diamante|Esqueleto|Umbigo|Bigode|Impressão digital
-`);
+`),
+  reveillon: lista(`Fogos de artifício|Contagem regressiva|Simpatia|Promessa|Lentilha|Rolha|Romã|Confete|Dieta|Academia|Horóscopo|Superstição|Ceia|Repelente|Mangueira|Multidão|Purpurina|Rabanada|Engarrafamento|Ar-condicionado|Cápsula do tempo|Soneca|Churrasqueira|Uva-passa|Cueca amarela`),
+  praia: lista(`Água-viva|Guarda-sol|Protetor solar|Salva-vidas|Castelo de areia|Canga|Frescobol|Quiosque|Jangada|Calçadão|Náufrago|Mergulhador|Duna|Caiaque|Queimadura|Cavalo-marinho|Tsunami|Marinheiro|Horizonte|Cruzeiro|Bermuda|Anzol|Isopor|Rede de pesca|Pé de pato`),
+  saopaulo: lista(`Avenida Paulista|Garoa|Rodízio|Marginal|Grafite|Crachá|Motoboy|Reunião|Planilha|Viaduto|Escada rolante|Mortadela|Autódromo|Poluição|Arranha-céu|Vitrine|Estagiário|Happy hour|Bolsa de valores|Concreto|Buraco|Manobrista|Estacionamento|Liberdade|Multa|Hora extra`),
+  minas: lista(`Pão de queijo|Carro de boi|Garimpo|Ouro Preto|Tiradentes|Aleijadinho|Torresmo|Cachaça|Quiabo|Procissão|Ladeira|Caipira|Sanfona|Berrante|Estrada de terra|Colcha de retalhos|Gruta|Compadre|Coador|Curral|Crochê|Porteira|Moinho|Disco voador|Quadrilha`),
+  adulto: lista(`Camisinha|Lingerie|Striptease|Cantada|Traição|Amante|Paquera|Fantasia|Chifre|Nudez|Strip poker|Catuaba|Saideira|Bafômetro|Pole dance|Fetiche|Amizade colorida|Comanda|Bêbado|Tentação|Afrodisíaco|Espelho no teto|Encontro às cegas|Sex shop|Tequila|Flerte|Vexame|Decote`),
+};

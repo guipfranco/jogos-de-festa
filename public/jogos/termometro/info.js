@@ -10,6 +10,7 @@ export default {
     'No modo "Todos juntos", o ponteiro é um só e os pontos são do grupo.',
   ],
   cfg: {
+    pacotes: { rotulo: 'Pacotes', varios: true, padrao: ['geral'], opcoes: [['geral', 'Geral'], ['reveillon', 'Réveillon e verão'], ['praia', 'Praia'], ['saopaulo', 'São Paulo'], ['minas', 'Minas Gerais'], ['adulto', 'Só adultos (18+)']] },
     modo: { rotulo: 'Modo', padrao: 'cada', opcoes: [['cada', 'Cada um por si'], ['juntos', 'Todos juntos']] },
     voltas: { rotulo: 'Quantas vezes cada pessoa dá a dica', padrao: 1, opcoes: [[1, 'Uma'], [2, 'Duas']] },
     tempo: { rotulo: 'Tempo do palpite', padrao: 60, opcoes: [[30, '30 s'], [60, '60 s'], [90, '90 s']] },

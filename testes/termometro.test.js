@@ -1,5 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { sala } from './ajuda.js'; import { ESCALAS } from '../jogos/termometro/conteudo.js'; import { separa } from '../public/jogos/termometro/telas.js';
+import { sala } from './ajuda.js'; import { PACOTES } from '../jogos/termometro/conteudo.js'; import { separa } from '../public/jogos/termometro/telas.js';
+const ESCALAS = PACOTES.geral;
 const abre = (n, cfg) => { const x = sala('termometro', n, cfg); x.faz(1, 'comecar'); return x; };
 // Pessoa i tem id i na ordem de entrada.
 const outros = x => x.S.jog.map(j => +j.dev.slice(1)).filter(i => x.S.jog.find(j => j.dev === 'd' + i).id !== x.S.d.vez);

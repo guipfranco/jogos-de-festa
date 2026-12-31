@@ -8,8 +8,8 @@ export default {
     'Na final, todos completam a mesma frase e cada voto conta pontos. Com 3 pessoas, é assim em todas as rodadas.',
   ],
   cfg: {
+    pacotes: { rotulo: 'Pacotes', varios: true, padrao: ['geral'], opcoes: [['geral', 'Geral'], ['reveillon', 'Réveillon e verão'], ['praia', 'Praia'], ['saopaulo', 'São Paulo'], ['minas', 'Minas Gerais'], ['adulto', 'Só adultos (18+)']] },
     rodadas: { rotulo: 'Rodadas de duelo, antes da final', padrao: 2, opcoes: [[1, '1'], [2, '2'], [3, '3']] },
     tempo: { rotulo: 'Tempo para escrever', padrao: 90, opcoes: [[60, '60 s'], [90, '90 s'], [120, '2 min']] },
-    tom: { rotulo: 'Frases', padrao: 'familia', opcoes: [['familia', 'Família'], ['adulto', 'Adulto leve']] },
   },
 };

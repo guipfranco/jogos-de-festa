@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Impostor, um celular só</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/jogos/impostor/estilo.css"></head>
 <body data-jogo="impostor" style="--j:#b3261e"><main id="app"></main><div id="aviso" role="status"></div><dialog id="dlg"></dialog>
 <script type="module">
-import{LISTA,PARES,carta,oito,ganhos}from'/jogos/impostor/comum.js';
+import{LISTAS,PARES,carta,oito,ganhos}from'/jogos/impostor/comum.js';
 import{cartao,viraCartao,escolhas,ordem,mais}from'/jogos/impostor/telas.js';
 import INFO from'/jogos/impostor/info.js';
 const app=document.getElementById('app'),dlg=document.getElementById('dlg'),GUARDA='impostor-um';
@@ -10,14 +10,17 @@ const esc=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const mix=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
 const normal=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 // E.gente: [{nome, pontos}]; as pessoas são a posição na lista.
-let E={tela:'nomes',gente:[],cfg:{rodadas:3,impostores:1,ve:'categoria'},usadas:{},d:null},aberta=false,viu=false,avisoT;
+let E={tela:'nomes',gente:[],cfg:{pacotes:['geral'],rodadas:3,impostores:1,ve:'categoria'},usadas:{},d:null},aberta=false,viu=false,avisoT;
 try{const g=JSON.parse(localStorage.getItem(GUARDA));if(g?.tela&&Array.isArray(g.gente)&&g.cfg)E=g}catch{}
+E.cfg.pacotes??=['geral'];
 const salva=()=>{try{localStorage.setItem(GUARDA,JSON.stringify(E))}catch{}};
 const aviso=t=>{const a=document.getElementById('aviso');a.textContent=t;clearTimeout(avisoT);avisoT=setTimeout(()=>a.textContent='',4000)};
 const nome=i=>esc(E.gente[i].nome),bt=(t,a,x='',cls='go',extra='')=>`<button class="${cls}" data-a="${a}" data-x="${x}" ${extra}>${t}</button>`;
-function sorteia(k,lista){const u=E.usadas[k]??=[];let l=lista.map((_,i)=>i).filter(i=>!u.includes(i));if(!l.length){u.length=0;l=lista.map((_,i)=>i)}const i=mix(l)[0];u.push(i);return lista[i]}
+// Uma de cada vez, como sorteiaPacotes do nucleo.js: com o geral e algum temático ligados, metade das vezes sai um temático.
+function sorteia(k,listas){const u=E.usadas['pac-'+k]??={},on=E.cfg.pacotes,livres=p=>listas[p].map((_,i)=>i).filter(i=>!(u[p]??=[]).includes(i));let com=on.filter(p=>livres(p).length);if(!com.length){for(const p of on)u[p]=[];com=on}
+ const t=com.filter(p=>p!=='geral'),p=t.length&&(t.length===com.length||Math.random()<.5)?mix(t)[0]:'geral',i=mix(livres(p))[0];u[p].push(i);return listas[p][i]}
 function rodada(r){const ids=E.gente.map((_,i)=>i),p=E.cfg.ve==='parecida';
- E.d={r,carta:carta(p?sorteia('pares',PARES):sorteia('lista',LISTA),mix),imp:mix(ids).slice(0,E.cfg.impostores),ordem:mix(ids),vez:0,rever:false,acusado:null,pego:false,opcoes:null,escolha:null,acertou:false,ganhos:{}};vai('passa')}
+ E.d={r,carta:carta(p?sorteia('pares',PARES):sorteia('lista',LISTAS),mix),imp:mix(ids).slice(0,E.cfg.impostores),ordem:mix(ids),vez:0,rever:false,acusado:null,pego:false,opcoes:null,escolha:null,acertou:false,ganhos:{}};vai('passa')}
 function vai(t){E.tela=t;aberta=viu=false;salva();desenha();scrollTo(0,0)}
 function pontua(){const d=E.d;d.ganhos=ganhos({gente:E.gente.map((_,i)=>i),impostores:d.imp,pego:d.pego,acertou:d.acertou});E.gente.forEach((g,i)=>g.pontos+=d.ganhos[i]);vai('placar')}
 const rank=(g=null)=>`<ol class="rank">${E.gente.map((p,i)=>({...p,i})).sort((a,b)=>b.pontos-a.pontos).map(p=>`<li><span>${esc(p.nome)}</span>${g?mais(g[p.i]):''}<b>${p.pontos}</b></li>`).join('')}</ol>`;
@@ -25,7 +28,7 @@ const COMO=['O celular passa de mão em mão. Cada um vê sua carta, esconde e p
 const T={
  nomes(){const n=E.gente.length,dois=E.cfg.impostores===2&&n<6;return`<h1>Quem vai jogar?</h1><form id="novo" class="linha"><input id="nome" maxlength="16" aria-label="Nome" placeholder="Nome" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button>Incluir</button></form>
   <ul class="gente">${E.gente.map((g,i)=>`<li style="--p:var(--j)">${esc(g.nome)}${bt('×','tirar',i,'',`aria-label="Tirar ${esc(g.nome)}"`)}</li>`).join('')}</ul>
-  ${Object.entries(INFO.cfg).map(([k,c])=>`<div class="pilha"><b>${c.rotulo}</b><div class="seg">${c.opcoes.map(([v,r])=>`<button data-a="cfg" data-x="${k}:${v}" aria-pressed="${E.cfg[k]===v}">${r}</button>`).join('')}</div></div>`).join('')}
+  ${Object.entries(INFO.cfg).map(([k,c])=>`<div class="pilha"><b>${c.rotulo}</b><div class="${c.varios?'fichas':'seg'}">${c.opcoes.map(([v,r])=>`<button data-a="cfg" data-x="${k}:${v}" aria-pressed="${c.varios?E.cfg[k].includes(v):E.cfg[k]===v}">${r}</button>`).join('')}</div></div>`).join('')}
   <div class="pe">${n<3?`<p>${n===2?'Falta 1 pessoa':`Faltam ${3-n} pessoas`} para começar.</p>`:dois?'<p>Com 2 impostores é preciso ter 6 pessoas.</p>':''}${bt('Começar','comecar','','go',n<3||dois?'disabled':'')}</div>`},
  passa(){const n=E.d.vez;return`<p>${E.d.rever?'Rever a carta':`Carta ${n+1} de ${E.gente.length}`}</p><h1>Passe o celular para ${nome(n)}</h1><div class="pe">${bt(`Sou ${nome(n)}`,'sou')}</div>`},
  carta(){const d=E.d,i=d.vez;return`<h1>${nome(i)}, veja sua carta</h1>${cartao({palavra:d.imp.includes(i)?d.carta.outra:d.carta.certa,cat:E.cfg.ve==='categoria'?d.carta.c:null,parecida:E.cfg.ve==='parecida',quantos:d.imp.length,aberta})}<p>Esconda antes de passar.</p><div class="pe">${bt(d.rever||i===E.gente.length-1?'Já vi e escondi':'Já vi, próxima pessoa','ja','','go',`id="ja" ${viu&&!aberta?'':'disabled'}`)}</div>`},
@@ -42,7 +45,8 @@ function desenha(){const jogando=!['nomes','fim'].includes(E.tela);
  viraCartao(app,a=>{aberta=a;if(a)viu=true;const b=document.getElementById('ja');b.disabled=a||!viu})}
 const A={
  tirar(i){E.gente.splice(+i,1);salva();desenha()},
- cfg(x){const[k,v]=x.split(':');E.cfg[k]=INFO.cfg[k].opcoes.find(o=>String(o[0])===v)[0];salva();desenha()},
+ cfg(x){const[k,v]=x.split(':'),c=INFO.cfg[k],val=c.opcoes.find(o=>String(o[0])===v)[0];
+  if(c.varios){const nova=c.opcoes.map(o=>o[0]).filter(o=>(o===val)!==E.cfg[k].includes(o));if(!nova.length)return aviso('Deixe pelo menos um ligado.');E.cfg[k]=nova}else E.cfg[k]=val;salva();desenha()},
  comecar(){E.gente.forEach(g=>g.pontos=0);rodada(1)},
  nomes(){dlg.close();E.d=null;vai('nomes')},
  sou(){vai('carta')},
@@ -57,7 +61,7 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.x)});
 app.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),d=E.d;
  if(e.target.id==='novo'){const c=document.getElementById('nome'),n=c.value.replace(/\s+/g,' ').trim();if(!n)return;if(E.gente.length>=INFO.max)return aviso(`Este jogo vai até ${INFO.max} pessoas.`);if(E.gente.some(g=>normal(g.nome)===normal(n)))return aviso('Já tem alguém com esse nome. Use outro.');E.gente.push({nome:n,pontos:0});salva();desenha();document.getElementById('nome').focus()}
- if(e.target.id==='acusa'){const i=+f.get('em');d.acusado=i<0?null:i;d.pego=d.imp.includes(i);if(!d.pego)return pontua();d.opcoes=oito(d.carta,mix);vai('revelacao')}
+ if(e.target.id==='acusa'){const i=+f.get('em');d.acusado=i<0?null:i;d.pego=d.imp.includes(i);if(!d.pego)return pontua();d.opcoes=oito(d.carta,mix,E.cfg.pacotes);vai('revelacao')}
  if(e.target.id==='palpite'){d.escolha=d.opcoes[+f.get('i')];d.acertou=d.escolha===d.carta.certa;pontua()}});
 desenha();
 </script></body></html>

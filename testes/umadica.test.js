@@ -1,6 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { sala } from './ajuda.js'; import { normal } from '../nucleo.js';
-import * as D from '../public/jogos/umadica/dica.js'; import { FACEIS, DIFICEIS } from '../jogos/umadica/conteudo.js';
+import * as D from '../public/jogos/umadica/dica.js'; import * as C from '../jogos/umadica/conteudo.js';
+const FACEIS = C.FACEIS.geral, DIFICEIS = C.DIFICEIS.geral;
 
 const comeca = (n, cfg, pal = 'Leão') => { const x = sala('umadica', n, cfg); x.faz(1, 'comecar'); if (pal) x.S.d.r.palavra = pal; return x; };
 const quem = x => x.S.jog.findIndex(j => j.id === x.S.d.r.quem) + 1;

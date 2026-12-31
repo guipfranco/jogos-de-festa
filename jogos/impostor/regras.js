@@ -1,10 +1,10 @@
 import info from '../../public/jogos/impostor/info.js';
-import { LISTA, PARES, carta, ganhos, oito } from '../../public/jogos/impostor/comum.js';
-import { ativos, exige, mix, prazo, sorteia } from '../../nucleo.js';
+import { LISTAS, PARES, carta, ganhos, oito } from '../../public/jogos/impostor/comum.js';
+import { ativos, exige, mix, prazo, sorteiaPacotes } from '../../nucleo.js';
 const ids = S => ativos(S).map(j => j.id), tem = (S, id) => ids(S).includes(id);
 
 function rodada(S, agora, r, aviso = null) {
-  const parecida = S.cfg.ve === 'parecida', [item] = parecida ? sorteia(S, 'impostor-pares', PARES, 1) : sorteia(S, 'impostor', LISTA, 1);
+  const parecida = S.cfg.ve === 'parecida', [item] = sorteiaPacotes(S, parecida ? 'impostor-pares' : 'impostor', parecida ? PARES : LISTAS, S.cfg.pacotes, 1);
   // Se saiu gente e sobraram menos de 6, a rodada volta a ter um impostor só.
   const quantos = S.cfg.impostores === 2 && ids(S).length >= 6 ? 2 : 1;
   // n muda a cada sorteio: a tela sabe que a carta é nova.
@@ -24,7 +24,7 @@ function placar(S, agora) { S.tela = 'placar'; prazo(S, agora, null); }
 function palpite(S, agora, i) { const d = S.d; d.escolha = i === null ? null : d.opcoes[i]; d.acertou = d.escolha === d.carta.certa; pontua(S); placar(S, agora); }
 function depoisDaRevelacao(S, agora) {
   if (!S.d.pego) return placar(S, agora);
-  S.d.opcoes = oito(S.d.carta, mix); S.tela = 'chance'; prazo(S, agora, 60);
+  S.d.opcoes = oito(S.d.carta, mix, S.cfg.pacotes); S.tela = 'chance'; prazo(S, agora, 60);
   if (!tem(S, S.d.acusado)) palpite(S, agora, null);
 }
 function segue(S, agora) {

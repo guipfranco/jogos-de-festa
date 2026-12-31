@@ -7,6 +7,7 @@ export default {
     'Todo mundo joga junto: o placar é do grupo.',
   ],
   cfg: {
+    pacotes: { rotulo: 'Pacotes', varios: true, padrao: ['geral'], opcoes: [['geral', 'Geral'], ['reveillon', 'Réveillon e verão'], ['praia', 'Praia'], ['saopaulo', 'São Paulo'], ['minas', 'Minas Gerais'], ['adulto', 'Só adultos (18+)']] },
     rodadas: { rotulo: 'Rodadas', padrao: 'volta', opcoes: [['volta', 'Uma volta'], [8, '8'], [13, '13']] },
     tempo: { rotulo: 'Tempo para a dica', padrao: 60, opcoes: [[45, '45 s'], [60, '60 s'], [90, '90 s']] },
     nivel: { rotulo: 'Palavras', padrao: 'misturado', opcoes: [['facil', 'Fáceis'], ['misturado', 'Misturadas']] },

@@ -1,5 +1,5 @@
 import info from '../../public/jogos/umadica/info.js';
-import { exige, texto, mix, ativos, prazo, sorteia } from '../../nucleo.js';
+import { exige, texto, mix, ativos, prazo, sorteiaPacotes } from '../../nucleo.js';
 import { iguais, problema } from '../../public/jogos/umadica/dica.js';
 import { FACEIS, DIFICEIS } from './conteudo.js';
 
@@ -7,7 +7,7 @@ import { FACEIS, DIFICEIS } from './conteudo.js';
 // r (rodada): { id, n, quem, palavra, por: dicas por pessoa, foi: ids que já mandaram, dicas: [{ j, t, igual, fora }], nota }
 // res: 'certo', 'errado', 'passou', 'sumiram' (não sobrou dica) ou 'nada' (ninguém deu dica).
 const dao = S => ativos(S).filter(j => j.id !== S.d.r.quem);
-const palavra = S => { const facil = S.cfg.nivel === 'facil' || Math.random() < .5; return sorteia(S, facil ? 'umadica-facil' : 'umadica-dificil', facil ? FACEIS : DIFICEIS, 1)[0]; };
+const palavra = S => { const facil = S.cfg.nivel === 'facil' || Math.random() < .5; return sorteiaPacotes(S, facil ? 'umadica-facil' : 'umadica-dificil', facil ? FACEIS : DIFICEIS, S.cfg.pacotes, 1)[0]; };
 
 function abre(S, agora, nota = null) {
   const d = S.d, n = d.feitas.length + 1;

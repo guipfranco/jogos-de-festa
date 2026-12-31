@@ -1,5 +1,8 @@
 // Cada escala: [embaixo, em cima]. Curtas, para caber em uma ou duas linhas no celular.
-export const ESCALAS = [
+// Escala nova entra no fim do pacote: a sala guarda posições.
+const pares = t => t.trim().split('\n').map(l => l.split('|'));
+export const PACOTES = {
+  geral: [
   // Concretas
   ['Gelado', 'Pelando'], ['Leve', 'Pesado'], ['Cabe no bolso', 'Precisa de caminhão'], ['Mole', 'Duro'], ['Silencioso', 'Barulhento'],
   ['Cheira mal', 'Cheira bem'], ['Devagar', 'Rápido'], ['Barato', 'Caro'], ['Seco', 'Encharcado'], ['Liso', 'Áspero'],
@@ -33,4 +36,151 @@ export const ESCALAS = [
   ['Ruim para assustar ladrão', 'Ótimo para assustar ladrão'], ['Péssimo travesseiro', 'Ótimo travesseiro'], ['Bicho que guarda segredo', 'Bicho fofoqueiro'], ['Ruim se fosse gigante', 'Ótimo se fosse gigante'], ['Faria um ET ir embora', 'Faria um ET ficar'],
   ['Objeto sem personalidade', 'Objeto cheio de si'], ['Nome ruim de banda', 'Nome ótimo de banda'], ['Péssimo para jogar pela janela', 'Ótimo para jogar pela janela'], ['Fantasma camarada', 'Fantasma de mudar de casa'], ['Ruim para levar à Lua', 'Bom para levar à Lua'],
   ['Bicho ruim de abraçar', 'Bicho bom de abraçar'], ['Não caberia numa geladeira', 'Mora na geladeira'], ['Dragão não comeria', 'Dragão repetiria o prato'], ['Péssima estátua na praça', 'Ótima estátua na praça'], ['Bicho ruim de dança', 'Bicho bom de dança'],
-];
+  ],
+  reveillon: pares(`
+Promessa que morre em janeiro|Promessa que muda a vida
+Simpatia sem sentido|Simpatia que eu faço todo ano
+Cor ruim para virar o ano|Cor perfeita para virar o ano
+Prato que ninguém toca na ceia|Prato que some da ceia
+Pior jeito de passar a virada|Melhor jeito de passar a virada
+Presente para trocar no dia 26|Presente para guardar a vida toda
+Música que esvazia a pista|Música que levanta a virada
+Calor de abrir a janela|Calor de dormir no chão
+Desejo pequeno|Desejo que nem gênio realiza
+Dá para fazer de ressaca|Impossível de ressaca
+Companhia ruim de estrada|Companhia ótima de estrada
+Começa em 1º de janeiro|Fica para o ano que vem
+Ruim para brindar|Ótimo para brindar
+Férias que cansam|Férias que descansam
+Assunto proibido na ceia|Assunto que salva a ceia
+Dura até a meia-noite|Dura até o sol nascer
+Só vale se for de branco|Vale até de pijama
+Deixo no ano velho|Levo para o ano novo
+Esfria a festa|Esquenta a festa
+Barulhinho|Barulho de fogos à meia-noite
+Não refresca nada|Salva no calor
+Sobremesa esquecida na mesa|Sobremesa que dá briga
+Chega duas horas antes da festa|Chega depois da virada
+Compra de fim de ano por impulso|Compra planejada o ano todo
+Previsão que nunca acontece|Previsão que sempre acontece
+Não cabe na mala|Primeira coisa que vai na mala
+Lugar vazio em janeiro|Lugar lotado em janeiro
+Gasto que esqueço logo|Gasto que pago até dezembro
+`),
+  praia: pares(`
+Não levo para a praia|Não vou à praia sem
+Ruim com areia|Fica bom até com areia
+Mar de piscina|Mar de filme de desastre
+Comida arriscada na praia|Comida perfeita na praia
+Vizinho de guarda-sol dos sonhos|Vizinho de guarda-sol do terror
+Boia em qualquer onda|Afunda feito pedra
+Picada de nada|Picada de sair correndo
+Dá para esquecer na areia|Volto nadando para buscar
+Água de gelar a alma|Água de banho-maria
+Bicho do mar que dá medo|Bicho do mar que dá vontade de levar
+Programa de dia nublado|Programa de sol forte
+Praia para ficar sozinho|Praia para ver gente
+Não combina com chinelo|Nasceu de chinelo
+Castelo que a onda leva|Castelo que vira ponto turístico
+Preço de mercadinho|Preço de quiosque na alta temporada
+Som ruim para ouvir na praia|Som perfeito para ouvir na praia
+Bronzeado discreto|Bronzeado de camarão
+Seguro para criança|Só com salva-vidas do lado
+Ruim de vender na areia|Vende tudo antes do meio-dia
+Péssimo capitão de navio|Ótimo capitão de navio
+Tesouro de pirata pobre|Tesouro de pirata rico
+Esporte de praia preguiçoso|Esporte de praia que acaba comigo
+Nada como um prego|Nada como um golfinho
+Não vale uma foto|Mil fotos do mesmo ângulo
+Companhia ruim para casa de praia|Companhia ótima para casa de praia
+Some no primeiro banho|Gruda até o Natal
+Jogo fora se achar na areia|Guardo se achar na areia
+`),
+  saopaulo: pares(`
+Perto para paulistano|Longe até para paulistano
+Trânsito de domingo|Trânsito de véspera de feriado
+Reunião que podia ser um e-mail|Reunião que valeu a pena
+Pressa de turista|Pressa de paulistano
+Heresia na pizza|Obrigatório na pizza
+Aluguel que cabe no bolso|Aluguel de vender um rim
+Dá para fazer no metrô|Não faça isso no metrô
+Programa de graça|Programa de um salário inteiro
+Barulho que nem noto|Barulho que me faz mudar de prédio
+Ruim num apartamento pequeno|Ótimo num apartamento pequeno
+Não vale nem fila de dois|Vale três horas de fila
+Coisa de cidade pequena|Coisa de cidade grande
+Tempo firme|Quatro estações num dia só
+Trabalho de sexta à tarde|Trabalho de segunda cedo
+Some na multidão|Para a Avenida Paulista
+Sanduíche magrinho|Sanduíche de mortadela do Mercadão
+Museu de dormir em pé|Museu de voltar no dia seguinte
+Vou de carro|Vou de metrô
+Vista para a parede|Vista de cartão-postal
+Pechincha da 25 de Março|Vitrine de loja de luxo
+Conversa curta de elevador|Conversa de atrasar o serviço
+Ruim às seis da tarde|Bom às seis da tarde
+Entrega em dez minutos|Entrega que esfria no caminho
+Emprego moleza|Emprego que ninguém aguenta
+Bom só para visitar|Bom para morar a vida toda
+Atraso de cinco minutos|Atraso de culpar a marginal
+Roupa ruim para a firma|Roupa certa para a firma
+`),
+  minas: pares(`
+Fica ruim com queijo|Fica ótimo com queijo
+Logo ali|Logo ali, mas em Minas
+Café fraco|Café de levantar defunto
+Causo em que eu acredito|Causo de pescador
+Visita de médico|Visita que fica até a janta
+Comida de panela pequena|Comida para trinta pessoas
+Ladeirinha|Ladeira de Ouro Preto
+Doce que enjoa|Doce de raspar o tacho
+Silêncio de roça|Barulho de feira
+Desconfiado de tudo|Acredita até em ET
+Resolve com um cafezinho|Nem com dez cafezinhos
+Coisa de fazenda|Coisa de apartamento
+Pouca prosa|Prosa que não acaba
+Não ponho no fogão a lenha|Melhor no fogão a lenha
+Frio de blusinha|Frio de três cobertores
+Trem pequeno|Trem grande demais
+Segredo que o mineiro conta|Segredo que o mineiro não conta
+Ruim para tomar com café|Perfeito para tomar com café
+Uma colher já basta|Repito três vezes
+Estrada boa|Estrada de quebrar o carro
+Resolvo sozinho|Só com promessa para o santo
+Bicho que eu criaria em casa|Bicho que só quero ver de longe
+Quieto como cidadezinha às dez|Agitado como quermesse
+Vale uma pepita|Vale a mina inteira
+Receita que passo adiante|Receita que levo para o túmulo
+Deixo para amanhã|Acordo com o galo para fazer
+Nem precisa oferecer à visita|Não oferecer à visita é ofensa
+`),
+  adulto: pares(`
+Péssimo num encontro|Ótimo num encontro
+Cantada de sair correndo|Cantada que funciona
+Bebida de começo de noite|Bebida de fim de noite
+Corta o clima|Cria o clima
+Perdoo no namoro|Termino na hora
+Mensagem sóbria|Mensagem de três da manhã
+Ressaca leve|Ressaca de jurar que nunca mais
+Nada sensual|Sensual até demais
+Conto no bar|Não conto nem bêbado
+Ciúme fofo|Ciúme de fazer as malas
+Apelido que derrete|Apelido que acaba o namoro
+Presente de ficante|Presente de casamento
+Ruim de fazer a dois|Melhor a dois
+Música de elevador|Música de motel
+Lugar ruim para um beijo|Lugar ótimo para um beijo
+Ex que virou amigo|Ex de mudar de cidade
+Roupa de ficar em casa|Roupa de quem quer ser notado
+Dá para fazer de luz acesa|Só de luz apagada
+Conversa de primeiro encontro|Conversa de dez anos de casado
+Segredo que conto no namoro|Segredo que apago do celular
+Dou conta sóbrio|Só depois da terceira dose
+Defeito que tem seu charme|Defeito que espanta qualquer um
+Vexame de rir depois|Vexame de trocar de bar
+Desculpa ruim para não dormir junto|Desculpa boa para não dormir junto
+Profissão sem charme nenhum|Profissão que ganha na paquera
+Fantasia boba|Fantasia ousada
+A sogra aprova|A sogra desmaia
+`),
+};

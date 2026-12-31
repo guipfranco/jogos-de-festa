@@ -7,10 +7,10 @@ const confere = (q, onde) => q.evaluate(o => {
   for (const d of document.querySelectorAll('.placar div')) if (d.querySelector('em').getBoundingClientRect().right > d.querySelector('b').getBoundingClientRect().left) r.push(o + ': placar encavalado');
   if (r.length) throw Error(r.join('\n')); return `${o}: menor letra ${menor}px, altura ${de.scrollHeight}/${innerHeight}`;
 }, onde);
-import { PALAVRAS } from '../jogos/espioes/conteudo.js';
+import { PACOTES } from '../jogos/espioes/conteudo.js';
 await comSala('espioes', ['Ana', 'Beto', 'Caio', 'Dani'], async ({ p, telao, sala, foto, toca, dorme }) => {
   const tira = async (q, n) => { await dorme(200); console.log(await confere(q, n)); await foto(q, n); };
-  console.log('pior letra a 360 px:', await p[0].evaluate(l => ['"Roboto Condensed"', '"Arial Narrow"', 'system-ui', 'Verdana'].map(f => { const c = document.createElement('canvas').getContext('2d'); c.font = '700 100px ' + f; const [w, x] = l.map(x => [c.measureText(x).width / 100, x]).sort((a, b) => b[0] - a[0])[0]; return `${f}: ${x} ${(62 * .94 / w).toFixed(1)}px`; }).join('; '), PALAVRAS));
+  console.log('pior letra a 360 px:', await p[0].evaluate(l => ['"Roboto Condensed"', '"Arial Narrow"', 'system-ui', 'Verdana'].map(f => { const c = document.createElement('canvas').getContext('2d'); c.font = '700 100px ' + f; const [w, x] = l.map(x => [c.measureText(x).width / 100, x]).sort((a, b) => b[0] - a[0])[0]; return `${f}: ${x} ${(62 * .94 / w).toFixed(1)}px`; }).join('; '), Object.values(PACOTES).flat()));
   await tira(p[0], 'lobby'); await toca(p[0], 'começar'); await p[0].getByText('Você está nas').waitFor(); await tira(p[0], 'times'); await tira(telao, 'times-telao');
   for (const q of p) { const b = q.getByRole('button', { name: 'Eu dou as dicas' }); if (await b.count()) { await b.click(); await dorme(200); } }
   await tira(p[1], 'times-pronto'); await toca(p[1], 'Times prontos'); await dorme(300);

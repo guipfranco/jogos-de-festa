@@ -20,6 +20,24 @@ export function sorteia(S, chave, lista, n) {
   if (livres.length < n) { u.length = 0; livres = lista.map((_, i) => i); }
   const l = mix(livres).slice(0, n); u.push(...l); return l.map(i => lista[i]);
 }
+// Sorteia n itens dos pacotes ligados ({ id: lista }) sem repetir na sala até acabar tudo. Com o geral e algum temático ligados, metade vem dos
+// temáticos, divididos por igual; pacote que acaba cede a vez aos outros. Guarda as posições usadas por pacote.
+export function sorteiaPacotes(S, chave, pacotes, ligados, n) {
+  // Sala antiga: a lista única de posições era do geral, e a opção de pacotes não existia.
+  const antes = (S.usadas ??= {})[chave], u = S.usadas[chave] = Array.isArray(antes) ? { geral: antes } : antes ?? {};
+  let ids = Object.keys(pacotes).filter(p => ligados?.includes(p)); if (!ids.length) ids = Object.keys(pacotes).slice(0, 1);
+  const saiu = [], livres = p => pacotes[p].map((_, i) => i).filter(i => !(u[p] ??= []).includes(i)), conta = p => saiu.filter(x => x.p === p).length;
+  while (saiu.length < n) {
+    let com = ids.filter(p => livres(p).length);
+    // Acabou tudo: recomeça, menos o que saiu neste mesmo sorteio.
+    if (!com.length) { for (const p of ids) u[p] = saiu.filter(x => x.p === p).map(x => x.i); com = ids.filter(p => livres(p).length); if (!com.length) break; }
+    const tema = com.filter(p => p !== 'geral'), g = conta('geral'), t = saiu.length - g;
+    const doTema = tema.length && (tema.length === com.length || t < g || t === g && Math.random() < .5);
+    const p = doTema ? mix(tema).sort((a, b) => conta(a) - conta(b))[0] : 'geral', i = mix(livres(p))[0];
+    u[p].push(i); saiu.push({ p, i });
+  }
+  return mix(saiu).map(({ p, i }) => pacotes[p][i]);
+}
 
 export function novaSala(cod, id) {
   exige(Object.hasOwn(JOGOS, id), 'Jogo desconhecido.');
@@ -46,7 +64,7 @@ export const DO_HOST = {
   cfg(S, m) { exige(S.tela === 'lobby', 'O jogo já começou.'); const c = jogo(S).info.cfg ?? {}; exige(Object.hasOwn(c, m.k) && c[m.k].opcoes.some(o => o[0] === m.v), 'Opção inválida.');
     if (!c[m.k].varios) { S.cfg[m.k] = m.v; return; }
     // Várias ao mesmo tempo: o toque liga ou desliga, e sobra sempre ao menos uma. Fica na ordem das opções.
-    const tem = S.cfg[m.k], nova = c[m.k].opcoes.map(o => o[0]).filter(v => (v === m.v) !== tem.includes(v)); exige(nova.length, 'Deixe pelo menos um ligado.'); S.cfg[m.k] = nova; },
+    const tem = S.cfg[m.k] ?? c[m.k].padrao, nova = c[m.k].opcoes.map(o => o[0]).filter(v => (v === m.v) !== tem.includes(v)); exige(nova.length, 'Deixe pelo menos um ligado.'); S.cfg[m.k] = nova; },
   comecar(S, m, agora) {
     exige(!noJogo(S), 'O jogo já começou.'); const i = jogo(S).info;
     exige(S.jog.length >= i.min, `Este jogo precisa de pelo menos ${i.min} pessoas.`); exige(S.jog.length <= i.max, `Este jogo vai até ${i.max} pessoas.`);

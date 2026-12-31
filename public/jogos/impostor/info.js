@@ -8,6 +8,7 @@ export default {
     'Quem não é impostor e votou certo ganha 1 ponto a mais.',
   ],
   cfg: {
+    pacotes: { rotulo: 'Pacotes', varios: true, padrao: ['geral'], opcoes: [['geral', 'Geral'], ['reveillon', 'Réveillon e verão'], ['praia', 'Praia'], ['saopaulo', 'São Paulo'], ['minas', 'Minas Gerais'], ['adulto', 'Só adultos (18+)']] },
     rodadas: { rotulo: 'Rodadas', padrao: 3, opcoes: [[3, '3'], [5, '5'], [8, '8']] },
     impostores: { rotulo: 'Impostores', padrao: 1, opcoes: [[1, '1'], [2, '2 (com 6 ou mais pessoas)']] },
     ve: { rotulo: 'O impostor recebe', padrao: 'categoria', opcoes: [['categoria', 'Só a categoria'], ['nada', 'Nada'], ['parecida', 'Palavra parecida, sem saber']] },

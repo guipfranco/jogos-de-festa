@@ -1,6 +1,6 @@
 import info from '../../public/jogos/espioes/info.js';
-import { PALAVRAS } from './conteudo.js';
-import { ativos, exige, mix, normal, prazo, sorteia, texto } from '../../nucleo.js';
+import { PACOTES } from './conteudo.js';
+import { ativos, exige, mix, normal, prazo, sorteiaPacotes, texto } from '../../nucleo.js';
 
 // Tipo de cada palavra: 0 e 1 são os times (Listras e Bolinhas), 2 é neutra, 3 é a armadilha.
 const NEUTRA = 2, ARMADILHA = 3;
@@ -27,7 +27,7 @@ function equilibra(d, ate) {
 function abre(S, agora) {
   const d = S.d, g = guarda(S), n = S.cfg.palavras, c = CONTA[n];
   g.time = { ...d.time }; g.comecou = d.de = g.comecou === null ? Math.floor(Math.random() * 2) : 1 - g.comecou;
-  d.pal = sorteia(S, 'espioes', PALAVRAS, n);
+  d.pal = sorteiaPacotes(S, 'espioes', PACOTES, S.cfg.pacotes, n);
   d.tipo = mix([...Array(c[0]).fill(d.de), ...Array(c[1]).fill(1 - d.de), ...Array(c[2]).fill(NEUTRA), ...Array(c[3]).fill(ARMADILHA)]);
   d.aberta = d.pal.map(() => false);
   Object.assign(d, { marcas: {}, novo: [], hist: [], ult: null, paradas: 0, rod: 0, vence: null });

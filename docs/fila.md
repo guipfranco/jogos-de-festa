@@ -1,8 +1,8 @@
 # Fila (31/12/2026)
 
-Prontos na branch leva-2: crime (Deception), fogos (Hanabi), fios (Bomb Busters, "Apagão"), sintonia (Dito, "Pensei Igual").
+Prontos na branch leva-2: crime (Deception), fogos (Hanabi), fios (Bomb Busters, "Apagão"), sintonia (Dito, "Pensei Igual"), fileira (Scout), pacotes de palavras.
 
-Em andamento: fileira (Scout), rabisco (Telestrations), pacotes de palavras, topten (Top Ten), mind (The Mind), fatos (Fun Facts), camelo (Camel Up).
+Em andamento: rabisco (Telestrations), topten (Top Ten), mind (The Mind), fatos (Fun Facts), camelo (Camel Up).
 
 Pedido e parado: Dixit com imagens geradas (depende do acesso ao Gemini e do ok para o gasto).
 

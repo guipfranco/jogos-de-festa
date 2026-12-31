@@ -1,6 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { sala } from './ajuda.js'; import { normal } from '../nucleo.js';
-import { LISTA, PARES, ganhos, oito, carta } from '../public/jogos/impostor/comum.js'; import { CATEGORIAS } from '../public/jogos/impostor/palavras.js'; import { mix } from '../nucleo.js';
+import { LISTAS, PARES as PP, ganhos, oito, carta } from '../public/jogos/impostor/comum.js'; import { CATEGORIAS } from '../public/jogos/impostor/palavras.js'; import { mix } from '../nucleo.js';
+const LISTA = LISTAS.geral, PARES = PP.geral;
 // Pessoa i tem id i.
 const abre = (n, cfg) => { const x = sala('impostor', n, cfg); x.faz(1, 'comecar'); return x; };
 const todos = x => x.S.jog.map(j => j.id);

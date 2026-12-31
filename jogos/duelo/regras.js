@@ -1,6 +1,6 @@
 import info from '../../public/jogos/duelo/info.js';
-import { ativos, exige, mix, normal, prazo, sorteia, texto } from '../../nucleo.js';
-import { adulto, familia } from './conteudo.js';
+import { ativos, exige, mix, normal, prazo, sorteiaPacotes, texto } from '../../nucleo.js';
+import { PACOTES } from './conteudo.js';
 
 export const MAX = 60, VOTAR = 20, REVELAR = 15, PLACAR = 20;
 // S.d = { rodada, final, todos, peso, passo, q, vez, frases: [{ q, frase, autores, resp: {id: texto}, lados, votos: {id: k}, res }] }
@@ -10,11 +10,11 @@ const atual = S => S.d.frases[S.d.vez];
 const ids = S => ativos(S).map(j => j.id);
 const vai = (S, agora, tela, seg) => { S.tela = tela; S.d.passo++; prazo(S, agora, seg); };
 
+// Quando os pacotes ligados não dão para uma partida deste tamanho, o geral completa: frase não se repete na mesma partida.
 function sorteiaFrases(S, n) {
-  if (S.cfg.tom !== 'adulto') return sorteia(S, 'duelo-familia', familia, n);
-  // Metade adulta, metade família: só com as adultas a lista acabaria em uma partida grande.
-  const a = Math.ceil(n / 2);
-  return mix([...sorteia(S, 'duelo-adulto', adulto, a), ...(n > a ? sorteia(S, 'duelo-familia', familia, n - a) : [])]);
+  const g = ids(S).length, on = (S.cfg.pacotes ?? ['geral']).filter(p => PACOTES[p]), partida = S.cfg.rodadas * (g === 3 ? 2 : g) + 1;
+  const cabe = on.reduce((s, p) => s + PACOTES[p].length, 0) >= partida;
+  return sorteiaPacotes(S, 'duelo', PACOTES, cabe ? on : [...on, 'geral'], n);
 }
 function abreRodada(S, agora) {
   const d = S.d, roda = mix(ids(S)), n = roda.length;

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { sala } from './ajuda.js'; import { adulto, familia } from '../jogos/duelo/conteudo.js';
+import { sala } from './ajuda.js'; import { PACOTES } from '../jogos/duelo/conteudo.js';
 const abre = (n, cfg) => { const x = sala('duelo', n, cfg); x.faz(1, 'comecar'); return x; };
 const passo = x => x.S.d.passo, f = x => x.S.d.frases[x.S.d.vez];
 // Responde a tudo; `t` dá o texto (null: não responde).
@@ -8,6 +8,7 @@ const eleitores = x => x.S.jog.map(j => j.id).filter(id => x.ve(id).d.posso);
 const continua = x => x.faz(1, 'continuar', { passo: passo(x) });
 
 test('conteúdo: quantidade, tamanho e sem repetição', () => {
+  const { geral: familia, adulto } = PACOTES;
   assert.ok(familia.length >= 120, 'família ' + familia.length); assert.ok(adulto.length >= 40, 'adulto ' + adulto.length);
   const t = [...familia, ...adulto]; assert.equal(new Set(t).size, t.length);
   for (const s of t) { assert.ok(s.length <= 80, s); assert.ok((s.match(/_+/g) ?? []).every(u => u === '___') && s.split('___').length <= 2, s); }
@@ -19,8 +20,8 @@ test('anel: duas frases cada, dois por frase, adversários diferentes', () => {
   }
 });
 test('partida inteira, com todos respondendo e votando, sem esperar relógio', () => {
-  for (const n of [3, 4, 7, 12]) for (const rodadas of [1, 2, 3]) for (const tom of ['familia', 'adulto']) {
-    const x = abre(n, { rodadas, tom }), vistas = {}; let i = 0;
+  for (const n of [3, 4, 7, 12]) for (const rodadas of [1, 2, 3]) for (const pacotes of [['geral'], ['adulto'], ['geral', 'adulto']]) {
+    const x = abre(n, { rodadas, pacotes }), vistas = {}; let i = 0;
     while (x.S.tela !== 'fim' && i++ < 500) {
       vistas[x.S.tela] = (vistas[x.S.tela] ?? 0) + 1;
       if (x.S.tela === 'escrever') escreve(x);

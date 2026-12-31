@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { sala } from './ajuda.js'; import { normal } from '../nucleo.js'; import { PALAVRAS } from '../jogos/espioes/conteudo.js';
+import { sala } from './ajuda.js'; import { normal } from '../nucleo.js'; import { PACOTES } from '../jogos/espioes/conteudo.js';
 const idx = (x, id) => x.S.jog.find(j => j.id === id).dev.slice(1) | 0;
 const dador = (x, t = x.S.d.de) => idx(x, x.S.d.dica[t]);
 const palpiteiros = (x, t = x.S.d.de) => x.S.jog.filter(j => x.S.d.time[j.id] === t && x.S.d.dica[t] !== j.id).map(j => idx(x, j.id));
@@ -19,9 +19,10 @@ function segredo(x) {
   }
 }
 
-test('palavras: 350 ou mais, até 11 letras, sem repetir', () => {
-  assert.ok(PALAVRAS.length >= 350, String(PALAVRAS.length));
-  const vistas = new Set(); for (const p of PALAVRAS) { assert.ok(/^[a-zà-ú]{2,11}$/.test(p), p); assert.ok(!vistas.has(normal(p)), 'repetida: ' + p); vistas.add(normal(p)); }
+test('palavras: 700 ou mais no geral, até 9 letras, sem repetir', () => {
+  const PALAVRAS = PACOTES.geral;
+  assert.ok(PALAVRAS.length >= 700, String(PALAVRAS.length));
+  const vistas = new Set(); for (const p of PALAVRAS) { assert.ok(/^[a-zà-ú]{2,9}$/.test(p), p); assert.ok(!vistas.has(normal(p)), 'repetida: ' + p); vistas.add(normal(p)); }
 });
 test('times: sorteio equilibrado, troca, oferta e quando pode começar', () => {
   const x = sala('espioes', 5); x.faz(1, 'comecar'); let d = x.ve(0).d;

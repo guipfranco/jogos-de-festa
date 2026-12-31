@@ -1,9 +1,10 @@
 import info, { FAIXAS } from '../../public/jogos/termometro/info.js';
-import { ESCALAS } from './conteudo.js';
-import { ativos, exige, mix, prazo, sorteia, texto } from '../../nucleo.js';
+import { PACOTES } from './conteudo.js';
+import { ativos, exige, mix, prazo, sorteiaPacotes, texto } from '../../nucleo.js';
 
 // S.d: { fila: quem ainda dá dica, rodada, grupo: pontos do modo juntos, vez, k: identifica a rodada, escala: [embaixo, em cima], alvo, trocou, dica, voz,
 //   pos: { id: posição } ('g' é o ponteiro do grupo), n: { id: número do último movimento aceito }, ok: ids que travaram, res: resultado }
+const escala = S => sorteiaPacotes(S, 'escalas', PACOTES, S.cfg.pacotes, 1)[0];
 const juntos = S => S.cfg.modo === 'juntos';
 const chutam = S => ativos(S).map(j => j.id).filter(id => id !== S.d.vez);
 const vale = (p, alvo) => FAIXAS.find(([dist]) => Math.abs(p - alvo) <= dist)?.[1] ?? 0;
@@ -13,7 +14,7 @@ function proxima(S, agora) {
   const d = S.d; prazo(S, agora, null);
   if (!d.fila.length) { S.tela = 'fim'; return; }
   d.vez = d.fila.shift(); d.rodada++;
-  Object.assign(d, { k: agora + '-' + d.rodada, escala: sorteia(S, 'escalas', ESCALAS, 1)[0], alvo: 4 + Math.floor(Math.random() * 93), trocou: false, dica: '', voz: false, pos: {}, n: {}, ok: [], res: null });
+  Object.assign(d, { k: agora + '-' + d.rodada, escala: escala(S), alvo: 4 + Math.floor(Math.random() * 93), trocou: false, dica: '', voz: false, pos: {}, n: {}, ok: [], res: null });
   S.tela = 'dica';
 }
 function revela(S, agora) {
@@ -42,7 +43,7 @@ export default {
   acoes: {
     trocar(S, j) {
       const d = S.d; exige(S.tela === 'dica' && j.id === d.vez, 'Agora não dá para trocar.'); exige(!d.trocou, 'Você já trocou uma vez.');
-      d.trocou = true; d.escala = sorteia(S, 'escalas', ESCALAS, 1)[0];
+      d.trocou = true; d.escala = escala(S);
     },
     dica(S, j, m, agora) {
       const d = S.d; exige(S.tela === 'dica' && j.id === d.vez, 'A dica não é sua agora.');
