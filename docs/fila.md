@@ -6,6 +6,11 @@ Em andamento: nada.
 
 Pedido e parado: Dixit com imagens geradas (depende do acesso ao Gemini e do ok para o gasto).
 
-Propostos entre os indicados e recomendados do Spiel des Jahres, nesta ordem: Concept (indicado 2014), Krakel Orakel (indicado 2025, reaproveita o editor de desenho), Flip 7 (indicado 2025), Werewords (indicado 2019); Skull (recomendado 2011), Kakerlakenpoker (recomendado 2004), Spyfall (recomendado 2016), Love Letter (recomendado 2014), That's Not a Hat (recomendado 2023), So Clover (recomendado 2022), The Gang (recomendado do Kennerspiel 2025), The Crew (Kennerspiel 2020).
+Propostos, juntando docs/pesquisa-jackbox.md e docs/pesquisa-premios.md (esperando o ok do Guilherme):
+1. Primeira leva: Time's Up! (mímica em três voltas), Fakin' It (impostor de gesto), So Clover!, Bluff (Perudo).
+2. Segunda leva: Split the Room, Drawful, Werewords, Ghost Writer, Decrypto.
+3. Terceira leva: Concept, Flip 7, Skull, Fiesta de los Muertos, Cidade Dorme com narrador, Krakel Orakel, 6 nimmt!, Sheriff of Nottingham.
+4. Grandes, um por vez: Spaceteam, Job Job, Tee K.O., Push the Button, Trivia Murder Party.
+O resto dos candidatos, com o porquê, está nas duas pesquisas.
 
 Fora: Gambiarra (Abstratus), a pedido dele; jogos de tabuleiro e peças (Catan, Carcassonne, Ticket to Ride, Azul).
