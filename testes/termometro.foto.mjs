@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'; import { comSala } from './navegador.mj
 await comSala('termometro', ['Ana', 'Beto', 'Maria Fernanda S'], async ({ p, telao, base, sala, foto, toca, dorme }) => {
   const cod = sala.slice(-4), post = async (cam, m) => { const r = await fetch(`${base}/api/salas/${cod}/${cam}`, { method: 'POST', body: JSON.stringify(m) }), j = await r.json(); if (!r.ok) throw Error(j.erro); return j; };
   const tela = (q, t) => q.waitForSelector(`#app[data-tela=${t}]`), y = q => q.evaluate(() => +document.querySelector('.termo').style.getPropertyValue('--y')), todas = [...p, telao];
-  const quem = async () => { for (const q of p) if (await q.locator('[data-f=dica]').count()) return q; };
+  const quem = async () => { await Promise.all(p.map(q => q.waitForSelector('#app[data-tela=dica]'))); for (const q of p) if (await q.locator('[data-f=dica]').count()) return q; };
   const caixa = async q => { const b = await q.locator('.termo').boundingBox(); return { x: b.x + b.width / 2, y: k => b.y + b.height * k }; };
   const dedo = async q => { const c = await q.context().newCDPSession(q); await c.send('Emulation.setTouchEmulationEnabled', { enabled: true }); return (type, x, y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] }); };
   const semRolar = async (q, n) => { const l = await q.evaluate(() => [document.documentElement.scrollWidth, innerWidth]); assert.ok(l[0] <= l[1], n + ' rola de lado ' + l); };

@@ -14,6 +14,8 @@
 [data-jogo=racha] button.sim{background:var(--j);border-color:var(--j)}
 [data-jogo=racha] button.nao{background:var(--n);border-color:var(--n)}
 [data-jogo=racha] .pergunta{font-size:19px;text-wrap:wrap;border-top:1px solid var(--linha);padding-top:10px}
+/* O título entra grande: o que sobra dos lados não pode fazer a página rolar. */
+[data-jogo=racha] main[data-tela=racha]{overflow-x:clip}
 [data-jogo=racha] .titulo{animation:racha-bate .45s .1s cubic-bezier(.2,1.6,.4,1) backwards}
 /* O racha: a largura de cada lado cresce com os votos, até o limite em que os nomes ainda cabem. */
 [data-jogo=racha] .racha{display:grid;grid-template-columns:minmax(38%,var(--a)) minmax(38%,var(--b));gap:6px}
