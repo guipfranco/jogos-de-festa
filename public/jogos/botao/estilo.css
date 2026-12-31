@@ -78,3 +78,5 @@ body[data-jogo=botao]{--fundo:#dff2e9;--papel:#fbfffd;--tinta:#0c2b2e;--cinza:#3
 [data-jogo=botao] main:not(.telao)[data-tela=votar] h1{font-size:25px}[data-jogo=botao] .pe.dois{position:sticky;bottom:0;padding:8px 0 12px;background:var(--fundo)}
 [data-jogo=botao] #app:not(.telao)>.topo+.cartaz{margin-top:-14px}
 [data-jogo=botao] .alarme .boneco path:first-child{stroke:#fff;stroke-width:2.5}[data-jogo=botao] main:not(.telao):has(.comando){padding-bottom:0}
+/* Fim: cada teste fechado numa linha, para o Jogar de novo ficar perto. */
+[data-jogo=botao] .rever summary{min-height:56px;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}[data-jogo=botao] .rever summary::-webkit-details-marker{display:none}[data-jogo=botao] .rever summary span{display:grid}[data-jogo=botao] .rever summary::after{content:'';flex:none;width:10px;height:10px;margin-right:6px;border:solid var(--tinta);border-width:0 3px 3px 0;transform:rotate(45deg)}[data-jogo=botao] .rever[open] summary::after{transform:rotate(-135deg)}[data-jogo=botao] .rever[open]{display:grid;gap:8px}

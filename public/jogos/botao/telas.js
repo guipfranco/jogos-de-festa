@@ -104,7 +104,7 @@ export default {
     return `<div class="final ${gente ? 'gente-ganhou' : 'alien-ganhou'}"><h1>${gente ? 'A tripulação ganhou' : al.length > 1 ? 'Os alienígenas ganharam' : 'Ganhou quem era alienígena'}</h1><p>${porque}</p>${turma(d, h, al, al)}<p><b>${al.length > 1 ? 'Eram os alienígenas' : 'Era alienígena'}</b></p></div>
       ${hacks.length ? `<div class="hacks"><h2>Tarefas trocadas em segredo</h2><ul>${hacks.map(x => `<li>Teste ${x.n}: ${nome(d, h, x.por)} trocou a ${x.por === x.q ? 'própria tarefa' : `de ${nome(d, h, x.q)}`}</li>`).join('')}</ul></div>` : ''}
       ${max ? `<p class="faro"><b>Melhor faro:</b> ${nomes(d, h, faro)}, de olho em alienígena ${h.plural(max, 'vez', 'vezes')}.</p>` : ''}
-      ${mudo(h) ? '' : d.testes.filter(t => t.resp.some(r => r.x !== null)).map(t => `<section class="rever"><p><small>Teste ${t.n}, a verdadeira</small><br><b>${h.esc(t.certa)}</b></p><p><small>A outra</small><br><b>${h.esc(t.outra)}</b></p>${respostas(t, d, h, nota(t))}</section>`).join('')}`;
+      ${mudo(h) ? '' : d.testes.filter(t => t.resp.some(r => r.x !== null)).map(t => `<details class="rever"><summary><span><small>Teste ${t.n}, a verdadeira</small><b>${h.esc(t.certa)}</b></span></summary><p><small>A outra</small><br><b>${h.esc(t.outra)}</b></p>${respostas(t, d, h, nota(t))}</details>`).join('')}`;
   },
   liga(v, h, app) {
     clearTimeout(rel); clearInterval(tique); const d = v.d, q = s => app.querySelector(s), passo = v.tela + d.passo;
