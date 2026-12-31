@@ -57,7 +57,11 @@ const DO_HOST = {
   tirar(S, m, agora) {
     const j = pessoa(S, m.id); exige(j, 'Essa pessoa já saiu.'); exige(j.dev !== S.host, 'Quem criou a sala não pode ser removido.');
     S.jog = S.jog.filter(x => x !== j);
-    if (noJogo(S) && !j.fora) ativos(S).length < jogo(S).info.min ? paraLobby(S) : jogo(S).saiu(S, j, agora);
+    if (!noJogo(S) || j.fora) return;
+    if (ativos(S).length < jogo(S).info.min) return paraLobby(S);
+    // Pausado: solta o relógio para o jogo mexer nele e pausa de novo com o tempo que ficou.
+    const pausado = !!S.resta; if (pausado) DO_HOST.retomar(S, m, agora);
+    jogo(S).saiu(S, j, agora); if (pausado && noJogo(S)) DO_HOST.pausar(S, m, agora);
   },
 };
 export function agir(S, dev, m, agora, hostOn = true) {

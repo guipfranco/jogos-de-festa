@@ -9,3 +9,7 @@ for (const [id, J] of Object.entries(JOGOS)) test(id + ': ficha completa e "segu
     if (n > J.info.min) { x.faz(1, 'tirar', { id: x.S.jog[1].id }); x.faz(1, 'seguir'); }
   }
 });
+test('tirar alguém com o jogo pausado não solta o relógio', () => {
+  const x = sala('umadica', 5); x.faz(1, 'comecar'); x.faz(1, 'pausar'); assert.ok(x.S.resta);
+  x.faz(1, 'tirar', { id: x.S.jog[2].id }); assert.equal(x.S.fimEm, null); assert.ok(x.S.resta); x.faz(1, 'retomar'); assert.ok(x.S.fimEm);
+});
