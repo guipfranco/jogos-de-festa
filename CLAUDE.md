@@ -24,7 +24,8 @@ Jogos para jogar na mesma sala física, cada pessoa no próprio celular e, se ho
 
 `public/jogos/<id>/telas.js`: `export default { <tela>: (v, h) => html, liga?(v, h, app, mudou) }`. Uma função por valor de `S.tela`.
 - `v`: `eu` (meu id ou null), `host`, `jog`, `cfg`, `d` (o que a sua `visao` devolveu), `fimEm`. O cabeçalho com relógio e menu já vem da base.
-- `h`: `esc` (use em TODO texto que veio de gente), `botao(texto, acao, dados, classe, atributos)`, `gente(ids, idsProntos)`, `ranking()`, `nome(id)` (já escapado), `cor(id)`, `plural`, `telao` (letra grande, sem botões), `assiste` (quem não joga: sem botões), `manda(acao, dados)`, `aviso(texto)`.
+- `h`: `esc` (use em TODO texto que veio de gente), `botao(texto, acao, dados, classe, atributos)`, `gente(ids, idsProntos)`, `ranking()`, `nome(id)` (já escapado), `cor(id)`, `plural`, `telao` (letra grande, sem botões), `assiste` (quem não joga: sem botões), `manda(acao, dados)`, `aviso(texto)`, `segredo(html, rotulo?, chave?)` (texto secreto atrás de um toque, que se fecha sozinho em 4 s).
+- `d.vez` igual ao meu id: a base pinta o topo na cor do jogo e vibra quando a vez chega. O jogo não precisa vibrar por isso.
 - `<form data-f="acao">` manda os campos pelo `name`. Campo com `id` guarda o que está sendo digitado quando a sala muda; dê id diferente a cada rodada (ex.: `resp-3`).
 - `liga` roda depois de cada desenho, para controles próprios (arrastar etc.). Só há novo desenho quando o HTML muda: dado que o controle precisa receber tem de aparecer no HTML (ex.: num `data-`).
 - O telão é opcional: o jogo tem de funcionar só com celulares. Tudo que é público também aparece no celular.

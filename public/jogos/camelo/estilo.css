@@ -65,3 +65,5 @@
 [data-jogo=camelo] .telao .final .sub{font-size:.7em}
 [data-jogo=camelo] .telao .pista:has(.bicho:nth-child(6)) .monte{width:70%}
 [data-jogo=camelo] .telao .fecho .pista:has(.bicho:nth-child(4)) .monte{width:62%}[data-jogo=camelo] .telao .contas li{padding:.15em 0}
+/* Bicho da ponta da pista passa um pouco da borda: não pode fazer a página rolar. */
+[data-jogo=camelo] main[data-tela=etapa]{overflow-x:clip}

@@ -14,7 +14,7 @@ await comSala('fogos', ['Ana', 'Guilherme'], async ({ p: [a, b], telao, foto, to
   for (const n of ['Maria', 'Duda', 'Rô', 'Caio']) await entra(n); await a.getByText('vocês são 7').waitFor(); ok(await a.locator('[data-a=comecar]').isDisabled(), 'deixa começar com 7'); await tira(a, '4-demais');
   await toca(a, 'Trocar de jogo'); await tira(a, '5-trocar'); await a.locator('dialog .apagado').first().scrollIntoViewIfNeeded(); await tira(a, '5-trocar-fim'); await toca(a, 'Fechar'); await toca(a, 'Como se joga'); await a.locator('main ol').waitFor(); await tira(a, '6-regras');
   for (let i = 0; i < 11; i++) await entra('Convidada ' + i); await dorme(300); await tira(telao, '7-telao-18');
-  await toca(telao, 'Sair do telão'); await telao.locator('#nome').waitFor(); await telao.reload(); await telao.locator('#nome').waitFor(); await toca(telao, 'telão'); await telao.locator('.telao .qr').waitFor();
+  await toca(telao, 'Sair do telão'); await telao.locator('#nome').waitFor(); await telao.reload(); await telao.locator('#nome').waitFor(); await toca(telao, 'telão'); await telao.locator('.telao .codigo').waitFor();
   await b.goto(base); await b.getByText('Voltar para a sala').waitFor(); await tira(b, '8-inicio'); await b.locator('[data-id=duelo]').click(); await b.locator('#cria').waitFor(); await b.goBack(); await b.locator('.jogos').waitFor(); await b.getByText('Voltar para a sala').click(); await b.locator('.gente').waitFor();
 });
 console.log('ok');
