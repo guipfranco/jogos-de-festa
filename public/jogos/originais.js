@@ -22,6 +22,7 @@ export const ORIGINAL={
  cidade:["Máfia e Lobisomem",'de Dmitry Davidoff'],
  spaceteam:['Spaceteam','de Henry Smith'],
  jobjob:["Job Job",'da Jackbox Games'],
+ botao:['Push the Button','da Jackbox Games'],
  teeko:["Tee K.O.",'da Jackbox Games'],
 };
 export const inspirado=id=>ORIGINAL[id]?`${id==='impostor'?'Parecido com':'Versão caseira de'} ${ORIGINAL[id][0]}${ORIGINAL[id][1]?', '+ORIGINAL[id][1]:''}`:'';

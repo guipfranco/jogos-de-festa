@@ -1,0 +1,80 @@
+/* Push the Button: tripulação de uniforme retrô, menta e petróleo, e um botão vermelho que pede para ser apertado. */
+body[data-jogo=botao]{--fundo:#dff2e9;--papel:#fbfffd;--tinta:#0c2b2e;--cinza:#3f5d57;--linha:#9cc5b5;--canto:16px;--naj:#fff;--petroleo:#0a3d42;--ouro:#ffc21a}
+[data-jogo=botao] h1{font-size:30px;line-height:1.08}[data-jogo=botao] h2{font-family:var(--titulo);font-weight:400}
+[data-jogo=botao] main{gap:12px}
+/* Faixa do uniforme: petróleo com vivo dourado. */
+[data-jogo=botao] #app>.topo{background:var(--petroleo);color:#fff;margin:-12px -18px 0;padding:4px 18px;border-bottom:5px solid var(--ouro);border-radius:0}
+[data-jogo=botao] #app>.topo :is(.link,.casa,#tempo){color:#fff}[data-jogo=botao] #app>.topo #tempo{font-family:var(--titulo);font-weight:400;white-space:nowrap;flex:none}
+[data-jogo=botao] main.minha>.topo{background:var(--j)}
+[data-jogo=botao] main:is([data-tela=escolha],[data-tela=discussao])>.topo #tempo::before{content:"Ar ";color:var(--ouro)}
+[data-jogo=botao] button:not(.link,.cartaz,.botao,.gente button,.go,[aria-pressed=true],:disabled){color:var(--tinta);border-color:var(--petroleo)}
+[data-jogo=botao] button.link{color:var(--tinta)}
+[data-jogo=botao] button[aria-pressed=true]{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+[data-jogo=botao] button.go:not(:disabled){border-color:var(--j);box-shadow:0 4px 0 #7d0b10}[data-jogo=botao] button.go:not(:disabled):active{transform:translateY(4px);box-shadow:none}
+[data-jogo=botao] button:disabled:not([aria-pressed=true],.botao){background:#cadfd6;color:var(--cinza)}
+[data-jogo=botao] .segredo-base{min-height:62px;padding:6px 14px;border-color:var(--petroleo)}[data-jogo=botao] .segredo-base[aria-expanded=true]{font-size:19px;background:var(--papel)}
+[data-jogo=botao] .segredo-base[data-k=papel]:not([aria-expanded=true]){font-size:16px}
+[data-jogo=botao] .ar{align-self:start;padding:3px 14px;border-radius:99px;background:var(--petroleo);color:#fff;font-size:16px;font-weight:700}
+[data-jogo=botao] .aviso-nave{padding:10px 14px;border-left:6px solid var(--ouro);background:var(--papel);font-weight:700}
+[data-jogo=botao] .boneco{display:block;width:72px;height:72px;flex:none}[data-jogo=botao] main>.boneco{width:150px;height:150px;margin:auto auto 0}
+[data-jogo=botao] .turma{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px}[data-jogo=botao] .turma li{display:grid;justify-items:center;text-align:center;line-height:1.15;max-width:130px}[data-jogo=botao] .turma .boneco{width:100px;height:100px}[data-jogo=botao] .turma b{overflow-wrap:anywhere}
+/* Quem está no comando. */
+[data-jogo=botao] .tipos{display:grid;grid-template-columns:1fr 1fr;gap:8px}[data-jogo=botao] .tipos button{grid-template-columns:34px auto;justify-content:start;justify-items:start;column-gap:10px;row-gap:0;min-height:56px;padding:6px 12px;text-align:left}[data-jogo=botao] .tipos svg{grid-row:1/3}[data-jogo=botao] .tipos button:not(:disabled) span{grid-row:1/3}[data-jogo=botao] .tipos small{font-size:14px;line-height:1.1}
+[data-jogo=botao] .quem{display:grid;grid-template-columns:1fr 1fr;gap:8px}[data-jogo=botao] .quem button{display:flex;align-items:end;gap:8px;min-height:62px;padding:4px 8px 0;text-align:left;overflow:hidden}[data-jogo=botao] .quem .boneco{width:52px;height:52px}[data-jogo=botao] .quem span{align-self:center;display:grid;font-size:16px;line-height:1.15}[data-jogo=botao] .quem small{font-size:14px}
+/* O botão. */
+[data-jogo=botao] .comando{position:sticky;bottom:0;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;margin-inline:-18px;padding:10px 18px 12px;background:var(--petroleo);color:#fff;border-top:5px solid var(--ouro)}
+[data-jogo=botao] .comando>div{display:grid;gap:4px}[data-jogo=botao] .comando .sub{color:#fff}[data-jogo=botao] .comando>:only-child{grid-column:1/-1}
+[data-jogo=botao] .comando button[aria-pressed=true]{background:var(--ouro);border-color:var(--ouro);color:var(--tinta)}
+[data-jogo=botao] .botao{width:128px;height:128px;margin-top:-46px;padding:0 0 12px;border:0;border-radius:50%;color:#fff;font:400 23px/1 var(--titulo);background:radial-gradient(ellipse 34% 18% at 38% 20%,#ffb3a8,#0000 90%),radial-gradient(circle at 50% 40%,#ff3a30 0 36%,#d3141b 62%);box-shadow:inset 0 -12px 0 #8e0a10,0 0 0 7px #eef3f0,0 0 0 11px #0c2b2e,0 12px 0 8px #0004;text-shadow:0 2px 0 #7d0b10}
+[data-jogo=botao] .botao:active{transform:translateY(5px)}[data-jogo=botao] .botao:disabled{background:#8fa8a1;color:#0c2b2e;text-shadow:none;font-size:18px;box-shadow:inset 0 -4px 0 #718c84,0 0 0 7px #eef3f0,0 0 0 11px #0c2b2e;padding:0}
+/* Painel secreto: igual para todos. */
+[data-jogo=botao] .painel{display:grid;gap:10px;padding:14px;border:2px dashed var(--petroleo);border-radius:var(--canto);background:var(--papel)}[data-jogo=botao] .painel .sub{text-align:center}[data-jogo=botao] .painel>p:not(.sub){display:grid;align-content:center;height:2.9em;line-height:1.35;font-weight:700}
+[data-jogo=botao] .nomes{display:grid;gap:8px}[data-jogo=botao] .nomes button{min-height:50px;padding:3px 14px;gap:0}[data-jogo=botao] .nomes small{font-size:14px;line-height:1.2}
+/* Responder. */
+[data-jogo=botao] .cresce{flex:1;grid-template-rows:auto 1fr}[data-jogo=botao] .cresce:has(p,label+textarea){grid-template-rows:auto auto 1fr}[data-jogo=botao] .cresce .pe{align-self:end}
+[data-jogo=botao] textarea{font-size:22px;line-height:1.3;resize:none}
+[data-jogo=botao] form .escala{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}[data-jogo=botao] .ops{display:grid;gap:8px}
+[data-jogo=botao] :is(form .escala,form .ops) label{position:relative;display:grid}[data-jogo=botao] :is(form .escala,form .ops) input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+[data-jogo=botao] :is(form .escala,form .ops) span{display:grid;place-items:center;min-height:56px;padding:6px 12px;border:2px solid var(--petroleo);border-radius:var(--canto);background:var(--papel);font-weight:700;font-size:20px;text-align:center;line-height:1.2}[data-jogo=botao] form .escala span{font:400 24px var(--titulo)}
+[data-jogo=botao] :is(form .escala,form .ops) input:checked+span{background:var(--petroleo);color:#fff}[data-jogo=botao] :is(form .escala,form .ops) input:focus-visible+span{outline:3px solid var(--j);outline-offset:2px}
+[data-jogo=botao] main:has(.mesa){padding-bottom:10px;gap:8px}[data-jogo=botao] .mesa{display:flex;flex-direction:column;gap:8px;flex:1}[data-jogo=botao] #ed{flex:1;min-height:330px;contain:size}[data-jogo=botao] #ed .ed{margin-inline:auto}[data-jogo=botao] #ed .ed-l{width:min(100vw,524px);margin-inline:calc(50% - min(50vw,262px))}
+[data-jogo=botao] #ed .ed-l button{border:0;color:#0c2b2e}[data-jogo=botao] #ed .ed-f button[aria-pressed=true]{background:#a9cfc0}[data-jogo=botao] #ed .ed-c button[aria-pressed=true]{background:none}[data-jogo=botao] #ed .ed-s button{border:2px solid #0c2b2e}[data-jogo=botao] #ed .ed-s .ed-sim{color:#fff;border-color:#b3261e}
+/* Respostas. */
+[data-jogo=botao] .certa{margin:0 -18px;padding:10px 18px 12px;background:var(--ouro)}[data-jogo=botao] .certa small{color:var(--tinta);font-weight:700}[data-jogo=botao] .certa h1{font-size:26px}
+[data-jogo=botao] .resp{list-style:none;margin:0;padding:0;display:grid;gap:8px}[data-jogo=botao] .resp li{display:flex;align-items:end;gap:10px;background:var(--papel);border-radius:14px;padding:0 12px 0 6px;overflow:hidden;border-bottom:4px solid var(--p)}[data-jogo=botao] .resp li>div{flex:1;align-self:center;padding:7px 0}[data-jogo=botao] .resp .boneco{width:58px;height:58px}
+[data-jogo=botao] .resp small{display:block;font-size:15px;line-height:1.2}[data-jogo=botao] .val{font-size:20px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}[data-jogo=botao] .val i{font-weight:400}
+[data-jogo=botao] .escala .val:has(.nota){display:flex;align-items:center;gap:10px}[data-jogo=botao] .nota{font:400 30px/1 var(--titulo);min-width:1.3em}[data-jogo=botao] .regua{flex:1;height:12px;border-radius:9px;background:#c9e2d7;overflow:hidden}[data-jogo=botao] .regua i{display:block;height:100%;width:calc(var(--v)*100%);background:var(--p)}
+[data-jogo=botao] ul.resp.escala{grid-template-columns:1fr}
+[data-jogo=botao] .resp.desenhar{grid-template-columns:1fr 1fr}[data-jogo=botao] .resp.desenhar li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 6px;padding:0 0 4px}[data-jogo=botao] .resp.desenhar .boneco{width:36px;height:36px;align-self:end}[data-jogo=botao] .resp.desenhar li>div{display:contents}[data-jogo=botao] .resp.desenhar .val{grid-area:1/1/2/3}[data-jogo=botao] .resp.desenhar .val i{display:grid;place-items:center;aspect-ratio:1;font-size:17px}[data-jogo=botao] .resp.desenhar .veio{grid-column:1/3;padding:2px 8px}[data-jogo=botao] .desenho{display:block;width:100%;height:auto}
+[data-jogo=botao] .diz{font-weight:700}
+[data-jogo=botao] summary{min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}[data-jogo=botao] .antes section{display:grid;gap:8px;padding:12px 0 18px;border-top:2px solid var(--linha)}
+/* Alarme, votação e fim. */
+[data-jogo=botao] .alarme{flex:1;margin:-12px -18px -20px;padding:28px 18px;background:var(--j);color:#fff;display:grid;align-content:center;justify-items:center;text-align:center;gap:16px}[data-jogo=botao] .alarme h1{font-size:44px}[data-jogo=botao] .alarme .boneco{width:170px;height:170px}[data-jogo=botao] .alarme .turma .boneco{width:120px;height:120px}[data-jogo=botao] main:has(.alarme+*) .alarme{margin-bottom:0}
+[data-jogo=botao] .alarme .turma li,[data-jogo=botao] .alarme>.boneco{animation:botao-treme .5s 2}
+[data-jogo=botao] main[data-tela=veredito] .alarme .turma li{animation:botao-voa 4.5s 1s cubic-bezier(.6,0,.9,.6) both}
+@keyframes botao-treme{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes botao-voa{30%{transform:none;opacity:1}to{transform:translate(40vw,-60vh) rotate(260deg) scale(.2);opacity:0}}
+[data-jogo=botao] .dois{grid-template-columns:1fr 1fr}
+[data-jogo=botao] .final{margin:-12px -18px 0;padding:22px 18px;display:grid;gap:12px;justify-items:center;text-align:center;background:var(--petroleo);color:#fff}[data-jogo=botao] .final h1{font-size:40px}[data-jogo=botao] .alien-ganhou{background:#b6ec7c;color:var(--tinta)}[data-jogo=botao] .final .boneco{width:120px;height:120px}
+[data-jogo=botao] .hacks ul{margin:6px 0 0;padding-left:20px}[data-jogo=botao] .rever{display:grid;gap:8px;border-top:2px solid var(--linha);padding-top:12px}[data-jogo=botao] .rever p{line-height:1.25}
+/* Telão. */
+[data-jogo=botao] .telao h1{font-size:2em}[data-jogo=botao] #app.telao>.topo{margin:-3vh -5vw auto;padding:.8vh 5vw}[data-jogo=botao] #app.telao>.topo .link{color:#fff}
+[data-jogo=botao] .telao:is([data-tela=escolha],[data-tela=discussao])>.topo #tempo{font-size:2.3em;line-height:1.1}
+[data-jogo=botao] .telao .ar{font-size:.85em}[data-jogo=botao] .telao .boneco{width:3.4em;height:3.4em}[data-jogo=botao] .telao>.boneco{width:8em;height:8em;margin:0 auto auto}
+[data-jogo=botao] .telao .turma{gap:1em 2em}[data-jogo=botao] .telao .turma li{max-width:9em}[data-jogo=botao] .telao .turma .boneco{width:6.5em;height:6.5em}
+[data-jogo=botao] .telao .certa{margin:0 -5vw;padding:1.2vh 5vw 1.6vh}[data-jogo=botao] .telao .certa h1{font-size:1.9em}[data-jogo=botao] .telao .certa small{font-size:.8em}
+[data-jogo=botao] .telao .resp{grid-template-columns:1fr 1fr;gap:.6em}[data-jogo=botao] .telao ul.resp.escala{grid-template-columns:1fr 1fr}[data-jogo=botao] .telao .resp small{font-size:.8em}[data-jogo=botao] .telao .val{font-size:1.15em}[data-jogo=botao] .telao .nota{font-size:1.5em}[data-jogo=botao] .telao .regua{height:.7em}
+[data-jogo=botao] .telao .resp.desenhar{display:flex;justify-content:center}[data-jogo=botao] .telao .resp.desenhar li{width:min(44vh,17vw)}[data-jogo=botao] .telao .resp.desenhar .boneco{width:2em;height:2em}[data-jogo=botao] .telao .resp.desenhar.n2 li{width:44vh}
+[data-jogo=botao] .telao .alarme{margin:-2.5vh -5vw -3vh;flex:1}[data-jogo=botao] .telao .alarme h1{font-size:3em}[data-jogo=botao] .telao .alarme>.boneco{width:7.5em;height:7.5em}[data-jogo=botao] .telao .alarme .turma .boneco{width:7em;height:7em}
+[data-jogo=botao] .telao .final{margin:0 -5vw;padding:2.5vh 5vw;gap:1vh}[data-jogo=botao] .telao .final h1{font-size:2.6em}[data-jogo=botao] .telao .final .boneco{width:6em;height:6em}[data-jogo=botao] .telao .hacks{font-size:.75em}[data-jogo=botao] .telao .hacks ul{columns:3;column-gap:2em}[data-jogo=botao] .telao .faro{font-size:.85em}
+[data-jogo=botao] #app .ar+.alarme{margin-top:0}[data-jogo=botao] #app:not(.telao)>.topo+.certa{margin-top:-12px}
+[data-jogo=botao] .telao .regras ol{font-size:.68em}[data-jogo=botao] .telao[data-tela=lobby] .gente{font-size:.72em}
+[data-jogo=botao] .telao .turma{flex-wrap:nowrap;gap:1.4em}[data-jogo=botao] .telao .turma:has(>:nth-child(4)) .boneco{width:4.6em;height:4.6em}[data-jogo=botao] .telao:is([data-tela=preparo],[data-tela=testar]) h1{font-size:1.6em}
+[data-jogo=botao] .telao .resp:is(.n4,.n5){font-size:.86em}[data-jogo=botao] .telao ul.resp:is(.escala,.escolher).n5{grid-template-columns:repeat(3,1fr)}[data-jogo=botao] .telao:has(.n5) .certa h1{font-size:1.5em}
+[data-jogo=botao] .telao .resp.escrever.n5{gap:.45em}[data-jogo=botao] .telao .resp.escrever.n5 .boneco{width:2.4em;height:2.4em}[data-jogo=botao] .telao .resp.escrever.n5 .val{font-size:1.02em}[data-jogo=botao] .telao .resp.escrever.n5 li>div{padding:.15em 0}
+[data-jogo=botao] .telao .final{padding:1.6vh 5vw;gap:.6vh}[data-jogo=botao] .telao .final h1{font-size:2.2em}[data-jogo=botao] .telao .final .boneco,[data-jogo=botao] .telao .final .turma .boneco{width:4.8em;height:4.8em}[data-jogo=botao] .telao .hacks{font-size:.68em}[data-jogo=botao] .telao .hacks li{break-inside:avoid;line-height:1.25}[data-jogo=botao] .telao[data-tela=fim]{gap:1.4vh}
+[data-jogo=botao] .telao[data-tela=votar] h1{font-size:1.5em}[data-jogo=botao] .telao[data-tela=votar] .gente{font-size:.72em}[data-jogo=botao] .telao[data-tela=votar] .turma .boneco{width:4.6em;height:4.6em}
+[data-jogo=botao] main:not(.telao) .turma:has(>:nth-child(3)){gap:6px}[data-jogo=botao] main:not(.telao) .turma:has(>:nth-child(3)) li{width:96px;font-size:16px}[data-jogo=botao] main:not(.telao) .turma:has(>:nth-child(3)) .boneco{width:76px;height:76px}
+[data-jogo=botao] main:not(.telao)[data-tela=votar] h1{font-size:25px}[data-jogo=botao] .pe.dois{position:sticky;bottom:0;padding:8px 0 12px;background:var(--fundo)}
+[data-jogo=botao] #app:not(.telao)>.topo+.cartaz{margin-top:-14px}
+[data-jogo=botao] .alarme .boneco path:first-child{stroke:#fff;stroke-width:2.5}[data-jogo=botao] main:not(.telao):has(.comando){padding-bottom:0}
