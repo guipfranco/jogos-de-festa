@@ -18,22 +18,23 @@ await comSala('espioes', ['Ana', 'Beto', 'Caio', 'Dani'], async ({ p, telao, sal
   const da = () => acha(tem('form[data-f=dica]')), toca1 = () => acha(tem('button.c'));
   let d = await da(); const espera = await acha(async q => !await q.locator('.mp').count());
   await tira(d, 'dica'); await tira(espera, 'dica-espera'); await tira(telao, 'dica-telao');
-  await d.fill('.pal input', 'Brinquedo'); await d.locator('.nums label').nth(3).click(); await tira(d, 'dica-escrita'); await toca(d, 'Dar a dica');
+  await d.fill('input.pal', 'Brinquedo'); await d.locator('.nums label').nth(3).click(); await tira(d, 'dica-escrita'); await toca(d, 'Dar a dica');
   await telao.locator('.adica').waitFor(); await dorme(200); let t = await toca1();
   // O tipo de cada palavra, lido do aparelho de quem vê o mapa.
   const onde = c => d.locator('.c').evaluateAll((l, c) => l.findIndex(e => e.classList.contains('mp') && e.classList.contains(c)), c);
   const meu = await d.locator('.placar .vez').evaluate(e => e.classList.contains('l') ? 'l' : 'b');
+  await d.waitForSelector('#vermapa'); if (await d.locator('.mp').count()) throw Error('o mapa abriu sozinho'); await tira(d, 'palpite-mapa-fechado'); await d.click('#vermapa');
   const palavra = i => t.locator('.mesa > *').nth(i);
   await palavra(await onde(meu)).click(); await tira(t, 'palpite-marcado'); await tira(d, 'palpite-mapa'); await tira(telao, 'palpite-telao');
-  await toca(t, 'Confirmar'); await dorme(200); await palavra(await onde(meu)).click(); await dorme(200); await toca(t, 'Confirmar'); await dorme(200);
+  if (await t.getByText('Parar por aqui').count()) throw Error('parar antes de abrir'); await toca(t, 'Confirmar'); await telao.waitForSelector('.momento'); await dorme(300); await foto(telao, 'momento-telao'); if (await t.locator('.momento').count()) throw Error('momento no celular'); if (!await d.locator('.mp').count()) throw Error('o mapa aberto fechou com o jogo andando'); await palavra(await onde(meu)).click(); await dorme(200); await toca(t, 'Confirmar'); await dorme(200);
   await palavra(await onde('n')).click(); await tira(t, 'palpite-2');
   await t.setViewportSize({ width: 740, height: 360 }); await tira(t, 'palpite-deitado'); await t.setViewportSize({ width: 390, height: 780 }); await tira(t, 'palpite-390'); await t.setViewportSize({ width: 360, height: 640 });
   await toca(t, 'Confirmar'); await dorme(300);
   // Dica falada; o que foi marcado sobrevive quando a sala redesenha.
   d = await da(); await d.locator('.voz').click(); await d.locator('.nums label').last().click(); await tira(d, 'dica-falada');
   await d.setViewportSize({ width: 740, height: 360 }); await tira(d, 'dica-deitado'); await d.setViewportSize({ width: 360, height: 640 });
-  await toca(d, 'Dar a dica'); await telao.getByText('Dica falada').waitFor(); await dorme(200); t = await toca1();
-  await palavra(await onde('x')).click(); await dorme(200); await toca(t, 'Confirmar'); await t.getByText('ganharam').waitFor();
+  await toca(d, 'Dar a dica'); await telao.getByText('Dica falada').waitFor(); await dorme(200); t = await toca1(); await d.click('#vermapa');
+  await palavra(await onde('x')).click(); await dorme(200); await toca(t, 'Confirmar'); await t.getByText('ganharam').waitFor(); await dorme(300); await foto(t, 'armadilha'); await foto(telao, 'armadilha-telao'); await dorme(2200);
   await tira(t, 'fim'); await tira(telao, 'fim-telao');
   await toca(p[0], 'Jogar de novo'); await p[0].getByText('Você está nas').waitFor(); await tira(p[0], 'times-2');
   // Partida de 16 palavras com 12 pessoas, e troca de quem dá as dicas.
@@ -42,6 +43,6 @@ await comSala('espioes', ['Ana', 'Beto', 'Caio', 'Dani'], async ({ p, telao, sal
   for (const nome of ['Maria Aparecida', 'Zé', 'Guilhermina', 'Tio Carlos', 'Vó', 'Lu', 'João Pedro', 'Bia']) await fetch(sala.replace('/s/', '/api/salas/') + '/entrar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome }) });
   await toca(p[0], 'começar'); await p[0].getByText('Você está nas').waitFor(); await tira(p[0], 'times-12'); await menu('Seguir sem'); await telao.locator('.m16').waitFor(); await tira(telao, 'telao-16');
   let novo; for (let i = 0; i < 14 && !(novo = await acha(tem('[data-a=verMapa]'))); i++) { const q = (await telao.locator('h1').innerText()).split(' está')[0]; await menu(q === 'Ana' ? 'Seguir sem' : 'Tirar ' + q); }
-  if (!novo) throw Error('ninguém do navegador assumiu as dicas'); await tira(novo, 'assumiu'); await tira(telao, 'assumiu-telao'); await toca(novo, 'Ver o mapa'); await novo.locator('.mp').first().waitFor(); await tira(novo, 'dica-16');
+  if (!novo) throw Error('ninguém do navegador assumiu as dicas'); await tira(novo, 'assumiu'); await tira(telao, 'assumiu-telao'); await toca(novo, 'Ver o mapa'); await dorme(300); if (await novo.locator('#vermapa').count()) await novo.click('#vermapa'); await novo.locator('.mp').first().waitFor(); await tira(novo, 'dica-16');
 }, { largura: 360, altura: 640 });
 console.log('ok');

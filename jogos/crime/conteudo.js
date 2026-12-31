@@ -6,7 +6,7 @@ Troféu de truco, Berrante, Guarda-chuva, Chinelo da vó, Lista telefônica, Tac
 Farofa seca, Espinha de peixe, Caroço de azeitona, Bala de banana, Uva-passa, Maionese ao sol, Camarão suspeito, Café requentado, Chá da vizinha, Pimenta caseira
 Cachaça sem rótulo, Baiacu mal limpo, Cogumelo do mato, Palmito estufado, Perfume falso, Naftalina, Raticida, Água sanitária, Bolo vencido, Açaí batizado
 Chuveiro elétrico, Extensão velha, Pisca-pisca, Secador na pia, Torradeira, Guitarra elétrica, Cerca elétrica, Gato de luz, Churrasqueira, Fondue fervendo
-Ferro de passar, Rojão, Vela aromática, Sauna trancada, Chapinha, Freezer do porão, Ar no 16, Picolé gigante, Gelo seco, Escada bamba
+Ferro de passar, Rojão, Vela aromática, Sauna trancada, Chapinha, Freezer do porão, Ar-condicionado, Picolé gigante, Gelo seco, Escada bamba
 Casca de banana, Sabonete molhado, Varanda sem grade, Elevador quebrado, Rede mal amarrada, Pula-pula, Tobogã, Asa-delta usada, Cachecol, Fio dental
 Varal de roupa, Serpentina, Fone com fio, Cordão de crachá, Travesseiro, Saco de confete, Edredom, Balão de festa, Fantasia apertada, Piscina inflável
 Caixa-d'água, Boia furada, Sopa funda, Agulha de tricô, Cacto, Abridor de latas, Saca-rolhas, Faca de pão, Palito de dente, Salto agulha
@@ -25,8 +25,8 @@ Pano de prato, Avental sujo, Luva de borracha, Esponja molhada, Rodo, Balde fura
 Tênis novo, Bota de borracha, Salto quebrado, Cadarço, Cinto de couro, Gravata frouxa, Boné, Chapéu de palha, Óculos quebrados, Lente de contato
 Lenço bordado, Peruca loira, Dentadura, Bigode falso, Nariz de palhaço, Máscara, Confete, Glitter, Língua de sogra, Chapéu de festa
 Balão murcho, Fita de presente, Cartão sem nome, Carta de amor, Bilhete anônimo, Foto rasgada, Foto 3x4, Diário trancado, Agenda de papel, Lista de compras
-Receita médica, Bula, Cartela vazia, Curativo, Termômetro, Bolsa de gelo, Algodão, Frasco sem rótulo, Seringa de tempero, Cotonete
-Escova de dentes, Sabonete com pelo, Touca de banho, Toalha de hotel, Roupão, Shampoo no fim, Papel higiênico, Perfume doce, Desodorante, Pente
+Receita médica, Bula, Cartela vazia, Curativo, Termômetro, Bolsa de gelo, Algodão, Frasco sem rótulo, Conta-gotas, Cotonete
+Escova de dentes, Sabonete com pelo, Touca de banho, Toalha de hotel, Roupão, Xampu no fim, Papel higiênico, Perfume doce, Desodorante, Pente
 Celular trincado, Áudio apagado, Selfie tremida, Print de conversa, Carregador, Controle remoto, Pilha gasta, Pen drive, Fone de ouvido, Mouse sem fio
 Senha do Wi-Fi, Nota de dois reais, Moeda antiga, Cofrinho quebrado, Carteira vazia, Cartão recusado, Cheque sem fundo, Carnê da loja, Joia falsa, Relógio parado
 Passagem de ônibus, Bilhete do metrô, Mapa rabiscado, Mala trocada, Etiqueta de mala, Capacete, Marca de pneu, Multa de trânsito, Cheirinho de carro, Parafuso
@@ -37,7 +37,7 @@ Raquete, Peteca, Pipa, Dado viciado, Ás na manga, Peça de dominó, Bola de sin
 Disco arranhado, Ingresso de show, Pulseira de festa, Anão de jardim, Ímã de geladeira, Pinguim de louça, Santo sem cabeça, Terço, Fitinha do Bonfim, Sal grosso
 Galho de arruda, Protetor solar, Óculos de sol, Canga, Cadeira virada, Pegada molhada, Cheiro de queimado`);
 const p = (t, o) => ({ t, o: lista(o) });
-export const CAUSA = p('Causa da morte', 'Pancada, Falta de ar, Veneno ou comida, Choque ou calor, Corte ou furo, Susto ou queda');
+export const CAUSA = p('Causa da morte', 'Pancada, Falta de ar, Veneno ou comida, Choque/calor/frio, Corte ou furo, Susto ou queda');
 // Entra sempre um destes.
 export const LUGARES = [
   p('Onde foi', 'Cozinha, Banheiro, Quarto, Quintal, Garagem, Rua'),
@@ -55,7 +55,7 @@ export const PAINEIS = [
   p('Cheiro no local', 'Comida, Queimado, Perfume, Mofo, Produto de limpeza, Nada'),
   p('Hora do crime', 'Café da manhã, Almoço, Fim de tarde, Hora da novela, Madrugada, Hora do rush'),
   p('Que ocasião', 'Churrasco, Réveillon, Aniversário, Carnaval, Festa junina, Dia comum'),
-  p('Quem era a vítima', 'Síndico, Parente distante, Chefe, Vizinho barulhento, Celebridade, Turista'),
+  p('Onde se compra', 'Farmácia, Mercado, Papelaria, Loja de ferragem, Feira, Não se compra'),
   p('Motivo', 'Dinheiro, Ciúme, Vingança, Fofoca, Vaga na garagem, Foi sem querer'),
   p('Tamanho da prova', 'Cabe no bolso, Cabe na mão, Cabe na mochila, Só com ajuda, Do tamanho da porta, Quase invisível'),
   p('Do que é feito', 'Metal, Plástico, Papel ou pano, Madeira ou planta, Vidro ou louça, Algo vivo'),
@@ -67,7 +67,7 @@ export const PAINEIS = [
   p('Primeira impressão', 'Acidente, Pegadinha, Coisa de novela, Azar, Plano perfeito, Trapalhada'),
   p('Sensação ao tocar', 'Áspero, Liso, Grudento, Macio, Gelado, Quente'),
   p('O culpado parece', 'Muito forte, Muito esperto, Desajeitado, Vaidoso, Elegante, Esfomeado'),
-  p('Quem ouviu falar', 'O porteiro, O grupo da família, A imprensa, O cachorro, A rua inteira, Ninguém'),
+  p('Peso', 'Pena, Celular, Tijolo, Mochila cheia, Geladeira, Não se pesa'),
   p('Sinal na cena', 'Marca no chão, Algo faltando, Algo fora do lugar, Tudo arrumado, Bagunça geral, Poça'),
   p('Preparação', 'Nenhuma, Cinco minutos, Uma ida às compras, Semanas de plano, Um curso, Ajuda de alguém'),
   p('Manchete', 'Cozinha do terror, Festa que acabou mal, Perigo em casa, Natureza se vinga, Moda que mata, Tecnologia falha'),

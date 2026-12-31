@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { sala } from './ajuda.js'; import { normal } from '../nucleo.js';
-import { LISTAS, PARES as PP, ganhos, oito, carta } from '../public/jogos/impostor/comum.js'; import { CATEGORIAS } from '../public/jogos/impostor/palavras.js'; import { mix } from '../nucleo.js';
+import { LISTAS, PARES as PP, ganhos, oito, opcoes, carta } from '../public/jogos/impostor/comum.js'; import info from '../public/jogos/impostor/info.js'; import { CATEGORIAS } from '../public/jogos/impostor/palavras.js'; import { mix } from '../nucleo.js';
 const LISTA = LISTAS.geral, PARES = PP.geral;
 // Pessoa i tem id i.
 const abre = (n, cfg) => { const x = sala('impostor', n, cfg); x.faz(1, 'comecar'); return x; };
@@ -21,7 +21,7 @@ test('palavras: 8 categorias, 60 pares ou mais, sem repetir, sempre 8 opções d
   }
 });
 test('partida inteira de 3 rodadas, pego e errou', () => {
-  const x = abre(4); const saiu = new Set();
+  const x = abre(4, { rodadas: 3 }); const saiu = new Set();
   for (let r = 1; r <= 3; r++) {
     assert.equal(x.S.d.r, r); saiu.add(x.S.d.carta.certa); const antes = pontos(x), imp = pega(x);
     faz(x, 2, 'continuar'); assert.equal(x.S.tela, 'chance'); assert.ok(x.S.fimEm);
@@ -58,6 +58,24 @@ test('dois impostores: só com 6; pontos dos dois', () => {
   x.faz(1, 'tirar', { id: todos(x)[1] }); x.faz(1, 'continuar'); assert.equal(x.S.d.imp.length, 1);
   assert.deepEqual(ganhos({ gente: [1, 2, 3], impostores: [1, 2], pego: false, acertou: false, votos: { 2: 1, 3: 1 } }), { 1: 2, 2: 2, 3: 1 });
 });
+test('número de impostores: automático vira 2 com 10; escolher 2 pede 6 já no lobby', () => {
+  for (const [n, k] of [[3, 1], [9, 1], [10, 2], [15, 2]]) { const x = abre(n); assert.equal(x.S.cfg.rodadas, 5); assert.equal(x.S.d.imp.length, k, n + ' pessoas'); }
+  assert.equal(abre(12, { impostores: 1 }).S.d.imp.length, 1); assert.deepEqual(info.vagas({ impostores: 2 }), { min: 6 }); assert.deepEqual(info.vagas({ impostores: 'auto' }), {});
+});
+test('quadro: 16 palavras iguais para todos, nada marca a certa, e o palpite sai delas', () => {
+  for (let k = 0; k < 40; k++) {
+    const x = abre(5, { ve: 'quadro', pacotes: k % 2 ? ['geral'] : ['geral', 'praia', 'minas'] }), imp = x.S.d.imp[0], bom = todos(x).find(i => i !== imp), q = x.ve(0).d.quadro;
+    assert.equal(new Set(q.map(normal)).size, 16); assert.ok(q.includes(x.S.d.carta.certa)); assert.equal(x.ve(imp).d.carta, null); assert.equal(x.ve(bom).d.carta, x.S.d.carta.certa);
+    const igual = () => { const a = x.ve(dev(x, imp)).d, b = x.ve(dev(x, bom)).d; assert.deepEqual({ ...a, carta: 0 }, { ...b, carta: 0 }); assert.deepEqual(a.quadro, q); assert.ok(!('carta' in x.ve(0).d)); };
+    igual(); for (const i of todos(x)) faz(x, i, 'vi'); igual(); faz(x, 1, 'continuar'); igual();
+    for (const i of todos(x)) faz(x, i, 'votar', { em: i === imp ? bom : imp }); assert.ok(!('quadro' in x.ve(imp).d)); faz(x, 1, 'continuar'); assert.deepEqual(x.ve(0).d.opcoes, q);
+    assert.throws(() => faz(x, imp, 'adivinhar', { i: 16 })); faz(x, imp, 'adivinhar', { i: String(q.indexOf(x.S.d.carta.certa)) }); assert.equal(x.S.d.acertou, true);
+  }
+});
+test('opções se dividem por igual entre os pacotes ligados', () => {
+  const on = ['geral', 'praia', 'saopaulo', 'minas'], de = t => on.find(p => LISTAS[p].some(i => i.p === t));
+  for (const p of on) for (const i of LISTAS[p].filter(i => i.c === 'Comidas e bebidas')) { const o = opcoes(carta(i, mix), mix, on); for (const k of on) assert.equal(o.filter(t => de(t) === k).length, 2, `${i.p}: ${o}`); }
+});
 test('segredo: ninguém recebe o que não pode, em toda etapa e em todo modo', () => {
   for (const ve of ['categoria', 'nada', 'parecida']) for (let vez = 0; vez < 15; vez++) {
     const x = abre(6, { ve, impostores: vez % 2 + 1, rodadas: 3 });
@@ -72,7 +90,7 @@ test('segredo: ninguém recebe o que não pode, em toda etapa e em todo modo', (
         if (ve !== 'categoria') assert.ok(!t.includes(d.carta.c));
         // Na parecida, a visão do impostor não tem nada de diferente além da palavra; nos outros, só a falta dela.
         if (imp && 'carta' in v) { const c = x.ve([1, 2, 3, 4, 5, 6].find(i => !d.imp.includes(i))).d; assert.deepEqual({ ...v, carta: 0 }, { ...c, carta: 0 }); if (ve === 'parecida') assert.equal(v.carta, d.carta.outra); }
-        if (tela === 'votacao') assert.ok(!('votos' in v));
+        if (tela === 'votacao') { assert.ok(!('votos' in v)); if (k) assert.equal(v.carta, imp ? d.carta.outra : d.carta.certa, 'a carta continua à mão na votação'); }
       }
     };
     olha(); faz(x, 1, 'vi'); olha(); for (const i of [2, 3, 4, 5, 6]) faz(x, i, 'vi'); olha(); faz(x, 1, 'volta', { volta: 1 }); olha(); faz(x, 1, 'continuar'); olha();

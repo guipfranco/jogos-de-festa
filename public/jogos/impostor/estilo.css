@@ -2,7 +2,7 @@
 [data-jogo=impostor] .carta span{display:grid;gap:8px;justify-items:center;font-weight:400}
 [data-jogo=impostor] .tapada b{font-size:26px;color:var(--j)}
 [data-jogo=impostor] .segredo b{font-size:38px;line-height:1.1;height:84px;display:grid;place-items:center}[data-jogo=impostor] .segredo b.longa{font-size:30px}
-[data-jogo=impostor] [data-tela=dicas] .carta{height:200px;padding:12px}[data-jogo=impostor] [data-tela=dicas] .carta[aria-expanded=false]{height:92px}
+[data-jogo=impostor] :is([data-tela=dicas],[data-tela=votacao]) .carta{height:200px;padding:12px}[data-jogo=impostor] :is([data-tela=dicas],[data-tela=votacao]) .carta[aria-expanded=false]{height:92px}
 [data-jogo=impostor] .nota{padding:12px 14px;border:2px solid var(--linha);border-radius:10px;background:#fff}
 [data-jogo=impostor] .ordem{margin:0;padding:0;list-style:none;counter-reset:o}[data-jogo=impostor] .muitos{columns:2;column-gap:16px}
 [data-jogo=impostor] .ordem li{counter-increment:o;display:flex;gap:10px;padding:5px 0;font-size:20px;font-weight:600;break-inside:avoid;overflow-wrap:anywhere}[data-jogo=impostor] .ordem li::before{content:counter(o);min-width:1.2em;color:var(--j);font-weight:800;font-variant-numeric:tabular-nums}
@@ -22,5 +22,15 @@
 [data-jogo=impostor] .telao .muitos{columns:3}[data-jogo=impostor] .telao .rank:has(li:nth-child(11)){columns:3}
 [data-jogo=impostor] .telao .votos:has(li:nth-child(10)){grid-template-columns:repeat(5,1fr);font-size:.8em}
 [data-jogo=impostor] .cresce .pe{position:sticky;bottom:0;padding-bottom:12px;margin-bottom:-12px;background:var(--fundo)}
+/* Revelação: o nome enche a tela; o veredito chega dois segundos depois. */
+[data-jogo=impostor] .revela{display:grid;gap:6px;padding:26px 18px;border-radius:14px;background:var(--j);color:#fff;text-align:center}[data-jogo=impostor] .revela h1{font-size:52px}[data-jogo=impostor] .revela b{font-size:26px;line-height:1.2}
+[data-jogo=impostor] .depois{animation:impostor-depois .3s 2s both}@keyframes impostor-depois{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
+[data-jogo=impostor] .telao .revela{padding:4vh 4vw}[data-jogo=impostor] .telao .revela h1{font-size:4em}[data-jogo=impostor] .telao .revela b{font-size:2em}[data-jogo=impostor] .telao:has(.votos li:nth-child(7)) .revela{padding:2vh 4vw}[data-jogo=impostor] .telao:has(.votos li:nth-child(7)) .revela h1{font-size:2.6em}[data-jogo=impostor] .telao:has(.votos li:nth-child(7)) .revela b{font-size:1.4em}
+[data-jogo=impostor] .quadro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}[data-jogo=impostor] .quadro li{display:grid;place-items:center;min-height:34px;padding:2px 6px;border:1px solid var(--linha);border-radius:6px;background:#fff;font-size:16px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+[data-jogo=impostor] .telao .quadro{grid-template-columns:repeat(4,1fr);gap:1vh 1vw}[data-jogo=impostor] .telao .quadro li{min-height:7.5vh;font-size:1em}[data-jogo=impostor] .telao .opcoes:has(li:nth-child(9)) li{min-height:11vh}
+/* Quatro opções na sala: duas por linha, para a palavra não quebrar no meio. */
+[data-jogo=impostor] .seg:has(button:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
+[data-jogo=impostor] .telao:has(.quadro) h1{font-size:1.7em}[data-jogo=impostor] .telao:has(.quadro){gap:1.6vh}[data-jogo=impostor] .telao:has(.quadro) .ordem{display:grid;grid-template-columns:repeat(5,1fr);gap:0 1vw}[data-jogo=impostor] .telao:has(.quadro) .ordem li{font-size:.85em;padding:2px 0}
+[data-jogo=impostor] .telao:has(.votos li:nth-child(10)){gap:1.4vh}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .revela{padding:1.2vh 4vw;gap:0}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .revela h1{font-size:2em}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .par p{display:flex;gap:.6em;align-items:baseline}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .votos li{padding:4px 12px}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .pilha{gap:1vh}
 /* Voto muito espalhado no telão: só nome e contagem; quem votou em quem fica nos celulares. */
 [data-jogo=impostor] .telao .votos:has(li:nth-child(10)) li{grid-template-columns:1fr}[data-jogo=impostor] .telao .votos:has(li:nth-child(10)) small{display:none}

@@ -17,7 +17,7 @@ function segredo(x) {
   for (let k = 0; k <= 20; k++) {
     if (k && !S.jog.some(j => j.dev === 'd' + k)) continue;
     const v = x.ve(k), e = v.d.eu, id = v.eu, onde = `${S.tela}, aparelho ${k}`, publico = S.tela === 'testemunha';
-    const chaves = ['vit', 'perito', 'n', 'rod', 'de', 'cartas', 'pis', 'saiu', 'ult', 'acus', 'usou', 'assumiu', 'nomes', 'escolheu', 'pronto', 'basta', 'eu', 'novo', ...(publico ? ['culpa', 'cumplice', 'aponta', 'vez', 'alvos', 'sol'] : [])];
+    const chaves = ['vit', 'perito', 'n', 'rod', 'de', 'cartas', 'pis', 'saiu', 'ult', 'acus', 'usou', 'assumiu', 'nomes', 'escolheu', 'pronto', 'desistiu', 'basta', 'eu', 'novo', ...(publico ? ['culpa', 'cumplice', 'aponta', 'vez', 'alvos', 'sol'] : [])];
     assert.deepEqual(Object.keys(v.d).sort(), chaves.sort(), onde);
     const joga = id !== null && !v.fora; assert.equal(e === null, !joga, onde); if (id !== d.perito) assert.equal(v.d.novo, null, onde);
     if (!joga) continue;
@@ -52,7 +52,7 @@ test('partida inteira de 3 rodadas sem ninguém acertar: o crime ganha', () => {
     assert.throws(() => x.faz(2, 'trocar', { sai: 2, o: 1 }), /perito/);
     const sai = x.S.d.pis[4].k; x.faz(1, 'trocar', { sai, o: 1 }); assert.equal(x.S.tela, 'conversa'); assert.equal(x.S.d.pis.length, 6); assert.equal(x.S.d.fora.length, r - 1); assert.equal(new Set(x.S.d.pis.map(p => p.k)).size, 6); segredo(x);
   }
-  x.passa(181); assert.equal(x.S.tela, 'fim'); assert.equal(x.S.d.vence, 1); assert.deepEqual(x.ve(0).d.vit, [0, 1]);
+  x.passa(181); assert.equal(x.S.tela, 'final'); segredo(x); assert.ok(x.S.fimEm); x.passa(61); assert.equal(x.S.tela, 'fim'); assert.equal(x.S.d.vence, 1); assert.equal(x.S.d.porque, 'rodadas'); assert.deepEqual(x.ve(0).d.vit, [0, 1]);
   assert.deepEqual(x.S.jog.filter(j => j.pontos).map(j => j.id).sort(), [x.S.d.culpa, x.S.d.cumplice].sort());
   const v = x.ve(0).d; assert.equal(v.culpa, x.S.d.culpa); assert.equal(v.papeis[1], 'perito');
   x.faz(1, 'comecar'); assert.equal(x.S.tela, 'perito'); assert.deepEqual(x.ve(0).d.vit, [0, 1]); x.faz(3, 'sortear'); assert.notEqual(x.S.d.perito, 1, 'quem já foi perito fica por último');
@@ -90,14 +90,30 @@ test('todos escolhem, mas só vale a escolha da culpada; toques repetidos e fora
   const i = inv(x)[0]; assert.throws(() => x.faz(i, 'acusar', certa(x)), /primeira pista/); assert.throws(() => x.faz(i, 'marcar', { k: 0, o: 0 }), /perito/); assert.throws(() => x.faz(i, 'pronto'));
   x.faz(2, 'marcar', { k: 0, o: 0 }); assert.throws(() => x.faz(2, 'marcar', { k: 0, o: 1 }), /já foi/); for (const m of [{ k: 9, o: 0 }, { k: 1, o: 6 }, {}]) assert.throws(() => x.faz(2, 'marcar', m)); assert.throws(() => x.faz(2, 'apontar', { quem: 1 }));
 });
-test('maioria encerra a conversa; dá para desistir', () => {
+const ateFinal = x => { let i = 0; while (x.S.tela !== 'final' && i++ < 9) x.faz(1, 'seguir'); assert.equal(x.S.tela, 'final'); };
+test('última chance: o lado do crime não encerra sozinho, e acaba quando quem investiga respondeu', () => {
+  for (const n of [4, 6, 12]) {
+    let x = jogo(n); assert.throws(() => x.faz(bons(x)[0], 'desistir'), /hora/); ateFinal(x); const d = x.S.d, crime = [d.culpa, d.cumplice].filter(Boolean), b = bons(x);
+    for (const i of crime) { x.faz(i, 'desistir'); x.faz(i, 'desistir'); } assert.equal(x.S.tela, 'final'); segredo(x); assert.throws(() => x.faz(1, 'desistir'), /perito/); assert.throws(() => x.faz(crime[0], 'acusar', { quem: b[0], x: 0, y: 0 }), /desistiu/);
+    for (const i of b.slice(1)) { assert.equal(x.S.tela, 'final'); x.faz(i, 'desistir'); } x.faz(b[0], 'acusar', errada(x)); assert.equal(x.S.tela, 'fim'); assert.equal(d.vence, 1); assert.equal(d.porque, 'rodadas');
+    x = jogo(n); ateFinal(x); x.faz(inv(x)[0], 'acusar', certa(x)); assert.equal(x.S.tela, n < 6 ? 'fim' : 'testemunha'); if (n < 6) assert.equal(x.S.d.vence, 0);
+  }
+  // As três conversas puladas pela pessoa culpada e mais uma ainda deixam a tentativa de cada um.
+  const x = jogo(4); for (let r = 1; r <= 3; r++) { x.faz(x.S.d.culpa, 'pronto'); x.faz(bons(x)[0], 'pronto'); if (r < 3) x.faz(1, 'trocar', { sai: x.S.d.pis[2].k, o: 0 }); } assert.equal(x.S.tela, 'final'); assert.equal(x.S.d.vence, null);
+});
+test('saídas na última chance não travam', () => {
+  let x = jogo(6); ateFinal(x); const b = bons(x); for (const i of b.slice(1)) x.faz(i, 'desistir'); tira(x, b[0]); assert.equal(x.S.tela, 'fim'); assert.equal(x.S.d.vence, 1);
+  x = sala('crime', 6); x.faz(1, 'comecar'); x.faz(2, 'souPerito'); ateFinal(x); tira(x, 2); assert.equal(x.S.tela, 'final'); segredo(x); for (const i of bons(x)) x.faz(i, 'desistir'); assert.equal(x.S.tela, 'fim');
+});
+test('conversa: 30 s por pessoa, no mínimo 2 minutos', () => { for (const [n, s] of [[4, 120], [6, 150], [12, 330]]) { const x = jogo(n); assert.equal((x.S.fimEm - x.agora) / 1000, s); } });
+test('maioria encerra a conversa; segundo toque não desfaz', () => {
   const x = jogo(5, { tempo: 0 }), l = mesa(x); assert.equal(x.S.fimEm, null); assert.throws(() => x.faz(1, 'pronto'), /perito/);
-  x.faz(l[0], 'pronto'); x.faz(l[0], 'pronto'); assert.equal(x.S.d.pronto.length, 0); x.faz(l[0], 'pronto'); x.faz(l[1], 'pronto'); assert.equal(x.S.tela, 'conversa'); x.faz(l[2], 'pronto'); assert.equal(x.S.tela, 'troca');
+  x.faz(l[0], 'pronto'); x.faz(l[0], 'pronto'); assert.deepEqual(x.S.d.pronto, [l[0]]); x.faz(l[1], 'pronto'); assert.equal(x.S.tela, 'conversa'); x.faz(l[2], 'pronto'); assert.equal(x.S.tela, 'troca');
 });
 test('seguir sem esperar leva até o fim de qualquer etapa; painel pulado pode ser marcado na conversa', () => {
   const x = sala('crime', 6); x.faz(1, 'comecar'); const visto = [];
   for (let k = 0; k < 20 && x.S.tela !== 'fim'; k++) { visto.push(x.S.tela); segredo(x); x.faz(1, 'seguir'); if (k === 2) x.faz(x.S.d.perito, 'marcar', { k: 0, o: 2 }); }
-  assert.deepEqual(visto, ['perito', 'papeis', 'pistas', 'conversa', 'troca', 'conversa', 'troca', 'conversa']); assert.equal(x.S.d.vence, 1);
+  assert.deepEqual(visto, ['perito', 'papeis', 'pistas', 'conversa', 'troca', 'conversa', 'troca', 'conversa', 'final']); assert.equal(x.S.d.vence, 1);
 });
 test('sai o perito: assume quem investiga, em qualquer etapa, e recebe a solução', () => {
   for (const ate of ['papeis', 'pistas', 'conversa', 'troca']) for (const n of [5, 7]) {

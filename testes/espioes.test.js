@@ -43,16 +43,21 @@ test('partida inteira, segredo em toda etapa, vitória contada', () => {
   for (const j of x.S.jog) assert.equal(j.pontos, x.S.d.time[j.id] === t ? 1 : 0);
   const antes = { ...x.S.d.time }; x.faz(1, 'comecar'); assert.deepEqual(x.S.d.time, antes); assert.equal(x.ve(0).d.vit[t], 1); oferece(x); x.faz(1, 'valendo'); assert.equal(x.S.d.de, 1 - t, 'começa o outro');
 });
+test('dica zero não tem limite; parar só depois de abrir uma', () => {
+  const x = aberto(4), t = x.S.d.de; dica(x, 0); assert.equal(x.ve(0).d.restam, null); assert.throws(() => x.faz(palpiteiros(x)[0], 'parar'), /pelo menos uma/); assert.equal(x.S.tela, 'palpites');
+  for (let i = 0; i < 4; i++) abre(x, t); assert.equal(x.S.tela, 'palpites'); assert.equal(x.S.d.de, t); x.faz(palpiteiros(x)[0], 'parar'); assert.equal(x.S.d.de, 1 - t);
+  dica(x, 2); assert.equal(x.ve(0).d.restam, 3); abre(x, 1 - t); assert.equal(x.ve(0).d.restam, 2);
+});
 test('toques: número + 1, sem limite, erro passa, armadilha perde, última do outro dá a vitória a ele', () => {
   let x = aberto(4), t = x.S.d.de; dica(x, 1); abre(x, t); assert.equal(x.S.tela, 'palpites'); abre(x, t); assert.equal(x.S.tela, 'dica'); assert.equal(x.S.d.de, 1 - t);
-  dica(x, 0); abre(x, 1 - t); assert.equal(x.S.d.de, t); dica(x, 'livre'); for (let i = 0; i < 6; i++) abre(x, t); assert.equal(x.S.tela, 'palpites'); abre(x, 1 - t); assert.equal(x.S.d.de, 1 - t);
+  dica(x, 0); abre(x, 1 - t); abre(x, 2); assert.equal(x.S.d.de, t); dica(x, 'livre'); for (let i = 0; i < 6; i++) abre(x, t); assert.equal(x.S.tela, 'palpites'); abre(x, 1 - t); assert.equal(x.S.d.de, 1 - t);
   dica(x, 2); abre(x, 3); assert.equal(x.S.tela, 'fim'); assert.equal(x.S.d.vence, t);
   x = aberto(4); t = x.S.d.de; dica(x, 'livre'); for (let i = 0; i < 8; i++) abre(x, t); x.faz(palpiteiros(x)[0], 'parar'); dica(x, 2); abre(x, t); assert.equal(x.S.d.vence, t);
 });
 test('dica: uma palavra, fora da grade, ou falada', () => {
   const x = aberto(), k = dador(x), m = (a, r) => assert.throws(() => x.faz(k, 'dica', a), r);
   m({ palavra: 'duas palavras', n: '2' }, /uma palavra só/); m({ palavra: ' !! ', n: '2' }, /Escreva/); m({ n: '2' }, /Escreva/); m({ palavra: x.S.d.pal[3].toUpperCase() + 's', n: 1 }, /está na grade/);
-  for (const n of [10, -1, 1.5, null, 'x', undefined, [], {}]) m({ palavra: 'zz', n }, /número/);
+  for (const n of [10, -1, 1.5, null, 'x', undefined, [], [1], {}, { toString: 0 }]) m({ palavra: 'zz', n }, /número/);
   assert.throws(() => x.faz(palpiteiros(x)[0], 'dica', { palavra: 'zz', n: 1 }), /outra pessoa/); assert.throws(() => x.faz(dador(x, 1 - x.S.d.de), 'dica', { palavra: 'zz', n: 1 }), /outra pessoa/);
   x.faz(k, 'dica', { voz: 'on', palavra: 'nao vai', n: '9' }); assert.deepEqual(x.ve(0).d.hist, [{ t: x.S.d.de, p: null, n: 9 }]); m({ palavra: 'zz', n: 1 }, /não é hora/);
 });
@@ -85,7 +90,7 @@ test('sair durante os times, e "seguir" completa o que falta', () => {
 test('tempo: passa a vez; seis vezes sem abrir nada acaba sem vencedor', () => {
   const x = aberto(4, { tempo: 60 }), t = x.S.d.de; assert.ok(x.S.fimEm); x.passa(59); assert.equal(x.S.d.de, t); x.passa(1); assert.equal(x.S.d.de, 1 - t); dica(x); abre(x, 1 - t); x.zera(); assert.equal(x.S.d.paradas, 0);
   for (let i = 0; i < 6; i++) x.zera(); assert.equal(x.S.tela, 'fim'); assert.equal(x.S.d.vence, null); assert.deepEqual(x.ve(0).d.vit, [0, 0]); assert.equal(x.S.fimEm, null);
-  assert.equal(aberto(4).S.fimEm, null);
+  assert.equal(aberto(4, { tempo: 0 }).S.fimEm, null); const y = aberto(4); y.passa(119); assert.equal(y.S.d.rod, 1); y.passa(1); assert.equal(y.S.d.rod, 2, 'relógio de 120 s é o padrão');
 });
 test('quem chega no meio assiste sem mapa e entra na próxima', async () => {
   const { entrar } = await import('../nucleo.js'), x = aberto(4); entrar(x.S, 'd5', 'Tarde'); segredo(x); assert.equal(x.ve(5).d.papel, null);

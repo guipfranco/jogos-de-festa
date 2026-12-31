@@ -2,8 +2,8 @@ export default { nome: 'Quem Foi?', resumo: 'Um crime absurdo, um perito que só
   como: ['Uma pessoa é o perito. Ele conhece a solução, mas não pode falar: só marca pistas.',
     'Cada um dos outros tem armas e vestígios à vista de todos. Em segredo, a pessoa culpada escolhe uma arma e um vestígio dos seus.',
     'Conversem sobre as pistas. São 3 rodadas, e em cada nova rodada o perito troca um painel.',
-    'Cada um tem uma única tentativa: a pessoa, a arma e o vestígio, os três certos.',
-    'Com 6 ou mais, há um cúmplice e uma testemunha. Se a mesa acertar, a pessoa culpada ainda vence se apontar a testemunha.'],
+    'Cada um tem uma única tentativa: a pessoa, a arma e o vestígio, os três certos. Se ninguém acertar até o fim da terceira rodada, o crime vence.',
+    'Com 6 ou mais, há um cúmplice, que sabe quem foi, e uma testemunha, que sabe os dois nomes, mas não qual é qual. Se a mesa acertar, a pessoa culpada ainda vence se apontar a testemunha.'],
   cfg: { cartas: { rotulo: 'Armas e vestígios por pessoa', padrao: 4, opcoes: [[3, '3 de cada'], [4, '4 de cada'], [5, '5 de cada']] },
-    tempo: { rotulo: 'Conversa por rodada', padrao: 180, opcoes: [[0, 'Sem limite'], [120, '2 min'], [180, '3 min'], [300, '5 min']] },
+    tempo: { rotulo: 'Conversa por rodada', padrao: 'pessoa', opcoes: [['pessoa', '30 s por pessoa'], [120, '2 min'], [180, '3 min'], [300, '5 min'], [0, 'Sem limite']] },
     extras: { rotulo: 'Cúmplice e testemunha, com 6 ou mais', padrao: true, opcoes: [[true, 'Com'], [false, 'Sem']] } } };

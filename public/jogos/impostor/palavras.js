@@ -59,7 +59,7 @@ Padaria|Lanchonete|Confeitaria|Restaurante|Sorveteria
 Escola|Creche|Faculdade|Biblioteca|Autoescola
 Feira|Supermercado|Shopping|Mercadinho|Açougue
 Hotel|Acampamento|Pousada|Casa de praia|Navio de cruzeiro
-Sítio|Fazenda|Haras|Pomar|Pesqueiro`,
+Sítio|Casa de praia|Fazenda|Haras|Pesqueiro`,
  'Pessoas e personagens':`Saci|Curupira|Boitatá|Iara|Mula sem cabeça
 Batman|Super-Homem|Homem-Aranha|Mulher-Maravilha|Robin
 Mônica|Magali|Cebolinha|Cascão|Chico Bento
@@ -78,7 +78,7 @@ Carteiro|Motoboy|Taxista|Caminhoneiro|Gari
 Cabeleireiro|Manicure|Barbeiro|Maquiador|Massagista
 Judô|Boxe|Capoeira|Caratê|Jiu-jítsu`,
  'Festas e cultura':`Carnaval|Réveillon|Festa junina|Natal|Micareta
-Samba|Pagode|Bossa nova|Chorinho|Axé
+Samba|Bossa nova|Pagode|Chorinho|Axé
 Forró|Sertanejo|Frevo|Lambada|Baião
 Casamento|Festa de 15 anos|Noivado|Formatura|Batizado
 Natal|Páscoa|Dia das Crianças|Dia das Mães|Réveillon
@@ -107,7 +107,7 @@ export const PACOTES={
 Panetone|Rabanada|Bolo de frutas|Chocotone|Torta de nozes
 Lentilha|Grão-de-bico|Ervilha|Feijão-branco|Arroz
 Peru de Natal|Pernil|Tender|Frango assado|Bacalhau`,
-  'Festas e cultura':`Fogos de artifício|Rojão|Bombinha|Balão de São João|Show de drones
+  'Festas e cultura':`Fogos de artifício|Show de drones|Rojão|Bombinha|Balão de São João
 Contagem regressiva|Brinde|Ceia|Oração|Discurso
 Show na praia|Festival de música|Baile|Roda de samba|Trio elétrico`,
   'Objetos':`Taça|Copo|Caneca|Garrafa|Jarra
@@ -115,7 +115,7 @@ Show na praia|Festival de música|Baile|Roda de samba|Trio elétrico`,
 Calendário|Agenda|Diário|Caderno|Lista de compras
 Piscina de plástico|Banheira|Mangueira|Ducha|Balde`,
   'Ideias e sentimentos':`Promessa|Desejo|Meta|Simpatia|Conselho
-Esperança|Otimismo|Fé|Confiança|Alegria`,
+Esperança|Fé|Otimismo|Confiança|Alegria`,
   'Atividades e profissões':`Dieta|Academia|Corrida|Jejum|Ioga
 Viagem de carro|Viagem de ônibus|Viagem de avião|Viagem de trem|Cruzeiro`,
  })},
@@ -130,7 +130,7 @@ Viagem de carro|Viagem de ônibus|Viagem de avião|Viagem de trem|Cruzeiro`,
 Sardinha|Atum|Salmão|Bacalhau|Tilápia
 Gaivota|Pinguim|Pelicano|Albatroz|Garça
 Peixe-boi|Foca|Leão-marinho|Baleia|Lontra`,
-  'Objetos':`Guarda-sol|Barraca de praia|Tenda|Toldo|Guarda-chuva
+  'Objetos':`Guarda-sol|Guarda-chuva|Barraca de praia|Tenda|Toldo
 Biquíni|Maiô|Sunga|Canga|Short
 Prancha de surfe|Boia|Caiaque|Colchão inflável|Remo
 Jangada|Lancha|Canoa|Iate|Veleiro

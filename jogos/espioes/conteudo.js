@@ -72,7 +72,7 @@ drible duelo eixo enigma ensaio envelope enxame equipe espada espaço espião es
 faca falcão fantasma faraó febre feitiço ferradura ferrugem fígado filtro fio fivela flecha floresta foca fóssil fruta funil furacão furo
 `),
   reveillon: lista(`
-fogos champanhe taça rojão virada contagem branco lentilha romã amuleto sorte simpatia promessa desejo meta janeiro dezembro verão ceia peru
+estalinho champanhe taça rojão virada contagem branco lentilha romã amuleto sorte simpatia promessa desejo meta janeiro dezembro verão ceia peru
 rabanada panetone castanha noz farofa pernil brinde abraço festa confete purpurina vestido cueca amarelo dourado dinheiro viagem estrada
 pedágio feriado férias calor suor sorvete piscina mangueira churrasco espeto melancia gelo cigarra mosquito repelente trovão temporal
 oferenda flor santo milagre futuro passado segundo foguete faísca estouro céu multidão convite dieta academia madrugada primo

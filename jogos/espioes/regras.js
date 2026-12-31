@@ -9,6 +9,8 @@ const CONTA = { 25: [9, 8, 7, 1], 16: [6, 5, 4, 1] };
 // Tantas vezes seguidas sem ninguém abrir nada: o jogo acaba sem vencedor.
 const PARADAS = 6;
 
+// Até quantas palavras a dica deixa abrir. Zero ("nenhuma combina") e "sem limite" não têm teto.
+const teto = n => n ? n + 1 : Infinity;
 const doTime = (d, t) => Object.keys(d.time).map(Number).filter(id => d.time[id] === t);
 const faltam = d => [0, 1].map(t => d.tipo.filter((x, i) => x === t && !d.aberta[i]).length);
 const adivinha = (d, id) => d.time[id] === d.de && d.dica[d.de] !== id;
@@ -79,7 +81,7 @@ export default {
         const base = x => normal(x).replace(/s$/, '');
         exige(!d.pal.some((x, i) => !d.aberta[i] && base(x) === base(p)), 'Essa palavra está na grade. Use outra.');
       }
-      const n = String(m.n ?? ''); exige(/^([0-9]|livre)$/.test(n), 'Escolha o número da dica.');
+      const n = ['string', 'number'].includes(typeof m.n) ? String(m.n) : ''; exige(/^([0-9]|livre)$/.test(n), 'Escolha o número da dica.');
       d.hist.push({ t: d.de, p, n: n === 'livre' ? null : Number(n) });
       d.toques = 0; d.marcas = {}; d.ult = null; S.tela = 'palpites'; prazo(S, agora, S.cfg.tempo);
     },
@@ -97,10 +99,11 @@ export default {
       for (const id in d.marcas) if (d.marcas[id] === i) delete d.marcas[id];
       if (tipo === ARMADILHA) return acaba(S, 1 - d.de, agora);
       const f = faltam(d), ganhou = f.indexOf(0); if (ganhou >= 0) return acaba(S, ganhou, agora);
-      if (tipo !== d.de || n !== null && d.toques >= n + 1) passa(S, agora);
+      if (tipo !== d.de || d.toques >= teto(n)) passa(S, agora);
     },
     parar(S, j, m, agora) {
       const d = S.d; exige(S.tela === 'palpites' && adivinha(d, j.id), 'Agora não é a sua vez de escolher.');
+      exige(d.toques, 'Abram pelo menos uma palavra antes de parar.');
       d.ult = { o: 'parou', quem: j.id }; passa(S, agora);
     },
   },
@@ -129,6 +132,6 @@ export default {
     const h = d.hist.at(-1);
     return { ...v, pal: d.pal, aberta: d.tipo.map((x, i) => d.aberta[i] ? x : null), mapa: fim || da && !novo ? d.tipo : null, novo, papel, vez: papel ? id : null,
       de: d.de, rod: d.rod, faltam: faltam(d), marcas: d.marcas, hist: d.hist, ult: d.ult, vence: d.vence, assumiu: d.novo,
-      restam: S.tela === 'palpites' && h.n !== null ? h.n + 1 - d.toques : null, toques: d.toques };
+      restam: S.tela === 'palpites' && h.n ? teto(h.n) - d.toques : null, toques: d.toques };
   },
 };
