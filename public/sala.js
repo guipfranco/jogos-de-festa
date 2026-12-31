@@ -48,7 +48,7 @@ function desenha(){
   if(tela==='pausa'&&antes!=='pausa')naPausa=guarda;else if(antes==='pausa'&&tela!=='pausa'){guarda=naPausa;naPausa={}}
   const fid=foco?.id,sel=foco?.type!=='range'&&foco?.selectionStart;
   app.innerHTML=x;for(const[id,c]of Object.entries(guarda)){const n=$(id);if(n&&/checkbox|radio/.test(c.type))n.checked=c.checked;else if(n&&c.value!==c.defaultValue)n.value=c.value;if(n&&id===fid){n.focus();if(typeof sel==='number')try{n.setSelectionRange(sel,sel)}catch{}}}
-  html=x;app.dataset.tela=tela;if(tela!==antes){if(antes)scrollTo(0,0);if(antes&&V?.d?.vez===V?.eu)navigator.vibrate?.(80)}
+  html=x;app.dataset.tela=tela;if(tela!==antes){if(antes)scrollTo(0,0);if(antes&&V?.eu!=null&&V.d?.vez===V.eu)navigator.vibrate?.(80)}
   if(V&&T&&V.tela!=='lobby'&&!V.resta)T.liga?.(V,h,app,tela!==antes)}
  antes=tela;tique()}
 let rel;function tique(){clearTimeout(rel);const t=$('tempo');if(!t||!V)return;const s=Math.max(0,Math.ceil((V.resta??V.fimEm-agora())/1000));t.textContent=s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s;if(!V.resta)rel=setTimeout(tique,200)}

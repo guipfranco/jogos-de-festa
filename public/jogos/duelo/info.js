@@ -1,1 +1,15 @@
-export default { nome: 'Duelo', resumo: 'Duas respostas se enfrentam e a sala vota na melhor.', min: 3, max: 12, cor: '#6a1b9a', como: ['Em construção.'], cfg: {} };
+export default {
+  nome: 'Duelo', resumo: 'Duas respostas se enfrentam e a sala vota na mais engraçada.', min: 3, max: 12, cor: '#6a1b9a',
+  como: [
+    'Cada pessoa completa em segredo duas frases com a resposta mais engraçada que conseguir.',
+    'Cada frase foi para duas pessoas. As duas respostas aparecem sem nome e o resto da sala vota.',
+    'Um duelo vale 100 pontos, divididos conforme os votos. Quem leva todos, com dois ou mais, ganha 50 de bônus.',
+    'A rodada 2 vale o dobro e a 3, o triplo.',
+    'Na final, todos completam a mesma frase e cada voto conta pontos. Com 3 pessoas, é assim em todas as rodadas.',
+  ],
+  cfg: {
+    rodadas: { rotulo: 'Rodadas de duelo, antes da final', padrao: 2, opcoes: [[1, '1'], [2, '2'], [3, '3']] },
+    tempo: { rotulo: 'Tempo para escrever', padrao: 90, opcoes: [[60, '60 s'], [90, '90 s'], [120, '2 min']] },
+    tom: { rotulo: 'Frases', padrao: 'familia', opcoes: [['familia', 'Família'], ['adulto', 'Adulto leve']] },
+  },
+};
