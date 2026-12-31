@@ -41,7 +41,7 @@ export function relogio(S, agora) {
   if (!S.fimEm || agora < S.fimEm) return false;
   S.fimEm = null; if (noJogo(S)) jogo(S).segue(S, agora); return true;
 }
-const DO_HOST = {
+export const DO_HOST = {
   escolher(S, m) { exige(!noJogo(S), 'Acabe a partida antes de trocar de jogo.'); exige(Object.hasOwn(JOGOS, m.jogo), 'Jogo desconhecido.'); paraLobby(S); S.jogo = m.jogo; S.cfg = padroes(m.jogo); },
   cfg(S, m) { exige(S.tela === 'lobby', 'O jogo já começou.'); const c = jogo(S).info.cfg ?? {}; exige(Object.hasOwn(c, m.k) && c[m.k].opcoes.some(o => o[0] === m.v), 'Opção inválida.'); S.cfg[m.k] = m.v; },
   comecar(S, m, agora) {

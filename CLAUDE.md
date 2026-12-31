@@ -12,7 +12,7 @@ Jogos para jogar na mesma sala física, cada pessoa no próprio celular e, se ho
 `jogos/<id>/regras.js`, funções sobre a sala `S`, que é JSON puro (é gravada; nada de Set, Map, função ou undefined que importe):
 - `S.jog` pessoas `{id, nome, cor, pontos, fora}`; use `ativos(S)`. `S.cfg` opções. `S.tela` nome da etapa. `S.d` é todo seu.
 - `comeca(S, agora)`: monta `S.d` e põe `S.tela` na primeira etapa. Os pontos já chegam zerados.
-- `acoes: { nome(S, j, m, agora) }`: `j` é quem tocou, `m` os dados. Tudo que vem em `m` é suspeito: confira tipo, vez, etapa (`S.tela`) e se já respondeu, com `exige(condição, 'frase para a pessoa')`.
+- `acoes: { nome(S, j, m, agora) }`: `j` é quem tocou, `m` os dados. Tudo que vem em `m` é suspeito: confira tipo, vez, etapa (`S.tela`) e se já respondeu, com `exige(condição, 'frase para a pessoa')`. Nomes já usados pela base: `escolher, cfg, comecar, lobby, seguir, pausar, retomar, tirar, virarHost`.
 - `segue(S, agora)`: chamada quando o prazo acaba OU quando quem criou a sala toca "Seguir sem esperar". Avança a etapa atual com o que houver, em qualquer etapa. Chamada repetidas vezes, chega a `S.tela = 'fim'`.
 - `saiu(S, j, agora)`: alguém foi tirado no meio (já não está em `S.jog`, e ainda há o mínimo). Limpe referências e não trave: se só faltava essa pessoa, avance; se era a vez dela, passe.
 - `visao(S, j, agora)`: o que o aparelho de `j` pode ver. `j` é `null` no telão e em quem assiste: só o que é público. SEGREDO NUNCA VAI PARA QUEM NÃO PODE VER, nem escondido no HTML: qualquer um abre as ferramentas do navegador.

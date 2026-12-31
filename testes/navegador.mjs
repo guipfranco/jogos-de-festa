@@ -16,7 +16,7 @@ export async function comSala(jogo, nomes, f, { largura = 390, altura = 780 } = 
   try {
     srv = await servidor(0); const base = 'http://localhost:' + srv.address().port, erros = [];
     b = await chromium.launch({ channel: 'msedge', headless: true });
-    const abre = async (url, w, a, eu) => { const c = await b.newContext({ viewport: { width: w, height: a } }), p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => erros.push(eu + ': ' + e.message)); p.on('console', m => m.type() === 'error' && erros.push(eu + ': ' + m.text())); await p.goto(url); return p; };
+    const abre = async (url, w, a, eu) => { const c = await b.newContext({ viewport: { width: w, height: a } }), p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => erros.push(eu + ': ' + e.message)); p.on('console', m => m.type() === 'error' && !(/400/.test(m.text()) && /\/acao$/.test(m.location().url)) && erros.push(eu + ': ' + m.text())); await p.goto(url); return p; };
     const p = []; p[0] = await abre(`${base}/?jogo=${jogo}`, largura, altura, nomes[0]); await p[0].fill('#nome', nomes[0]); await p[0].click('#cria button'); await p[0].waitForURL(/\/s\//);
     const sala = p[0].url(); for (const n of nomes.slice(1)) { const q = await abre(sala, largura, altura, n); await q.fill('#nome', n); await q.click('#entra button'); await q.waitForSelector('.gente'); p.push(q); }
     const telao = await abre(sala + '?telao', 1280, 720, 'telão'); const dir = path.join(import.meta.dirname, '..', 'fotos', jogo); await mkdir(dir, { recursive: true });

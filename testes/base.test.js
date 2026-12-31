@@ -1,6 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { JOGOS } from '../jogos/indice.js'; import { sala } from './ajuda.js';
+import { JOGOS } from '../jogos/indice.js'; import { sala } from './ajuda.js'; import { DO_HOST } from '../nucleo.js';
 for (const [id, J] of Object.entries(JOGOS)) test(id + ': ficha completa e "seguir" sempre chega ao fim', () => {
+  for (const a of Object.keys(J.acoes)) assert.ok(!(a in DO_HOST) && a !== 'virarHost', `a ação "${a}" é da base; use outro nome`);
   assert.ok(J.info.nome && J.info.min >= 2 && J.info.max <= 20 && /^#[0-9a-f]{6}$/i.test(J.info.cor));
   for (const n of [J.info.min, J.info.max]) {
     const x = sala(id, n); x.faz(1, 'comecar'); let i = 0;

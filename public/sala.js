@@ -18,7 +18,7 @@ const h={esc,J,manda,aviso,agora,get telao(){return telao||V?.eu==null},get assi
  // Botão que manda a ação `a` com os dados `m`.
  botao:(txt,a,m={},cls='go',extra='')=>`<button class="${cls}" data-a="${a}" data-m="${esc(JSON.stringify(m))}" ${extra}>${txt}</button>`,
  // Quem já fez (ids em `ok`) aparece cheio; quem falta, tracejado.
- gente:(ids,ok)=>`<ul class="gente">${ids.map(id=>`<li class="${!ok||ok.includes(id)?'':'falta'}" style="--p:${h.cor(id)}">${h.nome(id)}${J(id)?.on===false?' <small>caiu</small>':''}</li>`).join('')}</ul>`,
+ gente:(ids,ok)=>`<ul class="gente">${ids.map(id=>`<li class="${!ok||ok.includes(id)?'':'falta'}" style="--p:${h.cor(id)}">${h.nome(id)}${J(id)?.on===false?' <small>sem sinal</small>':''}</li>`).join('')}</ul>`,
  ranking:()=>`<ol class="rank">${[...V.jog].filter(j=>!j.fora).sort((a,b)=>b.pontos-a.pontos).map(j=>`<li><span>${esc(j.nome)}</span><b>${j.pontos}</b></li>`).join('')}</ol>`};
 function qr(){const q=qrcode(0,'M');q.addData(location.origin+'/s/'+cod);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
 const topo=i=>`<div class="topo"><span>${esc(i.nome)} · ${cod}</span>${V.fimEm||V.resta?'<span id="tempo" role="timer"></span>':''}${V.eu!=null&&!telao?'<button class="link" data-loc="menu">Menu</button>':''}</div>`;
@@ -26,7 +26,7 @@ const pausa=()=>`<h1>Pausado</h1><div class="pe">${V.host?h.botao('Continuar','r
 const ESPERA='<p>Esperando quem criou a sala.</p>';
 function entrada(){return`<h1>Entrar na sala ${esc(cod)}</h1><form id="entra"><label for="nome"><b>Seu nome</b></label><input id="nome" maxlength="16" autocomplete="given-name" required><button class="go">Entrar</button></form><div class="pe"><button data-loc="telao">Usar este aparelho como telão</button></div>`}
 function lobby(i){const n=V.jog.length;return`<h1>${esc(i.nome)}</h1><p>${esc(i.resumo)}</p><div class="qr">${qr()}<div><div class="cod">${esc(cod)}</div><p class="sub">Aponte a câmera ou abra ${esc(location.host)}/s/${esc(cod)}</p></div></div>
- <ul class="gente">${V.jog.map(j=>`<li style="--p:${h.cor(j.id)}">${esc(j.nome)}${j.on?'':' <small>caiu</small>'}${V.host&&!j.dono&&!telao?`<button data-a="tirar" data-m="${esc(JSON.stringify({id:j.id}))}" aria-label="Tirar ${esc(j.nome)}">×</button>`:''}</li>`).join('')}</ul>
+ <ul class="gente">${V.jog.map(j=>`<li style="--p:${h.cor(j.id)}">${esc(j.nome)}${j.on?'':' <small>sem sinal</small>'}${V.host&&!j.dono&&!telao?`<button data-a="tirar" data-m="${esc(JSON.stringify({id:j.id}))}" aria-label="Tirar ${esc(j.nome)}">×</button>`:''}</li>`).join('')}</ul>
  ${telao?'':`<ol>${i.como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`}
  ${V.host&&!telao?Object.entries(i.cfg??{}).map(([k,c])=>`<div class="pilha"><b>${esc(c.rotulo)}</b><div class="seg">${c.opcoes.map(([val,r])=>`<button data-a="cfg" data-m="${esc(JSON.stringify({k,v:val}))}" aria-pressed="${V.cfg[k]===val}">${esc(r)}</button>`).join('')}</div></div>`).join(''):''}
  <div class="pe">${V.host&&!telao?`${n<i.min?`<p>Faltam ${i.min-n} para começar.</p>`:''}<button class="go" data-a="comecar" ${n<i.min||n>i.max?'disabled':''}>Todo mundo entrou, começar</button><button data-loc="trocar">Trocar de jogo</button>`:ESPERA}</div>`}
@@ -48,7 +48,7 @@ function desenha(){
   if(tela==='pausa'&&antes!=='pausa')naPausa=guarda;else if(antes==='pausa'&&tela!=='pausa'){guarda=naPausa;naPausa={}}
   const fid=foco?.id,sel=foco?.type!=='range'&&foco?.selectionStart;
   app.innerHTML=x;for(const[id,c]of Object.entries(guarda)){const n=$(id);if(n&&/checkbox|radio/.test(c.type))n.checked=c.checked;else if(n&&c.value!==c.defaultValue)n.value=c.value;if(n&&id===fid){n.focus();if(typeof sel==='number')try{n.setSelectionRange(sel,sel)}catch{}}}
-  html=x;app.dataset.tela=tela;if(tela!==antes){if(antes)scrollTo(0,0);if(antes&&V?.eu!=null&&V.d?.vez===V.eu)navigator.vibrate?.(80)}
+  html=x;app.dataset.tela=tela;if(tela!==antes){if(antes&&V?.eu!=null)$('aviso').textContent='';if(antes)scrollTo(0,0);if(antes&&V?.eu!=null&&V.d?.vez===V.eu)navigator.vibrate?.(80)}
   if(V&&T&&V.tela!=='lobby'&&!V.resta)T.liga?.(V,h,app,tela!==antes)}
  antes=tela;tique()}
 let rel;function tique(){clearTimeout(rel);const t=$('tempo');if(!t||!V)return;const s=Math.max(0,Math.ceil((V.resta??V.fimEm-agora())/1000));t.textContent=s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s;if(!V.resta)rel=setTimeout(tique,200)}

@@ -1,1 +1,42 @@
-/* Só regras que começam com [data-jogo=lorota] */
+[data-jogo=lorota] .frase{font-size:24px;line-height:1.3;font-weight:600}
+[data-jogo=lorota] .lacuna{display:inline-block;width:4.2em;height:.95em;border-bottom:4px solid var(--j);vertical-align:baseline}
+[data-jogo=lorota] mark{background:var(--j);color:#fff;padding:0 .25em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+[data-jogo=lorota] .dobro{color:var(--j);font-weight:700}
+[data-jogo=lorota] .sub .dobro{margin-left:8px}
+[data-jogo=lorota] .ops{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+[data-jogo=lorota] .ops button{font-size:19px}
+[data-jogo=lorota] .ops button small{color:inherit;font-weight:400}
+[data-jogo=lorota] .ops.muitas{gap:6px}
+[data-jogo=lorota] .ops.muitas button{min-height:46px;padding:4px 12px;font-size:18px}
+[data-jogo=lorota] .ops li{border:2px solid var(--linha);border-radius:10px;background:#fff;padding:.4em .7em;font-weight:700;overflow-wrap:anywhere}
+[data-jogo=lorota] .cartao h1{font-size:30px}
+[data-jogo=lorota] .autoria{display:grid;gap:4px}
+[data-jogo=lorota] .resto ul{list-style:none;margin:4px 0 0;padding:0}
+[data-jogo=lorota] .resto li{padding:4px 0;overflow-wrap:anywhere}
+[data-jogo=lorota] .resto small{margin-left:4px}
+[data-jogo=lorota] .telao .frase{font-size:1.45em}
+[data-jogo=lorota] .telao .ops{grid-template-columns:repeat(2,1fr);gap:.5em}
+[data-jogo=lorota] .telao .ops.muitas{grid-template-columns:repeat(3,1fr);font-size:.88em}
+[data-jogo=lorota] .telao .cartao h1{font-size:1.9em}
+/* Na revelação, o "caiu" de quem perdeu a conexão se confundiria com cair na mentira. */
+[data-jogo=lorota] .mentira .gente small,[data-jogo=lorota] .acertou .gente small{display:none}
+[data-jogo=lorota] .resto ul{display:flex;flex-wrap:wrap;gap:0 18px}
+[data-jogo=lorota] .telao .resto{font-size:.85em}
+/* Dez pessoas: cabe sem rolar no telão, e quase sempre no celular. */
+[data-jogo=lorota] main:not(.telao) .ops.muitas{grid-template-columns:1fr 1fr}
+[data-jogo=lorota] main:not(.telao) .ops.muitas button{min-height:54px;padding:4px 8px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+[data-jogo=lorota] main:not(.telao) .pe{position:sticky;bottom:0;padding:8px 0 12px;background:var(--fundo)}
+[data-jogo=lorota] .telao{gap:2vh}
+[data-jogo=lorota] .telao:has(.muitas) .frase,[data-jogo=lorota] .telao .verdade .frase{font-size:1.25em}
+[data-jogo=lorota] .telao .ops.muitas li{padding:.25em .6em}
+[data-jogo=lorota] .telao .resto{font-size:.75em}
+[data-jogo=lorota] .telao .resto li{padding:0}
+[data-jogo=lorota] .telao .rank:has(li:nth-child(6)){columns:2;column-gap:3em}
+[data-jogo=lorota] .telao .rank li{break-inside:avoid}
+[data-jogo=lorota] .telao .rank li{padding:.22em 0}
+[data-jogo=lorota] .telao:has(.rank) h1{font-size:1.6em}
+[data-jogo=lorota] .telao .rank~.cartao{padding:.5em .8em}
+[data-jogo=lorota] .telao .rank~.cartao .frase{font-size:1.1em}
+[data-jogo=lorota] .telao .verdade{padding:.5em .8em}
+[data-jogo=lorota] .telao h2 small{font-size:.65em;font-weight:400;margin-left:.6em}
+[data-jogo=lorota] .telao .rank:has(~.cartao) li{padding:.08em 0}

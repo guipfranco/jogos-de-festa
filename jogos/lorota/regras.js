@@ -1,3 +1,97 @@
+import { ativos, exige, mix, normal, pessoa, prazo, sorteia, texto } from '../../nucleo.js';
 import info from '../../public/jogos/lorota/info.js';
-// Esqueleto: abre e acaba. O contrato está no CLAUDE.md.
-export default { info, comeca(S) { S.tela = 'inicio'; S.d = {}; }, acoes: {}, segue(S) { S.tela = 'fim'; }, saiu() {}, visao() { return {}; } };
+import { PERGUNTAS } from './conteudo.js';
+
+const ESCOLHER = 30, REVELAR = 12, MINIMO = 4;
+const PRONTAS = PERGUNTAS.map((_, i) => i);
+// "A pé", "a cavalo": aqui o "a" não é artigo.
+const ARTIGO = /^(?:(?:uma?|uns|umas|os?|as)\s+|a\s+(?!(?:p[eé]|cavalo|m[aã]o|nado|jato|vapor|g[aá]s|s[oó]s|dois|tr[eê]s|gente)(?:\s|$)))(?=\S)/i;
+const LIGA = ['de', 'da', 'do', 'das', 'dos', 'e', 'a', 'o', 'em', 'no', 'na'];
+const limpa = t => { const s = texto(t, 80).replace(/^[\s"'“”‘’«».,;:!?…()-]+|[\s"'“”‘’«».,;:!?…()-]+$/g, ''); return s.replace(ARTIGO, ''); };
+// Duas respostas são a mesma se só mudam artigo, acento, maiúscula, pontuação ou plural simples.
+export const chave = t => limpa(t).split(/[\s-]+/).map(p => normal(p).replace(/(?<=..)s$/, '')).join('');
+// Todas as opções saem com a mesma cara, para a forma não entregar a verdade.
+export function mostra(t, nome) {
+  let s = limpa(t);
+  if (s.length > 3 && s === s.toUpperCase()) s = s.toLowerCase();
+  if (nome) return s.toLowerCase().replace(/[^\s-]+/g, (p, i) => i && LIGA.includes(p) ? p : p[0].toUpperCase() + p.slice(1));
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+const atual = S => PERGUNTAS[S.d.perguntas[S.d.n]];
+const vale = S => S.d.n === S.d.perguntas.length - 1 ? 2 : 1;
+const ganha = (S, id, pts) => { const j = pessoa(S, id); if (j) { j.pontos += pts; S.d.ganhos[id] = (S.d.ganhos[id] ?? 0) + pts; } };
+
+function escrever(S, agora) { S.tela = 'escrever'; Object.assign(S.d, { resp: {}, ops: [], votos: {}, passos: [], p: 0, ganhos: {} }); prazo(S, agora, S.cfg.tempo); }
+function escolher(S, agora) {
+  const q = atual(S), ops = [];
+  for (const [id, t] of Object.entries(S.d.resp)) { const igual = ops.find(o => chave(o.t) === chave(t)); igual ? igual.de.push(+id) : ops.push({ t: mostra(t, q.nome), de: [+id] }); }
+  for (const t of mix(q.mentiras)) if (ops.length < MINIMO - 1 && !ops.some(o => chave(o.t) === chave(t))) ops.push({ t: mostra(t, q.nome), de: [] });
+  ops.push({ t: mostra(q.verdade, q.nome), de: [], certa: true });
+  S.d.ops = mix(ops); S.tela = 'escolher'; prazo(S, agora, ESCOLHER);
+}
+const cairam = (S, i) => Object.keys(S.d.votos).filter(id => S.d.votos[id] === i).map(Number);
+function revelar(S, agora) {
+  const { ops } = S.d, certa = ops.findIndex(o => o.certa);
+  // Da mentira que enganou menos para a que enganou mais; a verdade fecha.
+  S.d.passos = [...mix(ops.keys()).filter(i => i !== certa && cairam(S, i).length).sort((a, b) => cairam(S, a).length - cairam(S, b).length), certa];
+  S.d.p = -1; S.tela = 'revelar'; passo(S, agora);
+}
+// Os pontos entram junto com cada revelação: o placar aparece no menu e contaria o fim antes da hora.
+function passo(S, agora) {
+  const i = S.d.passos[++S.d.p], o = S.d.ops[i], quem = cairam(S, i);
+  if (o.certa) { for (const id of quem) ganha(S, id, 2 * vale(S)); return prazo(S, agora, null); }
+  for (const id of o.de) ganha(S, id, quem.length * vale(S));
+  if (o.de.length && quem.length > (S.d.melhor?.n ?? 0)) S.d.melhor = { t: o.t, de: o.de.map(id => pessoa(S, id)?.nome).filter(Boolean), n: quem.length, frase: atual(S).frase };
+  prazo(S, agora, REVELAR);
+}
+function avanca(S, agora) {
+  if (S.tela === 'escrever') escolher(S, agora);
+  else if (S.tela === 'escolher') revelar(S, agora);
+  else if (S.tela === 'revelar' && S.d.p < S.d.passos.length - 1) passo(S, agora);
+  else if (S.d.n === S.d.perguntas.length - 1) { S.tela = 'fim'; prazo(S, agora, null); }
+  else if (S.tela === 'revelar') { S.tela = 'placar'; S.d.p++; prazo(S, agora, null); }
+  else { S.d.n++; escrever(S, agora); }
+}
+const todos = (S, feito) => ativos(S).every(j => feito[j.id] !== undefined);
+
+export default {
+  info,
+  comeca(S, agora) { S.d = { perguntas: sorteia(S, 'lorota', PRONTAS, S.cfg.perguntas), n: 0, melhor: null }; escrever(S, agora); },
+  acoes: {
+    escrever(S, j, m, agora) {
+      exige(S.tela === 'escrever', 'Agora não é hora de escrever.'); exige(S.d.resp[j.id] === undefined, 'Você já mandou a sua mentira.');
+      exige(typeof m.t === 'string', 'Escreva a sua mentira.'); const t = texto(m.t, 40), k = chave(t), q = atual(S); exige(k, 'Escreva a sua mentira.');
+      exige(![q.verdade, ...q.tambem].some(v => chave(v) === k), 'Essa é a verdade! Invente outra.');
+      S.d.resp[j.id] = t; if (todos(S, S.d.resp)) avanca(S, agora);
+    },
+    // "escolher" já é ação de quem criou a sala (trocar de jogo).
+    votar(S, j, m, agora) {
+      exige(S.tela === 'escolher', 'Agora não é hora de escolher.'); exige(S.d.votos[j.id] === undefined, 'Você já escolheu.');
+      const o = Number.isInteger(m.i) ? S.d.ops[m.i] : null; exige(o, 'Escolha uma das opções.'); exige(!o.de.includes(j.id), 'Essa é a sua mentira. Escolha outra.');
+      S.d.votos[j.id] = m.i; if (todos(S, S.d.votos)) avanca(S, agora);
+    },
+    // Botão de qualquer pessoa. Se duas tocam juntas, o segundo toque é da tela anterior e não pula nada.
+    seguinte(S, j, m, agora) {
+      if (Number.isInteger(m.n) && m.n < S.d.n) return;
+      exige(['revelar', 'placar'].includes(S.tela), 'Ainda não dá para passar.');
+      if (m.n === S.d.n && m.p === S.d.p) avanca(S, agora);
+    },
+  },
+  segue: avanca,
+  saiu(S, j, agora) {
+    // A mentira de quem saiu continua na mesa, sem dono que pontue. Na revelação nada muda: já está tudo escolhido.
+    if (S.tela === 'escrever') { delete S.d.resp[j.id]; if (todos(S, S.d.resp)) avanca(S, agora); }
+    else if (S.tela === 'escolher') { delete S.d.votos[j.id]; if (todos(S, S.d.votos)) avanca(S, agora); }
+  },
+  visao(S, j) {
+    const d = S.d, q = atual(S), v = { n: d.n, total: d.perguntas.length, frase: q.frase, dobro: vale(S) === 2, melhor: S.tela === 'fim' ? d.melhor : undefined };
+    if (S.tela === 'escrever') return { ...v, prontos: Object.keys(d.resp).map(Number), minha: j ? d.resp[j.id] ?? null : null };
+    if (S.tela === 'escolher') return { ...v, ops: d.ops.map(o => o.t), prontos: Object.keys(d.votos).map(Number), minha: j ? d.ops.findIndex(o => o.de.includes(j.id)) : -1, voto: j ? d.votos[j.id] ?? null : null };
+    if (S.tela === 'revelar') {
+      const i = d.passos[d.p], o = d.ops[i], x = { ...v, p: d.p, t: o.t, de: o.de, cairam: cairam(S, i), certa: !!o.certa };
+      return o.certa ? { ...x, verdade: q.verdade, explica: q.explica, resto: d.ops.filter((a, k) => !a.certa && a.de.length && !cairam(S, k).length).map(a => ({ t: a.t, de: a.de })) } : x;
+    }
+    if (S.tela === 'placar') return { ...v, p: d.p, ganhos: d.ganhos, proximaDobra: d.n === d.perguntas.length - 2 };
+    return v;
+  },
+};
