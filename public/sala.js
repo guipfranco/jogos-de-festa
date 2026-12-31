@@ -2,7 +2,7 @@
 import{INFO}from'/jogos/indice.js';
 const $=id=>document.getElementById(id),app=$('app'),dlg=$('dlg'),cod=location.pathname.slice(3).toUpperCase(),chave='sala-'+cod;
 const PES=['#c62828','#1565c0','#2e7d32','#8e24aa','#b85c00','#00838f','#ad1457','#4e6b00','#5d4037','#3949ab','#00695c','#a0405c','#546e7a','#7b5e00','#6a1b9a','#1b5e20','#0277bd','#bf360c','#455a64','#880e4f'];
-let token=ler(chave),V=null,ws=null,dif=0,melhor=1e9,telao=sessionStorage.getItem('telao')===cod,html='',antes='',T=null,Tid='',avisoT,volta,acordado;
+let naPausa={},token=ler(chave),V=null,ws=null,dif=0,melhor=1e9,telao=sessionStorage.getItem('telao')===cod,html='',antes='',T=null,Tid='',avisoT,volta,acordado;
 function ler(k){try{return localStorage.getItem(k)}catch{return null}}
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),agora=()=>performance.now()+dif;
 export function aviso(t){$('aviso').textContent=t;clearTimeout(avisoT);avisoT=setTimeout(()=>$('aviso').textContent='',4000)}
@@ -43,25 +43,27 @@ function desenha(){
  app.className=telao?'telao':'';
  if(x!==html){
   // O que a pessoa está digitando não se perde quando a sala muda: todo campo com id guarda o valor na mesma tela.
-  const guarda={},foco=document.activeElement;if(tela===antes)for(const c of app.querySelectorAll('input[id],textarea[id]'))guarda[c.id]=c;
+  let guarda={};const foco=document.activeElement;if(tela===antes||tela==='pausa')for(const c of app.querySelectorAll('input[id],textarea[id]'))guarda[c.id]=c;
+  // Pausar não apaga o que estava escrito.
+  if(tela==='pausa'&&antes!=='pausa')naPausa=guarda;else if(antes==='pausa'&&tela!=='pausa'){guarda=naPausa;naPausa={}}
   const fid=foco?.id,sel=foco?.type!=='range'&&foco?.selectionStart;
   app.innerHTML=x;for(const[id,c]of Object.entries(guarda)){const n=$(id);if(n&&c.value!==c.defaultValue)n.value=c.value;if(n&&id===fid){n.focus();if(typeof sel==='number')try{n.setSelectionRange(sel,sel)}catch{}}}
   html=x;app.dataset.tela=tela;if(tela!==antes){if(antes)scrollTo(0,0);if(antes&&V?.d?.vez===V?.eu)navigator.vibrate?.(80)}
   if(V&&T&&V.tela!=='lobby'&&!V.resta)T.liga?.(V,h,app,tela!==antes)}
  antes=tela;tique()}
 let rel;function tique(){clearTimeout(rel);const t=$('tempo');if(!t||!V)return;const s=Math.max(0,Math.ceil((V.resta??V.fimEm-agora())/1000));t.textContent=s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s;if(!V.resta)rel=setTimeout(tique,200)}
-function liga(){clearTimeout(volta);const w=ws=new WebSocket(`${location.origin.replace('http','ws')}/api/salas/${cod}/ws${token?'?token='+token:''}`);let vivo=Date.now();melhor=1e9;
+function liga(){clearTimeout(volta);const w=ws=new WebSocket(`${location.origin.replace('http','ws')}/api/salas/${cod}/ws${token&&!telao?'?token='+token:''}`);let vivo=Date.now();melhor=1e9;
  const p=setInterval(()=>{if(Date.now()-vivo>35000)w.close();else if(w.readyState===1)w.send('ping')},15000);
  w.onopen=()=>{for(let i=0;i<5;i++)setTimeout(()=>w.readyState===1&&w.send('h'+Math.round(performance.now())),i*150)};
  w.onmessage=e=>{vivo=Date.now();if(ws!==w||e.data==='pong')return;if(e.data[0]==='h'){const[a,b]=e.data.slice(1).split(',').map(Number),n=performance.now(),m=(n-a)/2;if(m<melhor){melhor=m;dif=b+m-n}return}
-  V=JSON.parse(e.data);if(melhor===1e9)dif=V.agora-performance.now();if(token&&V.eu==null){token=null;try{localStorage.removeItem(chave)}catch{}aviso('Você saiu da sala.')}desenha();acorda()};
+  V=JSON.parse(e.data);if(melhor===1e9)dif=V.agora-performance.now();if(token&&!telao&&V.eu==null){token=null;try{localStorage.removeItem(chave)}catch{}aviso('Você saiu da sala.')}desenha();acorda()};
  w.onclose=()=>{clearInterval(p);if(ws!==w)return;api('').then(()=>volta=setTimeout(liga,1000),e=>{if(e.st===404)app.innerHTML=`<h1>${esc(e.message)}</h1><a class="bt" href="/">Início</a>`;else{aviso('Sem conexão. Tentando voltar.');volta=setTimeout(liga,2500)}})}}
 async function acorda(){try{if(!acordado||acordado.released)acordado=await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){acorda();if(ws?.readyState>1)liga()}});
 function abre(x){dlg.innerHTML=`<div class="pilha">${x}<button data-loc="fecha">Fechar</button></div>`;dlg.style.setProperty('--j',INFO[V.jogo].cor);dlg.showModal()}
 const LOC={fecha:()=>dlg.close(),
- telao(){telao=!telao;telao?sessionStorage.setItem('telao',cod):sessionStorage.removeItem('telao');desenha()},
- menu(){const jogando=!['lobby','fim'].includes(V.tela);abre(`<h2>Como se joga</h2><ol>${INFO[V.jogo].como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${h.ranking()}${V.host&&jogando?`${V.fimEm?h.botao('Pausar','pausar',{},''):''}${h.botao('Seguir sem esperar quem falta','seguir',{},'')}${V.jog.filter(j=>!j.dono).map(j=>h.botao('Tirar '+esc(j.nome),'tirar',{id:j.id},'link')).join('')}${h.botao('Encerrar e voltar para a sala','lobby',{},'')}`:''}`)},
+ telao(){telao=!telao;telao?sessionStorage.setItem('telao',cod):sessionStorage.removeItem('telao');const w=ws;ws=null;w?.close();V=null;desenha();liga()},
+ menu(){const jogando=!['lobby','fim'].includes(V.tela);abre(`<h2>Como se joga</h2><ol>${INFO[V.jogo].como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${INFO[V.jogo].grupo?'':h.ranking()}${V.host&&jogando?`${V.fimEm?h.botao('Pausar','pausar',{},''):''}${h.botao('Seguir sem esperar quem falta','seguir',{},'')}${V.jog.filter(j=>!j.dono).map(j=>h.botao('Tirar '+esc(j.nome),'tirar',{id:j.id},'link')).join('')}${h.botao('Encerrar e voltar para a sala','lobby',{},'')}`:''}`)},
  trocar(){abre(`<h2>Trocar de jogo</h2>${Object.entries(INFO).map(([k,i])=>h.botao(esc(i.nome),'escolher',{jogo:k},k===V.jogo?'go':'')).join('')}`)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-loc]');if(!b||b.disabled)return;if(b.dataset.loc)return LOC[b.dataset.loc]();if(dlg.contains(b))dlg.close();manda(b.dataset.a,JSON.parse(b.dataset.m||'{}'))});
 // <form data-f="acao">: manda os campos pelo name.

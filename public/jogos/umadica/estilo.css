@@ -1,1 +1,20 @@
-/* Só regras que começam com [data-jogo=umadica] */
+[data-jogo=umadica] .palavra{text-align:center;gap:2px;padding:14px}
+[data-jogo=umadica] .palavra strong{font-size:2em;line-height:1.15;color:var(--j);overflow-wrap:anywhere;text-wrap:balance}
+[data-jogo=umadica] .olhos{background:var(--j);color:#fff;text-align:center;padding:28px 20px}[data-jogo=umadica] .olhos h2{font-size:28px}
+[data-jogo=umadica] #nao{color:#b3261e;font-weight:700}[data-jogo=umadica] #nao:empty{display:none}
+[data-jogo=umadica] .dica{font-size:22px}
+[data-jogo=umadica] :is(.dicas,.confere,.feitas){list-style:none;margin:0;padding:0}
+[data-jogo=umadica] .dicas{display:flex;flex-wrap:wrap;gap:10px}
+[data-jogo=umadica] .dicas li{flex:1 1 40%;min-width:max-content;display:grid;padding:8px 12px;border:2px solid var(--linha);border-radius:10px;background:#fff;text-align:center}
+[data-jogo=umadica] .dicas b{font-size:1.3em;line-height:1.25}
+[data-jogo=umadica] .dicas.junta{gap:8px}[data-jogo=umadica] .dicas.junta li{padding:4px 10px}[data-jogo=umadica] .junta b{font-size:1.1em}[data-jogo=umadica] .junta small{line-height:1.2}
+[data-jogo=umadica] .fora b{text-decoration:line-through;font-weight:400;color:var(--cinza)}
+[data-jogo=umadica] .dicas .fora{border-style:dashed;background:none}
+[data-jogo=umadica] .confere li{display:grid;grid-template-columns:1fr 110px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linha)}
+[data-jogo=umadica] .confere span{display:grid}[data-jogo=umadica] .confere span b{font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+[data-jogo=umadica] .confere span .longa{font-size:18px}[data-jogo=umadica] .confere button{min-height:48px;padding:6px}
+[data-jogo=umadica] .placar{text-align:center;gap:0}[data-jogo=umadica] .placar strong{font-size:3em;line-height:1.1;color:var(--j)}
+[data-jogo=umadica] .feitas li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--linha)}
+[data-jogo=umadica] .feitas span{color:var(--cinza);overflow-wrap:anywhere}[data-jogo=umadica] .feitas .certo span{color:var(--j);font-weight:700}
+[data-jogo=umadica] .telao .feitas{columns:2;column-gap:5vw}[data-jogo=umadica] .telao .feitas li{break-inside:avoid;font-size:.8em;padding:.3em 0}
+[data-jogo=umadica] .telao .dicas li{flex-basis:28%;padding:.4em .6em}[data-jogo=umadica] .telao .dicas b{font-size:1.6em}[data-jogo=umadica] .telao .junta li{padding:.1em .6em}[data-jogo=umadica] .telao .junta b{font-size:1.1em}[data-jogo=umadica] .telao .junta small{font-size:.75em}[data-jogo=umadica] .telao .palavra{padding:.2em;display:flex;justify-content:center;align-items:baseline;gap:.6em}

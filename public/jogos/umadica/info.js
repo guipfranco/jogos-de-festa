@@ -1,1 +1,14 @@
-export default { nome: 'Uma Dica', resumo: 'Todos dão uma dica. As repetidas somem.', min: 3, max: 10, cor: '#00695c', como: ['Em construção.'], cfg: {} };
+export default {
+  nome: 'Uma Dica', resumo: 'Todo mundo dá uma dica de uma palavra. As repetidas somem.', min: 3, max: 10, cor: '#00695c', grupo: true,
+  como: [
+    'Em cada rodada uma pessoa adivinha. As outras veem a palavra e escrevem, em segredo, uma dica de uma palavra só.',
+    'Dicas repetidas somem antes de quem adivinha ver. Fuja do óbvio.',
+    'Quem adivinha tem um palpite só, ou passa.',
+    'Todo mundo joga junto: o placar é do grupo.',
+  ],
+  cfg: {
+    rodadas: { rotulo: 'Rodadas', padrao: 'volta', opcoes: [['volta', 'Uma volta'], [8, '8'], [13, '13']] },
+    tempo: { rotulo: 'Tempo para a dica', padrao: 60, opcoes: [[45, '45 s'], [60, '60 s'], [90, '90 s']] },
+    nivel: { rotulo: 'Palavras', padrao: 'misturado', opcoes: [['facil', 'Fáceis'], ['misturado', 'Misturadas']] },
+  },
+};
