@@ -6,13 +6,13 @@ import{INFO,LISTA}from'/jogos/indice.js';import{inspirado}from'/jogos/originais.
 const app=document.getElementById('app'),esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 let id=new URLSearchParams(location.search).get('jogo');
 // O que a pessoa escolheu para filtrar fica guardado no aparelho.
-const FAIXAS=[[2,3,'2 ou 3'],[4,5,'4 ou 5'],[6,8,'6 a 8'],[9,20,'9 ou +']],JEITOS=[['tv','Temos TV'],['rapido','Coisa rápida'],['facil','Fácil de explicar']];
-let f={n:null,j:[]},sala=null;try{f={...f,...JSON.parse(localStorage.getItem('filtro'))}}catch{}
+const NUMEROS=[2,3,4,5,6,7,8,9,10,11],JEITOS=[['tv','Temos TV'],['rapido','Coisa rápida'],['facil','Fácil de explicar']];
+let f={n:null,j:[]},sala=null;try{f={...f,...JSON.parse(localStorage.getItem('filtro-2'))}}catch{}
 const passa=i=>f.j.every(j=>j==='rapido'?i.minutos<=15:i[j]);
-// Com o número de pessoas marcado, vem antes o jogo que fica melhor com essa gente; sem ele, vale a ordem da lista.
-function mural(){const g=FAIXAS[f.n],cabe=([,i])=>!g||i.min<=g[1]&&i.max>=g[0]&&(g[0]<9||i.max>=10),bom=([,i])=>g&&i.melhor[0]<=g[1]&&i.melhor[1]>=g[0]?1:0,l=LISTA.filter(([,i])=>passa(i)).filter(cabe).sort((a,b)=>bom(b)-bom(a));
- return l.length?`<div class="mural">${l.map(([k])=>cartaz(k,{attr:`data-id="${k}"`})).join('')}</div>`:'<p class="vazio">Nenhum jogo serve para tudo isso. Desmarque alguma coisa.</p>'}
-const filtro=()=>`<div class="filtro"><b>Quantas pessoas?</b><div class="seg">${FAIXAS.map(([,,t],k)=>`<button data-n="${k}" aria-pressed="${f.n===k}">${t}</button>`).join('')}</div><div class="fichas corre">${JEITOS.map(([k,t])=>`<button data-j="${k}" aria-pressed="${f.j.includes(k)}">${t}</button>`).join('')}</div></div>`;
+// Com o número de pessoas marcado, só entra jogo que funciona com exatamente essa gente, e vêm antes os que ficam melhores assim.
+function mural(){const n=f.n,quem=n>10?'11 ou mais':n,l=LISTA.filter(([,i])=>passa(i)&&(!n||i.min<=n&&i.max>=n)),bom=([,i])=>i.melhor[0]<=n&&i.melhor[1]>=n,faixa=(t,l)=>l.length?`${t?`<h2 class="faixa">${t}</h2>`:''}<div class="mural">${l.map(([k])=>cartaz(k,{attr:`data-id="${k}"`})).join('')}</div>`:'';
+ return l.length?n?faixa(`Ótimos com ${quem}`,l.filter(bom))+faixa(`Também dá com ${quem}`,l.filter(x=>!bom(x))):faixa('',l):'<p class="vazio">Nenhum jogo serve para tudo isso. Desmarque alguma coisa.</p>'}
+const filtro=()=>`<div class="filtro"><b>Quantas pessoas vão jogar?</b><div class="fichas corre numeros">${NUMEROS.map(k=>`<button data-n="${k}" aria-pressed="${f.n===k}">${k>10?'11 ou mais':k}</button>`).join('')}</div><div class="fichas corre">${JEITOS.map(([k,t])=>`<button data-j="${k}" aria-pressed="${f.j.includes(k)}">${t}</button>`).join('')}</div></div>`;
 function mostra(){const i=INFO[id];
  app.innerHTML=i?`<div class="volta"><button class="link" id="volta">Todos os jogos</button></div>${cartaz(id,{tag:'div',classe:'alto',titulo:'h1'})}<div class="pagina"><div id="leva"></div><form id="cria"><label for="nome"><b>Seu nome</b></label><input id="nome" maxlength="16" autocomplete="given-name" required><button class="go">Criar sala</button></form><h2>Como se joga</h2><ol>${i.como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${i.umCelular?`<a class="bt" href="${i.umCelular}">Jogar com um celular só</a>`:''}<p class="sub">${esc(inspirado(id))}.</p></div>`
  :`<div class="abre"><h1>Jogos de festa</h1><div id="aberta"></div><form id="entra"><input id="cod" aria-label="Código da sala, 4 letras" placeholder="Código da sala" maxlength="4" pattern="[A-Za-z]{4}" autocomplete="off" autocapitalize="characters" required><button>Entrar</button></form></div>${filtro()}<div id="mural">${mural()}</div>`;
@@ -26,8 +26,8 @@ let some;function diz(t){const a=document.getElementById('aviso');a.textContent=
 // O botão voltar do celular volta para a lista, não para fora do site.
 const vai=j=>{id=j;history.pushState(null,'',j?'/?jogo='+j:'/');mostra();scrollTo(0,0)};onpopstate=()=>{id=new URLSearchParams(location.search).get('jogo');mostra()};
 app.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.id)return vai(d.id);if(d.leva)return leva(b);if(b.id==='volta')return vai(null);
- if(d.n)f.n=f.n===+d.n?null:+d.n;else if(d.j)f.j=f.j.includes(d.j)?f.j.filter(x=>x!==d.j):[...f.j,d.j];else return;try{localStorage.setItem('filtro',JSON.stringify(f))}catch{}
- document.querySelector('.filtro').outerHTML=filtro();document.getElementById('mural').innerHTML=mural()};
+ if(d.n)f.n=f.n===+d.n?null:+d.n;else if(d.j)f.j=f.j.includes(d.j)?f.j.filter(x=>x!==d.j):[...f.j,d.j];else return;try{localStorage.setItem('filtro-2',JSON.stringify(f))}catch{}
+ for(const x of document.querySelectorAll('.filtro button'))x.ariaPressed=x.dataset.n?f.n===+x.dataset.n:f.j.includes(x.dataset.j);document.getElementById('mural').innerHTML=mural()};
 app.onsubmit=async e=>{e.preventDefault();if(e.target.id==='entra')return location.href='/s/'+document.getElementById('cod').value.toUpperCase();
  const b=e.target.querySelector('button');b.disabled=true;
  try{const r=await fetch('/api/salas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jogo:id,nome:document.getElementById('nome').value})}),j=await r.json();if(!r.ok)throw Error(j.erro);localStorage.setItem('sala-'+j.cod,j.token);location.href='/s/'+j.cod}catch(x){diz(x.message);b.disabled=false}};
