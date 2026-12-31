@@ -1,7 +1,22 @@
-/* Só regras que começam com [data-jogo=racha]. Sim e porta 2 na cor do jogo; não e porta 1 em laranja queimado. */
-[data-jogo=racha]{--n:#b8430a}
+/* Split the Room: tudo partido ao meio por uma rachadura. Sim e porta 1 no azul, à esquerda; não e porta 2 no coral, à direita. */
+body[data-jogo=racha]{--fundo:#f3f1fc;--papel:#fff;--tinta:#141033;--cinza:#47465f;--linha:#b9b6d3;--canto:3px;--coral:#ff6f59;--n:#a8281a;background:url(chao.svg) 50% 0 var(--fundo)}
+[data-jogo=racha] h1{font-size:44px;line-height:1;text-wrap:balance}[data-jogo=racha] .telao h1{font-size:2.8em}[data-jogo=racha] .cartaz .nome{font-size:calc(38px*var(--k))}[data-jogo=racha] .telao .cartaz .nome{font-size:calc(1.8em*var(--k))}
+[data-jogo=racha] :is(textarea,input){border-color:var(--tinta)}
+[data-jogo=racha] button.go:not(:disabled){padding-right:44px;background:url(lasca.svg) no-repeat 100% 50%/34px 100% var(--j)}
+[data-jogo=racha] .pe.gruda{margin-inline:-18px;padding:10px 18px;background:url(chao.svg) 50% 100%}
+[data-jogo=racha] .venceu{border-radius:0}
+/* Título rachado: a metade azul sobe, a coral desce. O texto de verdade continua lá, transparente. */
+@supports (content:"a"/""){[data-jogo=racha] .parte{position:relative;width:fit-content;max-width:100%;color:transparent}[data-jogo=racha] .parte::before,[data-jogo=racha] .parte::after{position:absolute;inset:0;content:attr(data-t)/"";color:var(--j);clip-path:polygon(-5% -20%,51.5% -20%,48.5% 30%,51.5% 55%,48.5% 120%,-5% 120%);transform:translate(-1px,-2px)}[data-jogo=racha] .parte::after{color:var(--n);clip-path:polygon(51.5% -20%,105% -20%,105% 120%,48.5% 120%,51.5% 55%,48.5% 30%);transform:translate(2px,3px)}}
+/* As duas metades da tela se encaixam no mesmo zigue-zague. */
+[data-jogo=racha] :is(.dois .sim,.lado.sim,.escolha .p1){margin-right:-12px;clip-path:polygon(0 0,calc(100% - 4px) 0,calc(100% - 22px) 17%,calc(100% - 2px) 34%,calc(100% - 24px) 52%,calc(100% - 5px) 70%,calc(100% - 20px) 86%,calc(100% - 8px) 100%,0 100%)}
+[data-jogo=racha] :is(.dois .nao,.lado.nao,.escolha .p2){margin-left:-12px;clip-path:polygon(26px 0,100% 0,100% 100%,22px 100%,10px 86%,25px 70%,6px 52%,28px 34%,8px 17%)}
+[data-jogo=racha] :is(.dois,.escolha) button{border:0;border-radius:0}[data-jogo=racha] :is(.dois,.escolha) button:focus-visible{outline:4px solid currentColor;outline-offset:-14px}[data-jogo=racha] :is(.dois,.escolha) button:active{filter:brightness(.88)}
+[data-jogo=racha] .pe:has(.dois){flex:1;grid-template-rows:auto 1fr;margin:0 -18px -20px}[data-jogo=racha] .pe:has(.dois)>.sub{padding:0 18px}
+/* Portas: moldura e maçaneta. */
+[data-jogo=racha] .escolha .porta::before{content:"";position:absolute;inset:16px 24px 16px 14px;border:3px solid currentColor;opacity:.4;pointer-events:none}[data-jogo=racha] .escolha .porta.p2{padding:44px 24px 60px 46px}[data-jogo=racha] .escolha .p2::before{inset:16px 14px 16px 30px}
+[data-jogo=racha] .escolha .porta::after{content:"";position:absolute;bottom:34px;right:38px;width:20px;height:20px;border-radius:50%;background:#ffd447;border:3px solid var(--tinta)}[data-jogo=racha] .escolha .p2::after{right:auto;left:44px}
 [data-jogo=racha] .frase{font-size:27px;line-height:1.28}
-[data-jogo=racha] mark{background:color-mix(in srgb,var(--j) 14%,#fff);color:var(--j);font-weight:800;padding:0 .15em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+[data-jogo=racha] mark{background:#ffd447;color:var(--tinta);font-weight:800;padding:0 .15em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 [data-jogo=racha] .vao{display:inline-block;min-width:3.2em;min-height:.9em;border-bottom:3px solid var(--j);color:var(--j);vertical-align:baseline}
 [data-jogo=racha] .vao.tem{display:inline;border-bottom-width:2px}
 [data-jogo=racha] textarea{font-size:20px;line-height:1.3;resize:none;min-height:76px}
@@ -9,53 +24,53 @@
 [data-jogo=racha] .ideia{min-height:48px;border-color:var(--linha)}
 [data-jogo=racha] .le{color:var(--j)}
 [data-jogo=racha] .minha{display:grid;gap:6px;border-top:1px solid var(--linha);padding-top:14px}
-[data-jogo=racha] .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-[data-jogo=racha] .dois button{min-height:96px;font-size:30px;color:#fff}
-[data-jogo=racha] button.sim{background:var(--j);border-color:var(--j)}
-[data-jogo=racha] button.nao{background:var(--n);border-color:var(--n)}
+[data-jogo=racha] .dois{display:grid;grid-template-columns:1fr 1fr}
+[data-jogo=racha] .dois button{min-height:210px;font:400 76px/1 var(--titulo)}
+[data-jogo=racha] button.sim{background:var(--j);color:#fff}
+[data-jogo=racha] button.nao{background:var(--coral);color:var(--tinta)}
 [data-jogo=racha] .pergunta{font-size:19px;text-wrap:wrap;border-top:1px solid var(--linha);padding-top:10px}
 /* O título entra grande: o que sobra dos lados não pode fazer a página rolar. */
 [data-jogo=racha] main[data-tela=racha]{overflow-x:clip}
 [data-jogo=racha] .titulo{animation:racha-bate .45s .1s cubic-bezier(.2,1.6,.4,1) backwards}
 /* O racha: a largura de cada lado cresce com os votos, até o limite em que os nomes ainda cabem. */
-[data-jogo=racha] .racha{display:grid;grid-template-columns:minmax(38%,var(--a)) minmax(38%,var(--b));gap:6px}
-[data-jogo=racha] .lado{padding:8px 12px 14px;color:#fff;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-content:start;align-items:center}
+[data-jogo=racha] .racha{display:grid;grid-template-columns:minmax(38%,var(--a)) minmax(38%,var(--b));margin-inline:-18px}
+[data-jogo=racha] .lado{padding:14px 14px 20px 18px;min-height:176px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-content:start;align-items:center}
 [data-jogo=racha] .lado .num{order:-1}
 [data-jogo=racha] .lado .gente{grid-column:1/-1}
-[data-jogo=racha] .lado.sim{background:var(--j);border-radius:14px 0 0 14px;padding-right:20px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 25%,100% 50%,calc(100% - 12px) 75%,100% 100%,0 100%);animation:racha-esq .5s cubic-bezier(.2,.9,.3,1) backwards}
-[data-jogo=racha] .lado.nao{background:var(--n);border-radius:0 14px 14px 0;padding-left:20px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 75%,12px 50%,0 25%);animation:racha-dir .5s cubic-bezier(.2,.9,.3,1) backwards}
-[data-jogo=racha] .lado .nome{font-weight:700;font-size:22px}
-[data-jogo=racha] .lado .num{font-size:56px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+[data-jogo=racha] .lado.sim{background:var(--j);color:#fff;padding-right:28px;animation:racha-esq .5s cubic-bezier(.2,.9,.3,1) backwards}
+[data-jogo=racha] .lado.nao{background:var(--coral);color:var(--tinta);padding-left:32px;column-gap:7px;animation:racha-dir .5s cubic-bezier(.2,.9,.3,1) backwards}
+[data-jogo=racha] .lado .nome{font:400 28px/1 var(--titulo);white-space:nowrap}
+[data-jogo=racha] .lado .num{font:400 86px/.9 var(--titulo);font-variant-numeric:tabular-nums}
 [data-jogo=racha] .lado .gente{gap:5px}
 [data-jogo=racha] .lado .gente li{background:#fff;color:var(--tinta);border:0;padding:4px 10px;font-size:16px;overflow-wrap:anywhere}
 [data-jogo=racha] .briga{font-size:20px}
 [data-jogo=racha] .placa{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-[data-jogo=racha] .placa>b{flex:none;font-size:1.3em;color:var(--j);font-variant-numeric:tabular-nums}
-[data-jogo=racha] .porta{display:grid;gap:4px;align-content:center;justify-items:start;text-align:left;padding:14px 16px;border:2px solid var(--n);border-radius:12px;background:#fff;font-size:22px;line-height:1.25;color:var(--tinta);overflow-wrap:anywhere}
-[data-jogo=racha] .porta small{font-weight:700;color:var(--n)}
-[data-jogo=racha] .porta.p2{border-color:var(--j)}
-[data-jogo=racha] .porta.p2 small{color:var(--j)}
-[data-jogo=racha] .escolha{display:grid;gap:14px}
-[data-jogo=racha] .escolha .porta{min-height:128px;font-weight:700}
+[data-jogo=racha] .placa>b{flex:none;font-size:1.3em;color:inherit;font-variant-numeric:tabular-nums}
+[data-jogo=racha] .porta{display:grid;gap:4px;align-content:center;justify-items:start;text-align:left;padding:14px 18px;border:0;border-radius:0;background:var(--j);color:#fff;font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+[data-jogo=racha] .porta small{font:400 26px/1 var(--titulo);color:inherit}
+[data-jogo=racha] .porta.p2{background:var(--coral);color:var(--tinta)}
+
+[data-jogo=racha] .escolha{display:grid;grid-template-columns:1fr 1fr;flex:1;margin:0 -18px -20px;min-height:330px}
+[data-jogo=racha] .escolha .porta{position:relative;align-content:start;gap:14px;padding:44px 34px 60px 30px;font-weight:700;hyphens:auto}
 [data-jogo=racha] .lista{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.4em 1.2em}
-[data-jogo=racha] .lista li{border-left:5px solid var(--j);padding-left:.5em}
+[data-jogo=racha] .lista li{border-left:.4em solid var(--coral);padding-left:.5em}
 [data-jogo=racha] .abertas{display:grid;gap:10px}
-[data-jogo=racha] .aberta{border:2px solid var(--linha);border-radius:12px;background:#fff;padding:10px 14px;display:grid;gap:4px}
-[data-jogo=racha] .aberta.top{border-color:var(--j);background:color-mix(in srgb,var(--j) 8%,#fff)}
+[data-jogo=racha] .aberta{border:solid var(--j);border-width:0 0 0 9px;border-image:linear-gradient(var(--j) 50%,var(--coral) 50%) 1;background:#fff;padding:10px 14px;display:grid;gap:4px}
+[data-jogo=racha] .aberta.top{background:#ffd447}
 [data-jogo=racha] .aberta .t{font-weight:700;font-size:20px;line-height:1.25}
 [data-jogo=racha] .de{font-size:16px}
-[data-jogo=racha] .q1{color:var(--n)}
-[data-jogo=racha] .q2{color:var(--j)}
-[data-jogo=racha] :is(main[data-tela=racha],main[data-tela=abre]) .pe{position:sticky;bottom:0;margin-inline:-18px;padding:10px 18px;background:var(--fundo)}
+[data-jogo=racha] .q1{color:var(--j)}
+[data-jogo=racha] .q2{color:var(--n)}
+[data-jogo=racha] :is(main[data-tela=racha],main[data-tela=abre]) .pe{position:sticky;bottom:0;margin-inline:-18px;padding:10px 18px;background:url(chao.svg) 50% 100%}
 [data-jogo=racha] .telao .frase{font-size:1.75em}
 [data-jogo=racha] .telao :is(.briga,.le){font-size:1.15em}
 [data-jogo=racha] .telao .pergunta{font-size:.88em;padding-top:.3em}
 [data-jogo=racha] .telao[data-tela=racha] :is(.briga,.sub){text-wrap:wrap;font-size:.95em}
 [data-jogo=racha] .telao .titulo{font-size:1.8em}
 [data-jogo=racha] .telao[data-tela=racha]{gap:1.2vh}
-[data-jogo=racha] .telao .lado{padding:.2em 1.4em .5em}
+[data-jogo=racha] .telao .lado{padding:.4em 5vw .6em;min-height:0}
 [data-jogo=racha] .telao .lado .nome{font-size:1.1em}
-[data-jogo=racha] .telao .lado .num{font-size:2.5em}
+[data-jogo=racha] .telao .lado .num{font-size:4em}
 [data-jogo=racha] .telao .lado .gente li{font-size:.82em;padding:.05em .6em}
 [data-jogo=racha] .telao .porta{font-size:1.3em}
 [data-jogo=racha] .telao .porta small{font-size:.7em}
@@ -86,3 +101,5 @@
 @keyframes racha-bate{from{opacity:0;transform:scale(1.5)}}
 @keyframes racha-esq{from{transform:translateX(-60%);opacity:0}}
 @keyframes racha-dir{from{transform:translateX(60%);opacity:0}}
+[data-jogo=racha] .frase{font-family:var(--texto);font-weight:700}
+[data-jogo=racha] .telao .racha{margin-inline:-5vw}

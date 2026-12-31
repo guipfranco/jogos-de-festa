@@ -1,5 +1,5 @@
 export default {
-  nome: 'Split the Room', minutos: 20, tv: true, facil: false, melhor: [5, 8], resumo: 'Complete o dilema de um jeito que divida a turma ao meio.', min: 3, max: 10, cor: '#4338ca',
+  nome: 'Split the Room', minutos: 20, tv: true, facil: false, melhor: [5, 8], resumo: 'Complete o dilema até metade votar sim e metade votar não.', min: 3, max: 10, cor: '#1f3bd1', capa: { cor: '#1f3bd1', tinta: '#ffffff', tam: 1.25 },
   como: [
     'Você recebe um dilema de sim ou não com uma lacuna. Complete tentando dividir a turma ao meio.',
     'Alguém lê cada dilema em voz alta e os outros votam. Fechou a votação, todo mundo vê quem ficou de cada lado. Aí vale brigar.',
