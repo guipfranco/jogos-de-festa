@@ -39,9 +39,9 @@ export function sorteiaPacotes(S, chave, pacotes, ligados, n) {
   return mix(saiu).map(({ p, i }) => pacotes[p][i]);
 }
 
-export function novaSala(cod, id) {
+export function novaSala(cod, id, teste = false) {
   exige(Object.hasOwn(JOGOS, id), 'Jogo desconhecido.');
-  return { cod, jogo: id, host: null, tela: 'lobby', seq: 1, jog: [], cfg: padroes(id), d: null, fimEm: null, resta: null, usadas: {} };
+  return { cod, jogo: id, host: null, tela: 'lobby', seq: 1, jog: [], cfg: padroes(id), d: null, fimEm: null, resta: null, usadas: {}, ...teste && { teste } };
 }
 export const conhece = (S, dev) => S.jog.some(j => j.dev === dev);
 export function entrar(S, dev, nome) {
@@ -55,10 +55,34 @@ export function entrar(S, dev, nome) {
 
 const paraLobby = S => { S.tela = 'lobby'; S.d = null; S.fimEm = S.resta = null; S.jog.forEach(j => { j.fora = false; j.pontos = 0; }); };
 const noJogo = S => !['lobby', 'fim'].includes(S.tela);
+// Diário: o que cada partida, nota e recado deixa para o caderno, sem nome de ninguém. Quem cuida da rede leva embora e esvazia. Sala de teste não anota.
+const anota = (S, x) => { if (!S.teste) (S.diario ??= []).push(x); };
+// Percebe o fim da partida: acabou de verdade ou foi largada, e em que etapa.
+export function confere(S, agora, largada = false) {
+  const p = S.partida; if (!p || p.fim) return;
+  if (noJogo(S) && !largada) { p.tela = S.tela; return; }
+  p.fim = agora; const acabou = S.tela === 'fim';
+  anota(S, { t: 'partida', id: p.id, jogo: p.jogo, n: p.quem.length, inicio: p.inicio, fim: agora, acabou, tela: p.tela, cfg: p.cfg });
+  if (acabou) S.ultima = { id: p.id, jogo: p.jogo, quem: p.quem, notas: {} };
+}
+// Valem em qualquer etapa, para quem está na sala.
+const LIVRES = {
+  // A nota é da última partida acabada, mesmo que a sala já esteja em outra. 3 = jogaria de novo, 2 = talvez, 1 = não.
+  avaliar(S, j, m, agora) {
+    const u = S.ultima, nota = +m.nota; exige(u?.quem.includes(j.id), 'Ainda não há partida para avaliar.'); exige([1, 2, 3].includes(nota), 'Escolha uma das opções.');
+    const x = u.notas[j.id] = { n: nota, t: m.texto === undefined ? u.notas[j.id]?.t ?? '' : texto(m.texto, 400) };
+    anota(S, { t: 'nota', id: u.id + '-' + j.id, jogo: u.jogo, nota, texto: x.t, em: agora });
+  },
+  recado(S, j, m, agora) {
+    const t = texto(m.texto, 400); exige(t.length > 2, 'Escreva o que aconteceu.'); exige((S.recados ??= 0) < 40, 'Esta sala já mandou muitos recados.'); S.recados++;
+    anota(S, { t: 'recado', id: crypto.randomUUID(), jogo: S.jogo, tela: S.tela, n: S.jog.length, texto: t, em: agora });
+  },
+};
 export function relogio(S, agora) {
   if (!S.fimEm || agora < S.fimEm) return false;
-  S.fimEm = null; if (noJogo(S)) jogo(S).segue(S, agora); return true;
+  S.fimEm = null; if (noJogo(S)) jogo(S).segue(S, agora); confere(S, agora); return true;
 }
+export const DE_TODOS = Object.keys(LIVRES).concat('virarHost');
 export const DO_HOST = {
   escolher(S, m) { exige(!noJogo(S), 'Acabe a partida antes de trocar de jogo.'); exige(Object.hasOwn(JOGOS, m.jogo), 'Jogo desconhecido.'); paraLobby(S); S.jogo = m.jogo; S.cfg = padroes(m.jogo); },
   cfg(S, m) { exige(S.tela === 'lobby', 'O jogo já começou.'); const c = jogo(S).info.cfg ?? {}; exige(Object.hasOwn(c, m.k) && c[m.k].opcoes.some(o => o[0] === m.v), 'Opção inválida.');
@@ -69,6 +93,7 @@ export const DO_HOST = {
     exige(!noJogo(S), 'O jogo já começou.'); const i = jogo(S).info;
     exige(S.jog.length >= i.min, `Este jogo precisa de pelo menos ${i.min} pessoas.`); exige(S.jog.length <= i.max, `Este jogo vai até ${i.max} pessoas.`);
     paraLobby(S); jogo(S).comeca(S, agora); exige(S.tela !== 'lobby', 'O jogo não abriu.');
+    S.partida = { id: crypto.randomUUID(), jogo: S.jogo, quem: S.jog.map(j => j.id), inicio: agora, tela: S.tela, cfg: structuredClone(S.cfg) };
   },
   lobby(S) { paraLobby(S); },
   // Alguém travou ou saiu: segue sem esperar.
@@ -86,9 +111,12 @@ export const DO_HOST = {
   },
 };
 export function agir(S, dev, m, agora, hostOn = true) {
-  relogio(S, agora);
+  relogio(S, agora); try { age(S, dev, m, agora, hostOn); } finally { confere(S, agora); }
+}
+function age(S, dev, m, agora, hostOn) {
   const a = String(m.a), j = S.jog.find(x => x.dev === dev); exige(j, 'Entre na sala primeiro.');
   if (a === 'virarHost') { exige(!hostOn, 'Quem criou a sala ainda está aqui.'); S.host = dev; return; }
+  if (Object.hasOwn(LIVRES, a)) return void LIVRES[a](S, j, m, agora);
   if (Object.hasOwn(DO_HOST, a)) { exige(dev === S.host, 'Só quem criou a sala pode fazer isso.'); return void DO_HOST[a](S, m, agora); }
   exige(noJogo(S), 'O jogo já passou dessa etapa.'); exige(!S.resta, 'O jogo está pausado.'); exige(!j.fora, 'Você entra na próxima partida.');
   exige(Object.hasOwn(jogo(S).acoes, a), 'Ação desconhecida.');
@@ -99,6 +127,7 @@ export function agir(S, dev, m, agora, hostOn = true) {
 export function visao(S, dev, agora, on = () => true) {
   const j = (dev && S.jog.find(x => x.dev === dev)) || null;
   return { cod: S.cod, jogo: S.jogo, tela: S.tela, agora, eu: j?.id ?? null, fora: !!j?.fora, host: !!j && dev === S.host, hostOn: on(S.host), fimEm: S.fimEm, resta: S.resta, cfg: S.cfg,
+    nota: j && S.ultima?.quem.includes(j.id) ? { jogo: S.ultima.jogo, dei: S.ultima.notas[j.id]?.n ?? null, contei: !!S.ultima.notas[j.id]?.t } : null,
     jog: S.jog.map(x => ({ id: x.id, nome: x.nome, cor: x.cor, pontos: x.pontos, fora: x.fora, on: on(x.dev), dono: x.dev === S.host })),
     d: S.tela === 'lobby' ? null : jogo(S).visao(S, j?.fora ? null : j, agora) };
 }

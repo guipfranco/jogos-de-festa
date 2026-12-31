@@ -29,8 +29,11 @@ function lobby(i){const n=V.jog.length;return`<h1>${esc(i.nome)}</h1><p>${esc(i.
  <ul class="gente">${V.jog.map(j=>`<li style="--p:${h.cor(j.id)}">${esc(j.nome)}${j.on?'':' <small>sem sinal</small>'}${V.host&&!j.dono&&!telao?`<button data-a="tirar" data-m="${esc(JSON.stringify({id:j.id}))}" aria-label="Tirar ${esc(j.nome)}">×</button>`:''}</li>`).join('')}</ul>
  ${telao?'':`<ol>${i.como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`}
  ${V.host&&!telao?Object.entries(i.cfg??{}).map(([k,c])=>`<div class="pilha"><b>${esc(c.rotulo)}</b><div class="${c.varios?'fichas':'seg'}">${c.opcoes.map(([val,r])=>`<button data-a="cfg" data-m="${esc(JSON.stringify({k,v:val}))}" aria-pressed="${c.varios?(V.cfg[k]??c.padrao).includes(val):V.cfg[k]===val}">${esc(r)}</button>`).join('')}</div></div>`).join(''):''}
+ ${V.nota?.dei==null?avalia():''}
  <div class="pe">${V.host&&!telao?`${n<i.min?`<p>${i.min-n===1?'Falta 1 pessoa':`Faltam ${i.min-n} pessoas`} para começar.</p>`:''}<button class="go" data-a="comecar" ${n<i.min||n>i.max?'disabled':''}>Todo mundo entrou, começar</button><button data-loc="trocar">Trocar de jogo</button>`:ESPERA}</div>`}
 function fim(){return`<h1>Fim de jogo</h1>${h.ranking()}`}
+// Nota da última partida e recado de problema: vão para o caderno sem o nome de quem mandou.
+const avalia=()=>{const n=V.nota;if(!n||telao)return'';return`<section class="nota"><b>Jogaria ${esc(INFO[n.jogo]?.nome??'este jogo')} de novo?</b><div class="seg">${[[3,'Sim'],[2,'Talvez'],[1,'Não']].map(([k,t])=>`<button data-a="avaliar" data-m='{"nota":${k}}' aria-pressed="${n.dei===k}">${t}</button>`).join('')}</div>${n.contei?'<p class="sub">Anotado, obrigado.</p>':n.dei?`<form data-f="avaliar"><input type="hidden" name="nota" value="${n.dei}"><label for="porque">Quer contar por quê? Vai sem o seu nome.</label><input id="porque" name="texto" maxlength="400" autocomplete="off" required><button>Enviar</button></form>`:''}</section>`};
 const peFim=()=>`<div class="pe">${V.host&&!telao?h.botao('Jogar de novo','comecar')+'<button data-loc="trocar">Trocar de jogo</button>':ESPERA}</div>`;
 async function carrega(id){if(Tid===id)return;Tid=id;T=null;let l=$('css-jogo');if(!l){l=document.createElement('link');l.id='css-jogo';l.rel='stylesheet';document.head.append(l)}l.href=`/jogos/${id}/estilo.css`;const m=await import(`/jogos/${id}/telas.js`);if(Tid===id){T=m.default;desenha()}}
 function desenha(){
@@ -39,7 +42,7 @@ function desenha(){
  else{const i=INFO[V.jogo];carrega(V.jogo);app.style.setProperty('--j',i.cor);document.body.dataset.jogo=V.jogo;tela=V.resta?'pausa':V.tela;
   x=topo(i)+(V.hostOn||telao?'':`<div class="cartao"><p>Quem criou a sala caiu.</p>${h.botao('Assumir a sala','virarHost')}</div>`);
   if(tela==='lobby')x+=lobby(i);else if(tela==='pausa')x+=pausa();else if(!T)x+='<p>Abrindo…</p>';
-  else{x+=V.fora?'<p class="sub">Você entra na próxima partida. Por enquanto, assista.</p>':'';try{x+=tela==='fim'?(T.fim??fim)(V,h)+peFim():T[tela]?.(V,h)??`<p>Tela ${esc(tela)} não existe.</p>`}catch(e){console.error(e);x+='<p>Esta tela deu erro.</p>'}}}
+  else{x+=V.fora?'<p class="sub">Você entra na próxima partida. Por enquanto, assista.</p>':'';try{x+=tela==='fim'?(T.fim??fim)(V,h)+avalia()+peFim():T[tela]?.(V,h)??`<p>Tela ${esc(tela)} não existe.</p>`}catch(e){console.error(e);x+='<p>Esta tela deu erro.</p>'}}}
  app.className=telao?'telao':'';
  if(x!==html){
   // O que a pessoa está digitando não se perde quando a sala muda: todo campo com id guarda o valor na mesma tela.
@@ -64,9 +67,11 @@ function abre(x){dlg.innerHTML=`<div class="pilha">${x}<button data-loc="fecha">
 const emGrupo=()=>{const g=INFO[V.jogo].grupo;return typeof g==='function'?g(V.cfg):!!g};
 const LOC={fecha:()=>dlg.close(),
  telao(){telao=!telao;telao?sessionStorage.setItem('telao',cod):sessionStorage.removeItem('telao');const w=ws;ws=null;w?.close();V=null;desenha();liga()},
- menu(){const jogando=!['lobby','fim'].includes(V.tela);abre(`<h2>Como se joga</h2><ol>${INFO[V.jogo].como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${emGrupo()?'':h.ranking()}${V.host&&jogando?`${V.fimEm?h.botao('Pausar','pausar',{},''):''}${h.botao('Seguir sem esperar quem falta','seguir',{},'')}${V.jog.filter(j=>!j.dono).map(j=>h.botao('Tirar '+esc(j.nome),'tirar',{id:j.id},'link')).join('')}${h.botao('Encerrar e voltar para a sala','lobby',{},'')}`:''}`)},
+ menu(){const jogando=!['lobby','fim'].includes(V.tela);abre(`<h2>Como se joga</h2><ol>${INFO[V.jogo].como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${emGrupo()?'':h.ranking()}${V.host&&jogando?`${V.fimEm?h.botao('Pausar','pausar',{},''):''}${h.botao('Seguir sem esperar quem falta','seguir',{},'')}${V.jog.filter(j=>!j.dono).map(j=>h.botao('Tirar '+esc(j.nome),'tirar',{id:j.id},'link')).join('')}${h.botao('Encerrar e voltar para a sala','lobby',{},'')}`:''}<button data-loc="recado" class="link">Avisar um problema</button>`)},
+ recado(){if(dlg.open)dlg.close();abre('<h2>O que aconteceu?</h2><p class="sub">Vai para quem fez os jogos, sem o seu nome.</p><form id="recado"><label for="oque" hidden>O que aconteceu</label><textarea id="oque" rows="4" maxlength="400" required></textarea><button class="go">Enviar</button></form>')},
  trocar(){abre(`<h2>Trocar de jogo</h2>${LISTA.map(([k,i])=>h.botao(`${esc(i.nome)}<small>Tipo ${esc(ORIGINAL[k]?.[0]??'')}</small>`,'escolher',{jogo:k},k===V.jogo?'go':'')).join('')}`)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-loc]');if(!b||b.disabled)return;if(b.dataset.loc)return LOC[b.dataset.loc]();if(dlg.contains(b))dlg.close();manda(b.dataset.a,JSON.parse(b.dataset.m||'{}'))});
+dlg.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id!=='recado')return;if(await manda('recado',{texto:$('oque').value})){dlg.close();aviso('Recado enviado. Obrigado.')}});
 // <form data-f="acao">: manda os campos pelo name.
 app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;
  if(f.id==='entra'){try{const r=await api('/entrar',{nome:$('nome').value});token=r.token;try{localStorage.setItem(chave,token)}catch{}telao=false;const w=ws;ws=null;w?.close();liga()}catch(x){aviso(x.message)}}

@@ -1,20 +1,24 @@
 // Servidor local leve, com a mesma API do worker.js. Uso: node local.js [porta]
 import http from 'node:http'; import { readFile } from 'node:fs/promises'; import { networkInterfaces } from 'node:os'; import path from 'node:path'; import { randomUUID } from 'node:crypto';
 import { WebSocketServer } from 'ws';
+import { criaCaderno } from './caderno.js';
 import { Recusa, agir, conhece, entrar, novaSala, relogio, visao } from './nucleo.js';
 const RAIZ = path.join(import.meta.dirname, 'public'), TIPO = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg' };
+// As notas ficam num arquivo só quando o servidor é o de jogar (porta fixa); nos testes, na memória.
+export const caderno = criaCaderno();
 const salas = new Map(), wss = new WebSocketServer({ noServer: true, maxPayload: 1000 });
 const avisa = s => { const vivos = new Set([...s.ws].map(w => w.dev)); for (const w of s.ws) w.send(JSON.stringify(visao(s.S, w.dev, Date.now(), d => vivos.has(d)))); };
-function depois(s) { clearTimeout(s.t); avisa(s); if (s.S.fimEm) s.t = setTimeout(() => { try { relogio(s.S, Date.now()); } catch (e) { console.error(e); } depois(s); }, Math.max(0, s.S.fimEm - Date.now()) + 5); s.t?.unref?.(); }
+function depois(s) { clearTimeout(s.t); avisa(s); if (s.S.diario?.length) caderno.guardar(s.S.diario.splice(0)); if (s.S.fimEm) s.t = setTimeout(() => { try { relogio(s.S, Date.now()); } catch (e) { console.error(e); } depois(s); }, Math.max(0, s.S.fimEm - Date.now()) + 5); s.t?.unref?.(); }
 export function servidor(porta) {
   const srv = http.createServer(async (req, res) => {
     const u = new URL(req.url, 'http://x'), json = (st, o) => { res.writeHead(st, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
     try {
       if (u.pathname.startsWith('/api/')) {
         let m = {}; if (req.method === 'POST') { let t = ''; for await (const c of req) { t += c; if (t.length > 8000) throw new Recusa('Mensagem grande demais.'); } m = JSON.parse(t); }
+        if (u.pathname === '/api/caderno') return req.headers.authorization === 'Bearer ' + (process.env.CHAVE || 'local') ? json(200, caderno.ler()) : json(403, { erro: 'Chave errada.' });
         if (u.pathname === '/api/salas') {
           let cod; do cod = Array.from({ length: 4 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random() * 23 | 0]).join(''); while (salas.has(cod));
-          const S = novaSala(cod, m.jogo), token = randomUUID(); entrar(S, token, m.nome); salas.set(cod, { S, ws: new Set() }); return json(200, { cod, token });
+          const S = novaSala(cod, m.jogo, m.teste === true), token = randomUUID(); entrar(S, token, m.nome); salas.set(cod, { S, ws: new Set() }); return json(200, { cod, token });
         }
         const [, cod, oque] = u.pathname.match(/^\/api\/salas\/([a-z]{4})(?:\/(\w+))?$/i) ?? [], s = salas.get(cod?.toUpperCase());
         if (!s) return json(404, { erro: 'Essa sala não existe ou já acabou.' });
@@ -39,6 +43,6 @@ export function servidor(porta) {
   return new Promise((ok, ruim) => srv.on('error', ruim).listen(porta, () => ok(srv)));
 }
 if (process.argv[1] === import.meta.filename) {
-  const porta = +process.argv[2] || 8800; await servidor(porta); console.log(`Neste PC: http://localhost:${porta}`);
+  const porta = +process.argv[2] || 8800; caderno.arquivo('notas-locais.json'); await servidor(porta); console.log(`Neste PC: http://localhost:${porta}`);
   for (const l of Object.values(networkInterfaces())) for (const i of l) if (i.family === 'IPv4' && !i.internal) console.log(`Na rede: http://${i.address}:${porta}`);
 }
