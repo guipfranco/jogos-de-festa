@@ -61,9 +61,10 @@ function liga(){clearTimeout(volta);const w=ws=new WebSocket(`${location.origin.
 async function acorda(){try{if(!acordado||acordado.released)acordado=await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){acorda();if(ws?.readyState>1)liga()}});
 function abre(x){dlg.innerHTML=`<div class="pilha">${x}<button data-loc="fecha">Fechar</button></div>`;dlg.style.setProperty('--j',INFO[V.jogo].cor);dlg.showModal()}
+const emGrupo=()=>{const g=INFO[V.jogo].grupo;return typeof g==='function'?g(V.cfg):!!g};
 const LOC={fecha:()=>dlg.close(),
  telao(){telao=!telao;telao?sessionStorage.setItem('telao',cod):sessionStorage.removeItem('telao');const w=ws;ws=null;w?.close();V=null;desenha();liga()},
- menu(){const jogando=!['lobby','fim'].includes(V.tela);abre(`<h2>Como se joga</h2><ol>${INFO[V.jogo].como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${INFO[V.jogo].grupo?'':h.ranking()}${V.host&&jogando?`${V.fimEm?h.botao('Pausar','pausar',{},''):''}${h.botao('Seguir sem esperar quem falta','seguir',{},'')}${V.jog.filter(j=>!j.dono).map(j=>h.botao('Tirar '+esc(j.nome),'tirar',{id:j.id},'link')).join('')}${h.botao('Encerrar e voltar para a sala','lobby',{},'')}`:''}`)},
+ menu(){const jogando=!['lobby','fim'].includes(V.tela);abre(`<h2>Como se joga</h2><ol>${INFO[V.jogo].como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${emGrupo()?'':h.ranking()}${V.host&&jogando?`${V.fimEm?h.botao('Pausar','pausar',{},''):''}${h.botao('Seguir sem esperar quem falta','seguir',{},'')}${V.jog.filter(j=>!j.dono).map(j=>h.botao('Tirar '+esc(j.nome),'tirar',{id:j.id},'link')).join('')}${h.botao('Encerrar e voltar para a sala','lobby',{},'')}`:''}`)},
  trocar(){abre(`<h2>Trocar de jogo</h2>${Object.entries(INFO).map(([k,i])=>h.botao(esc(i.nome),'escolher',{jogo:k},k===V.jogo?'go':'')).join('')}`)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-loc]');if(!b||b.disabled)return;if(b.dataset.loc)return LOC[b.dataset.loc]();if(dlg.contains(b))dlg.close();manda(b.dataset.a,JSON.parse(b.dataset.m||'{}'))});
 // <form data-f="acao">: manda os campos pelo name.

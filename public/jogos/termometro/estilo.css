@@ -1,1 +1,36 @@
 /* Só regras que começam com [data-jogo=termometro] */
+[data-jogo=termometro] .cena{display:flex;flex-direction:column;gap:12px;flex:1}
+[data-jogo=termometro] :is(.fala,.resto){display:grid;gap:8px}[data-jogo=termometro] .resto{gap:12px;margin-top:auto}
+[data-jogo=termometro] .fala h1{font-size:30px}
+[data-jogo=termometro] .escala{position:relative;display:grid;justify-items:center;gap:4px}
+[data-jogo=termometro] .ex{font-size:21px;font-weight:700;line-height:1.2;text-align:center}
+[data-jogo=termometro] .termo{display:block;height:clamp(270px,100dvh - 400px,440px);max-width:100%;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[data-jogo=termometro][data-jogo] .termo[viewBox^="0 0 360"]{height:auto;width:100%;max-height:none}
+[data-jogo=termometro] .baixo{height:clamp(240px,100dvh - 500px,440px)}
+[data-jogo=termometro] .mexe{touch-action:none;cursor:grab}[data-jogo=termometro] .mexe.mao{cursor:grabbing}
+[data-jogo=termometro] .vidro{fill:#fff}[data-jogo=termometro] .borda{fill:none;stroke:var(--tinta);stroke-width:4}
+[data-jogo=termometro] .merc{fill:#e0442e}[data-jogo=termometro] .tr path{stroke:var(--tinta);stroke-width:2;opacity:.45}
+[data-jogo=termometro] .nivel{transform:translateY(calc(var(--y,191)*1px));transition:transform .16s linear}[data-jogo=termometro] .mao .nivel{transition:none}
+[data-jogo=termometro] .linha{stroke:var(--tinta);stroke-width:6;stroke-linecap:round}
+[data-jogo=termometro] .pega{fill:var(--tinta)}[data-jogo=termometro] .sobe{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+[data-jogo=termometro] .tecla{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none}
+[data-jogo=termometro] .tecla:focus-visible+.termo{outline:3px solid var(--j);outline-offset:3px;border-radius:14px}
+[data-jogo=termometro] .f4{fill:#123f85}[data-jogo=termometro] .f3{fill:#5b92e0}[data-jogo=termometro] .f2{fill:#bcd6fa}
+[data-jogo=termometro] .alvo text{font-size:16px;font-weight:800;text-anchor:middle;fill:var(--tinta)}[data-jogo=termometro] .alvo .n4{fill:#fff}
+[data-jogo=termometro] .marca text{font-size:18px;fill:var(--tinta)}[data-jogo=termometro] .muitas text{font-size:16px}
+[data-jogo=termometro] .marca .pt{font-weight:800;fill:var(--p)}[data-jogo=termometro] .eu text{font-weight:800;text-decoration:underline}
+[data-jogo=termometro] .fio{stroke:var(--p);stroke-width:2;fill:none}[data-jogo=termometro] .seta{fill:var(--p);stroke:#fff;stroke-width:1.5}
+[data-jogo=termometro] .anima .alvo{animation:termo-abre .6s .5s cubic-bezier(.2,.9,.3,1.2) both}
+[data-jogo=termometro] .anima .marcas{animation:termo-surge .3s both}
+@keyframes termo-abre{from{transform:scaleY(0)}}@keyframes termo-surge{from{opacity:0}}
+[data-jogo=termometro] .placar{margin-top:12px}
+[data-jogo=termometro] .total{display:flex;align-items:baseline;gap:12px;font-size:24px}[data-jogo=termometro] .total b{font-size:96px;line-height:1;color:var(--j)}
+/* Telão: texto de um lado, termômetro do outro. */
+[data-jogo=termometro] .telao .cena{display:grid;grid-template:auto 1fr/1fr 44vw;column-gap:4vw;align-items:start}
+[data-jogo=termometro] .telao .escala{grid-area:1/2/3/3}[data-jogo=termometro] .telao .resto{margin:0}
+[data-jogo=termometro] .telao :is(.fala h1){font-size:2em}[data-jogo=termometro] .telao .ex{font-size:1.05em}
+[data-jogo=termometro] .telao .termo{height:66vh!important;width:auto!important}
+[data-jogo=termometro] .telao .marca text{font-size:24px}[data-jogo=termometro] .telao .muitas text{font-size:22px}
+[data-jogo=termometro] .telao .placar .rank{font-size:.62em;columns:2;column-gap:2em}[data-jogo=termometro] .telao .rank li{padding:.1em 0;break-inside:avoid}[data-jogo=termometro] .telao .gente{font-size:.7em}
+[data-jogo=termometro] .telao .placar{margin:0}[data-jogo=termometro] .telao .placar h2{font-size:1em}
+[data-jogo=termometro] .telao .total{font-size:1.4em}[data-jogo=termometro] .telao .total b{font-size:5em}

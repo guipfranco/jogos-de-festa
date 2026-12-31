@@ -1,3 +1,91 @@
-import info from '../../public/jogos/termometro/info.js';
-// Esqueleto: abre e acaba. O contrato está no CLAUDE.md.
-export default { info, comeca(S) { S.tela = 'inicio'; S.d = {}; }, acoes: {}, segue(S) { S.tela = 'fim'; }, saiu() {}, visao() { return {}; } };
+import info, { FAIXAS } from '../../public/jogos/termometro/info.js';
+import { ESCALAS } from './conteudo.js';
+import { ativos, exige, mix, prazo, sorteia, texto } from '../../nucleo.js';
+
+// S.d: { fila: quem ainda dá dica, rodada, grupo: pontos do modo juntos, vez, k: identifica a rodada, escala: [embaixo, em cima], alvo, trocou, dica, voz,
+//   pos: { id: posição } ('g' é o ponteiro do grupo), n: { id: número do último movimento aceito }, ok: ids que travaram, res: resultado }
+const juntos = S => S.cfg.modo === 'juntos';
+const chutam = S => ativos(S).map(j => j.id).filter(id => id !== S.d.vez);
+const vale = (p, alvo) => FAIXAS.find(([dist]) => Math.abs(p - alvo) <= dist)?.[1] ?? 0;
+const posicao = p => { exige(typeof p === 'number' && p >= 0 && p <= 100, 'Posição inválida.'); return Math.round(p * 2) / 2; };
+
+function proxima(S, agora) {
+  const d = S.d; prazo(S, agora, null);
+  if (!d.fila.length) { S.tela = 'fim'; return; }
+  d.vez = d.fila.shift(); d.rodada++;
+  Object.assign(d, { k: agora + '-' + d.rodada, escala: sorteia(S, 'escalas', ESCALAS, 1)[0], alvo: 4 + Math.floor(Math.random() * 93), trocou: false, dica: '', voz: false, pos: {}, n: {}, ok: [], res: null });
+  S.tela = 'dica';
+}
+function revela(S, agora) {
+  const d = S.d; let pd = 0, l;
+  if (juntos(S)) {
+    const p = d.pos.g ?? null, pts = p === null ? 0 : vale(p, d.alvo);
+    l = [{ id: null, p, pts }]; d.grupo += pts; d.feitas++;
+    for (const j of ativos(S)) j.pontos = d.grupo;
+  } else {
+    // Quem não mexeu no ponteiro não pontua nem entra na média de quem deu a dica.
+    l = chutam(S).map(id => ({ id, p: d.pos[id] ?? null, pts: d.pos[id] === undefined ? 0 : vale(d.pos[id], d.alvo) }));
+    const v = l.filter(x => x.p !== null); if (v.length) pd = Math.round(v.reduce((s, x) => s + x.pts, 0) / v.length);
+    for (const j of ativos(S)) j.pontos += j.id === d.vez ? pd : l.find(x => x.id === j.id).pts;
+  }
+  d.res = { l, pd }; S.tela = 'revelacao'; prazo(S, agora, null);
+}
+const seTodos = (S, agora) => { if (!juntos(S) && chutam(S).every(id => S.d.ok.includes(id))) revela(S, agora); };
+
+export default {
+  info,
+  comeca(S, agora) {
+    const o = mix(ativos(S).map(j => j.id));
+    S.d = { fila: Array.from({ length: S.cfg.voltas }, () => o).flat(), rodada: 0, grupo: 0, feitas: 0 };
+    proxima(S, agora);
+  },
+  acoes: {
+    trocar(S, j) {
+      const d = S.d; exige(S.tela === 'dica' && j.id === d.vez, 'Agora não dá para trocar.'); exige(!d.trocou, 'Você já trocou uma vez.');
+      d.trocou = true; d.escala = sorteia(S, 'escalas', ESCALAS, 1)[0];
+    },
+    dica(S, j, m, agora) {
+      const d = S.d; exige(S.tela === 'dica' && j.id === d.vez, 'A dica não é sua agora.');
+      d.voz = m.voz === true; d.dica = d.voz || typeof m.dica !== 'string' ? '' : texto(m.dica, 40);
+      exige(d.voz || d.dica, 'Escreva a dica.');
+      S.tela = 'palpite'; prazo(S, agora, S.cfg.tempo);
+    },
+    mover(S, j, m) {
+      const d = S.d; exige(S.tela === 'palpite' && j.id !== d.vez, 'Agora não dá para mexer.'); exige(!d.ok.includes(j.id), 'Você já travou.');
+      d.pos[juntos(S) ? 'g' : j.id] = posicao(m.p);
+      if (Number.isSafeInteger(m.n) && m.n > 0) d.n[j.id] = m.n;
+    },
+    travar(S, j, m, agora) {
+      const d = S.d; exige(S.tela === 'palpite' && j.id !== d.vez, 'Agora não dá para travar.');
+      if (juntos(S)) { exige(d.pos.g !== undefined, 'Mexa no termômetro antes de travar.'); return revela(S, agora); }
+      exige(!d.ok.includes(j.id), 'Você já travou.'); d.pos[j.id] = posicao(m.p); d.ok.push(j.id); seTodos(S, agora);
+    },
+    destravar(S, j) {
+      const d = S.d; exige(S.tela === 'palpite' && d.ok.includes(j.id), 'Agora não dá para mudar.'); d.ok = d.ok.filter(id => id !== j.id);
+    },
+    proxima(S, j, m, agora) { exige(S.tela === 'revelacao', 'O jogo já passou dessa etapa.'); proxima(S, agora); },
+  },
+  // Sem dica, a pessoa perde a vez.
+  segue(S, agora) { S.tela === 'palpite' ? revela(S, agora) : proxima(S, agora); },
+  saiu(S, j, agora) {
+    const d = S.d; d.fila = d.fila.filter(id => id !== j.id);
+    if (S.tela === 'revelacao') { d.res.l = d.res.l.filter(x => x.id !== j.id); return; }
+    if (j.id === d.vez) return proxima(S, agora);
+    delete d.pos[j.id]; delete d.n[j.id]; d.ok = d.ok.filter(id => id !== j.id);
+    if (S.tela === 'palpite') seTodos(S, agora);
+  },
+  visao(S, j) {
+    const d = S.d, g = juntos(S), v = { modo: S.cfg.modo, grupo: d.grupo, max: d.feitas * 4 };
+    if (S.tela === 'fim') return v;
+    Object.assign(v, { vez: d.vez, k: d.k, escala: d.escala, rodada: d.rodada, total: d.rodada + d.fila.length });
+    const dono = !!j && j.id === d.vez;
+    if (S.tela === 'dica') return dono ? { ...v, alvo: d.alvo, trocou: d.trocou } : v;
+    Object.assign(v, { dica: d.dica, voz: d.voz });
+    if (S.tela === 'revelacao') return { ...v, alvo: d.alvo, res: d.res, prox: d.fila[0] ?? null };
+    Object.assign(v, { quem: chutam(S), ok: d.ok });
+    if (dono) v.alvo = d.alvo;
+    if (g) v.p = d.pos.g ?? null; else if (j && !dono) v.p = d.pos[j.id] ?? null;
+    if (j && !dono) v.n = d.n[j.id] ?? 0;
+    return v;
+  },
+};

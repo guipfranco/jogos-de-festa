@@ -7,7 +7,7 @@ Jogos para jogar na mesma sala física, cada pessoa no próprio celular e, se ho
 - Cada jogo só mexe em: `jogos/<id>/`, `public/jogos/<id>/`, `testes/<id>.test.js`, `testes/<id>.foto.mjs`.
 
 ## Contrato de um jogo
-`public/jogos/<id>/info.js` (servidor e navegador): `{ nome, resumo, min, max, cor, como: [3 a 5 frases], cfg: { chave: { rotulo, padrao, opcoes: [[valor, 'texto'], ...] } }, umCelular?: '/pagina.html', grupo?: true }` (`grupo`: cooperativo, sem ranking por pessoa no menu).
+`public/jogos/<id>/info.js` (servidor e navegador): `{ nome, resumo, min, max, cor, como: [3 a 5 frases], cfg: { chave: { rotulo, padrao, opcoes: [[valor, 'texto'], ...] } }, umCelular?: '/pagina.html', grupo?: true ou cfg => bool }` (`grupo`: cooperativo, sem ranking por pessoa no menu).
 
 `jogos/<id>/regras.js`, funções sobre a sala `S`, que é JSON puro (é gravada; nada de Set, Map, função ou undefined que importe):
 - `S.jog` pessoas `{id, nome, cor, pontos, fora}`; use `ativos(S)`. `S.cfg` opções. `S.tela` nome da etapa. `S.d` é todo seu.
