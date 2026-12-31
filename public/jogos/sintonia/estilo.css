@@ -1,65 +1,81 @@
-[data-jogo=sintonia] .cat{font-size:28px;line-height:1.15}
+/* Dito!: impressão de duas tintas, magenta e laranja, sempre um pouco fora do lugar. Onde as duas se cobrem, alguém pensou igual. */
+body[data-jogo=sintonia]{--fundo:#fff3e2;--papel:#fffaf2;--tinta:#3d0630;--cinza:#75405c;--linha:#e9bd9c;--canto:24px;--naj:#fffaf2;--lar:#ff8a3c;--pessego:#ffc695}
+body[data-jogo=sintonia]::before{content:"";position:fixed;z-index:-1;right:0;bottom:0;width:min(70vw,60vh);height:min(70vw,60vh);background:radial-gradient(circle,var(--lar) 0 3px,transparent 3.6px) 0 0/14px 14px;-webkit-mask:radial-gradient(circle at 100% 100%,#0006,transparent 70%);mask:radial-gradient(circle at 100% 100%,#0006,transparent 70%);pointer-events:none}
+[data-jogo=sintonia] main:not(.telao) h1:not(.nome){font-size:38px}[data-jogo=sintonia] main:not(.telao) .venceu h1{font-size:44px}[data-jogo=sintonia] h1{line-height:1.02;color:var(--j);text-shadow:.055em .05em 0 var(--pessego)}[data-jogo=sintonia] .venceu h1{color:inherit;text-shadow:none}[data-jogo=sintonia] .cartaz h1{color:inherit;text-shadow:none}
+[data-jogo=sintonia] :is(button:not(.link,.cartaz,.gente button,.opcao,.casa,.item,:disabled),a.bt){box-shadow:-4px 4px 0 var(--lar)}[data-jogo=sintonia] :is(button:not(.link,.cartaz,.gente button,.opcao,.casa,.item,:disabled),a.bt):active{transform:translate(-4px,4px);box-shadow:none}[data-jogo=sintonia] .rank b{color:var(--j)}
+[data-jogo=sintonia] main:not(.telao) h1.cat{font-size:33px}
 [data-jogo=sintonia] .so-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [data-jogo=sintonia] .cats{display:grid;gap:12px}
-[data-jogo=sintonia] .opcao{display:grid;place-items:center;min-height:92px;padding:14px 16px;border:2px solid var(--j);border-radius:14px;background:#fff;color:var(--tinta);font-size:22px;font-weight:700;line-height:1.2;text-align:center;text-wrap:balance}
-[data-jogo=sintonia] div.opcao{border-color:var(--linha)}
+[data-jogo=sintonia] .opcao{display:grid;place-items:center;position:relative;min-height:112px;margin-bottom:20px;padding:16px 26px;border:3px solid var(--j);border-radius:52px 60px 56px 48px;background:var(--papel);color:var(--tinta);font-size:22px;font-weight:700;line-height:1.2;text-align:center;text-wrap:balance;box-shadow:-6px 6px 0 var(--lar)}
+/* As bolinhas do balão de pensamento. */
+[data-jogo=sintonia] .opcao::after{content:"";position:absolute;left:44px;bottom:-22px;width:17px;height:17px;border-radius:50%;background:var(--papel);border:3px solid var(--j);box-shadow:-4px 3px 0 var(--lar)}
+[data-jogo=sintonia] div.opcao{box-shadow:-6px 6px 0 var(--pessego)}
 [data-jogo=sintonia] .grade{display:grid;grid-template-columns:repeat(3,1fr) 30px;grid-auto-rows:62px;grid-template-rows:repeat(3,62px) 24px;gap:6px}
-[data-jogo=sintonia] .casa{position:relative;display:grid;place-items:center;min-height:0;padding:3px 5px;border:2px solid var(--linha);border-radius:10px;background:#fff;color:var(--tinta);font-size:15px;font-weight:700;line-height:1.12;text-align:center;overflow:hidden}
+/* A base também tem um .casa (o link do topo): aqui só vale dentro da grade. */
+[data-jogo=sintonia] :where(.grade) .casa{position:relative;display:grid;place-items:center;min-height:0;padding:3px 5px;border:2px solid var(--linha);border-radius:14px;background:var(--papel);color:var(--tinta);font-size:15px;font-weight:700;line-height:1.12;text-align:center;overflow:hidden}
 [data-jogo=sintonia] .casa span{max-width:100%;overflow-wrap:anywhere;hyphens:auto}
 [data-jogo=sintonia] .vazia{background:none;border-style:dashed}
 [data-jogo=sintonia] .espera{border-color:var(--tinta)}
 [data-jogo=sintonia] .nao span{color:var(--cinza);font-weight:400;text-decoration:line-through}
 [data-jogo=sintonia] .casa.nao{background:none}
-[data-jogo=sintonia] .casa.sim{border-color:var(--j);background:color-mix(in srgb,var(--j) 16%,#fff)}
-[data-jogo=sintonia] .casa.dupla{border-color:var(--j);background:var(--j);color:#fff}
+[data-jogo=sintonia] .casa.sim{border-color:var(--lar);background:var(--pessego)}
+[data-jogo=sintonia] .casa.dupla{border-color:var(--j);background:var(--j);color:var(--naj)}
 [data-jogo=sintonia] .extra{display:grid;place-items:center;border-radius:8px;font-size:15px;font-weight:700;color:var(--cinza)}
-[data-jogo=sintonia] .extra.feita{background:var(--j);color:#fff}[data-jogo=sintonia] .extra.perdida{opacity:.3;text-decoration:line-through}
+[data-jogo=sintonia] .extra.feita{background:var(--j);color:var(--naj)}[data-jogo=sintonia] .extra.perdida{opacity:.3;text-decoration:line-through}
 /* Escrever: tudo cabe acima do teclado. */
 [data-jogo=sintonia] .escreve{display:grid;gap:8px}
-[data-jogo=sintonia] .escreve .cat{font-size:24px}
+[data-jogo=sintonia] main .escreve h1.cat{font-size:27px!important}
 [data-jogo=sintonia] .campo{font-size:20px;font-weight:700;min-height:50px;padding:6px 12px;border-color:var(--j)}
 [data-jogo=sintonia] .campo::placeholder{font-weight:400;color:var(--cinza)}
 [data-jogo=sintonia] .baixa{grid-template-rows:repeat(3,48px) 20px;gap:5px}
 [data-jogo=sintonia] .baixa .casa{font-size:14px;line-height:1.05}
 [data-jogo=sintonia] .baixa button.casa{border-color:var(--cinza)}
 [data-jogo=sintonia] .baixa button.minha{border-color:var(--tinta)}
-[data-jogo=sintonia] .baixa button.ativa{border-color:var(--j);background:#fff;color:var(--tinta);box-shadow:0 0 0 2px var(--j)}
+[data-jogo=sintonia] .baixa button.ativa{border-color:var(--j);background:var(--papel);color:var(--tinta);box-shadow:0 0 0 2px var(--j)}
 [data-jogo=sintonia] .dica{min-height:1.45em}[data-jogo=sintonia] .dica.ruim{color:#b3261e;font-weight:700}
 /* Revelação: a resposta, depois um nome de cada vez, depois os pontos. */
 @keyframes sint-entra{from{opacity:0;transform:scale(.8)}}
-[data-jogo=sintonia] .junto{justify-items:center;text-align:center;gap:18px;padding:32px 16px;margin-block:auto}
-[data-jogo=sintonia] .junto strong{font-size:38px;line-height:1.1;overflow-wrap:anywhere;text-wrap:balance;animation:sint-entra .35s backwards}
+[data-jogo=sintonia] .junto{position:relative;isolation:isolate;justify-items:center;text-align:center;gap:18px;padding:44px 26px;margin-block:auto;border:0;background:none}
+/* Uma tinta para o grupo; na dupla, a segunda entra pelo outro lado e cobre a primeira. */
+[data-jogo=sintonia] .junto::before,[data-jogo=sintonia] .junto.dupla::after{content:"";position:absolute;z-index:-1;inset:0 -4px;border-radius:46% 54% 50% 50%/38% 34% 40% 36%;background:var(--lar)}
+[data-jogo=sintonia] .junto.dupla::before{translate:-10px 10px;animation:sint-esq .5s cubic-bezier(.2,.9,.3,1.1) backwards}[data-jogo=sintonia] .junto.dupla::after{background:var(--j);mix-blend-mode:multiply;translate:8px -6px;animation:sint-dir .5s cubic-bezier(.2,.9,.3,1.1) backwards}
+@keyframes sint-esq{from{transform:translateX(-70%);opacity:0}}@keyframes sint-dir{from{transform:translateX(70%);opacity:0}}
+[data-jogo=sintonia] main[data-tela=mostrar]{overflow-x:clip}
+[data-jogo=sintonia] .junto strong{font:400 42px/1.05 var(--titulo);overflow-wrap:anywhere;text-wrap:balance;animation:sint-entra .35s backwards}
 [data-jogo=sintonia] .junto strong small{color:inherit;font-weight:400}
 [data-jogo=sintonia] .junto ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:0;padding:0}
 [data-jogo=sintonia] .junto li{padding:6px 16px;border-radius:99px;background:var(--p);color:#fff;font-size:20px;font-weight:700;border:2px solid #fff;animation:sint-entra .3s calc(.7s + var(--i)*.4s) backwards}
 [data-jogo=sintonia] .saldo{animation:sint-entra .3s calc(.8s + var(--n)*.4s) backwards}
-[data-jogo=sintonia] .junto.dupla{background:var(--j);color:#fff}
-[data-jogo=sintonia] .saldo b{display:block;font-size:1.6em;line-height:1.2}
+[data-jogo=sintonia] .junto.dupla{color:#fffaf2}
+[data-jogo=sintonia] .saldo b{display:block;font:400 1.75em/1.2 var(--titulo)}
 [data-jogo=sintonia] .eu{text-align:center;font-weight:700;font-size:20px;color:var(--j);animation:sint-entra .3s 1.9s backwards}
 [data-jogo=sintonia] .sos{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-[data-jogo=sintonia] .sos li{flex:1 1 40%;display:grid;padding:8px 12px;border:2px dashed var(--linha);border-radius:10px;text-align:center;line-height:1.25;animation:sint-entra .3s calc(var(--i)*.15s) backwards}
+[data-jogo=sintonia] .sos li{flex:1 1 40%;display:grid;padding:8px 12px;border:2px dashed #c98f6c;border-radius:20px;background:var(--papel);text-align:center;line-height:1.25;animation:sint-entra .3s calc(var(--i)*.15s) backwards}
 [data-jogo=sintonia] .sos b{overflow-wrap:anywhere}
 [data-jogo=sintonia] .sos.cheio li{padding:3px 8px}
 [data-jogo=sintonia] .junta.viva{color:var(--j);font-weight:700}
 [data-jogo=sintonia] .itens{display:grid;gap:8px}
-[data-jogo=sintonia] .item{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;justify-items:start;min-height:56px;padding:7px 12px;border:2px solid var(--linha);border-radius:10px;background:#fff;color:var(--tinta);text-align:left;font-weight:400;line-height:1.25}
+[data-jogo=sintonia] .item{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;justify-items:start;min-height:56px;padding:7px 12px;border:2px solid var(--linha);border-radius:18px;background:var(--papel);color:var(--tinta);text-align:left;font-weight:400;line-height:1.25}
 [data-jogo=sintonia] .item b{overflow-wrap:anywhere}[data-jogo=sintonia] .item b small{font-weight:400}
 [data-jogo=sintonia] .item>small{grid-column:1}
 [data-jogo=sintonia] .item em{grid-area:1/2/3;font-style:normal;font-weight:700;color:var(--j)}
-[data-jogo=sintonia] .item:is(.sim,.dupla){border-color:var(--j)}[data-jogo=sintonia] .item.dupla{background:color-mix(in srgb,var(--j) 12%,#fff)}
+[data-jogo=sintonia] .item.sim{border-color:var(--lar);background:#ffe3c9}[data-jogo=sintonia] .item.dupla{border-color:var(--j);background:var(--j);color:var(--naj)}[data-jogo=sintonia] .item.dupla :is(small,em){color:inherit}
 [data-jogo=sintonia] .item[aria-pressed=true]{outline:3px solid var(--tinta);outline-offset:1px}
 [data-jogo=sintonia] .soltos{grid-template-columns:1fr 1fr}[data-jogo=sintonia] .soltos .item{grid-template-columns:1fr;border-style:dashed}
 [data-jogo=sintonia] .fixo{position:sticky;bottom:0;margin-inline:-18px;padding:10px 18px;background:var(--fundo)}
 [data-jogo=sintonia] .somas{list-style:none;margin:0;padding:0}
 [data-jogo=sintonia] .somas li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--linha)}
-[data-jogo=sintonia] .somas li>div:not(.mini){display:grid;line-height:1.25}[data-jogo=sintonia] .somas b{font-size:20px;overflow-wrap:anywhere}
+[data-jogo=sintonia] .somas li>div:not(.mini){display:grid;line-height:1.25}[data-jogo=sintonia] .somas b{font-size:20px;overflow-wrap:anywhere}[data-jogo=sintonia] .tot b{font:400 28px/1.1 var(--titulo);color:var(--j)}
 [data-jogo=sintonia] .tot{text-align:right;font-variant-numeric:tabular-nums}
 [data-jogo=sintonia] .mini{display:grid;grid-template-columns:repeat(3,13px);grid-auto-rows:13px;gap:3px}
-[data-jogo=sintonia] .mini i{border-radius:3px;background:var(--linha)}[data-jogo=sintonia] .mini .sim{background:color-mix(in srgb,var(--j) 45%,#fff)}[data-jogo=sintonia] .mini .dupla{background:var(--j)}
-[data-jogo=sintonia] .melhor{gap:2px;text-align:center}[data-jogo=sintonia] .melhor b{font-size:24px;line-height:1.2}
-/* Telão */
+[data-jogo=sintonia] .mini i{border-radius:5px;background:#f1d9c4}[data-jogo=sintonia] .mini .sim{background:var(--lar)}[data-jogo=sintonia] .mini .dupla{background:var(--j)}
+[data-jogo=sintonia] .melhor{gap:2px;text-align:center}[data-jogo=sintonia] .melhor b{font:400 27px/1.15 var(--titulo);color:var(--j)}
+[data-jogo=sintonia] button:disabled:not([aria-pressed=true]){background:#f0dac5;color:#6d3a53}
+/* Telão. Enquanto todos escrevem, as duas cabeças da capa. */
+[data-jogo=sintonia] .telao[data-tela=escrever]>:not(.topo){max-width:50vw}[data-jogo=sintonia] .telao[data-tela=escrever] .topo{padding-right:68vh}
+[data-jogo=sintonia] .telao[data-tela=escrever]::before{content:"";position:fixed;z-index:-1;right:0;top:0;height:100vh;width:72vh;background:url(capa.svg) 100% 0/auto 100%}
 [data-jogo=sintonia] .telao .cat{font-size:2.2em}
-[data-jogo=sintonia] .telao .cats{grid-template-columns:1fr 1fr;gap:1em}[data-jogo=sintonia] .telao .opcao{font-size:1.5em;min-height:6em}
+[data-jogo=sintonia] .telao .cats{grid-template-columns:1fr 1fr;gap:1em}[data-jogo=sintonia] .telao .opcao{font-size:1.5em;min-height:6em;border-radius:3em 3.4em 3.2em 2.8em}
 [data-jogo=sintonia] .telao .junto{width:100%;padding:1em}[data-jogo=sintonia] .telao .junto strong{font-size:2.8em}[data-jogo=sintonia] .telao .junto li{font-size:1.2em}
 [data-jogo=sintonia] .telao .sos li{flex:0 1 23%}[data-jogo=sintonia] .telao .sos.cheio{font-size:.76em}[data-jogo=sintonia] .telao .sos.cheio li{flex-basis:15.5%}
 [data-jogo=sintonia] .telao .itens{grid-template-columns:repeat(4,1fr);gap:.4em}[data-jogo=sintonia] .telao .item{font-size:.75em;min-height:0;padding:.3em .6em}

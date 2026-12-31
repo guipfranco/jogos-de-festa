@@ -1,62 +1,74 @@
 /* Só regras que começam com [data-jogo=quadro]. O editor traz o próprio estilo (rabisco/desenho.js). */
-[data-jogo=quadro]{--fundo:#eef3ec}
-[data-jogo=quadro] h1{font-size:30px}
+/* Drawful: museu de verdade para desenho horrível. Parede verde, moldura dourada, etiqueta creme com o título.
+   A cor do info.js é o verde, que se lê na página inicial clara; aqui dentro o destaque é o dourado. */
+body[data-jogo=quadro]{--fundo:#0f4a38;--papel:#135843;--tinta:#fff3d6;--cinza:#c4e0d0;--linha:#4b8a74;--canto:6px;--naj:#2a1c04;--j:#f7c948!important;--creme:#fff8e6;--escuro:#2a1c04;background:radial-gradient(120% 70vh at 50% 0,#1f6e5480,transparent) no-repeat,repeating-linear-gradient(90deg,#0f4a38 0 26px,#0d4333 26px 52px)}
+[data-jogo=quadro] h1{font-size:32px;line-height:1.08}[data-jogo=quadro] h2{font-family:var(--titulo);font-weight:400;line-height:1.12}[data-jogo=quadro] main:not(.telao) h2{font-size:25px}[data-jogo=quadro] .gente li{background:color-mix(in srgb,var(--p) 40%,var(--papel));border-color:color-mix(in srgb,var(--p) 55%,#fff)}[data-jogo=quadro] .gente .falta{background:none}[data-jogo=quadro] ::placeholder{color:var(--cinza);opacity:1}[data-jogo=quadro] #aviso{background:var(--creme);color:var(--escuro)}
+[data-jogo=quadro] button:disabled:not([aria-pressed=true],.ed button){background:#2c6b56;color:#dcece2}[data-jogo=quadro] .ed button:disabled{background:none;color:#1b1c20}
+[data-jogo=quadro] dialog h2{font-size:25px}[data-jogo=quadro] .telao .regras ol{font-size:.7em}
+[data-jogo=quadro] button.go:not(:disabled){border-color:#fbe08a #b97a12 #b97a12 #fbe08a;border-width:3px;background:linear-gradient(#fbd766,#efb72f)}
+[data-jogo=quadro] .pe.gruda{background:#0a3427;border-top:3px solid var(--j);margin-inline:-18px;padding-inline:18px}[data-jogo=quadro] dialog{border:4px solid var(--j)}[data-jogo=quadro] dialog.cheio{border:0}[data-jogo=quadro] .rank b{font-family:var(--titulo);font-weight:400;font-size:1.2em}
 [data-jogo=quadro] main{gap:10px}
 [data-jogo=quadro] .onde b{color:var(--tinta)}
-[data-jogo=quadro] .moldura{background:#fff;border:7px solid #3b2a1c;border-radius:3px;box-shadow:0 2px 7px #0004;overflow:hidden;width:min(100%,250px);margin-inline:auto}
-[data-jogo=quadro] .desenho{display:block;width:100%;height:auto}
+[data-jogo=quadro] .moldura{--g:11px;position:relative;border:var(--g) solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ffe48c,#e9ac23 30%,#fbd766 50%,#b97a12 75%,#f0b92f) border-box;box-shadow:0 0 0 2px #7a4d08,0 9px 16px 2px #0007;width:min(100%,250px);margin-inline:auto}
+/* Cantoneiras. */
+[data-jogo=quadro] .moldura::after{--c:radial-gradient(circle,#ffe48c 0 25%,#7a4d08 27% 33%,#f0b92f 35% 58%,#7a4d08 60% 69%,transparent 71%);content:"";position:absolute;inset:calc(var(--g)*-1.5);background:var(--c) 0 0,var(--c) 100% 0,var(--c) 0 100%,var(--c) 100% 100%;background-size:calc(var(--g)*2) calc(var(--g)*2);background-repeat:no-repeat;pointer-events:none}
+[data-jogo=quadro] .desenho{display:block;width:100%;height:auto;outline:2px solid #7a4d08}
 [data-jogo=quadro] .lado,[data-jogo=quadro] .cena,[data-jogo=quadro] .escreve{display:grid;gap:12px;align-content:start}
-[data-jogo=quadro] .placa{display:grid;gap:4px;padding:12px 14px;border-radius:6px;background:#fff;border:2px solid var(--j);text-align:center}
-[data-jogo=quadro] .placa b{font-size:26px;line-height:1.2;overflow-wrap:anywhere;text-wrap:balance}
-[data-jogo=quadro] .placa.certa{background:var(--j);color:#fff}[data-jogo=quadro] .placa.certa small{color:#fff}
+[data-jogo=quadro] .placa{display:grid;gap:4px;padding:14px 18px;border-radius:3px;background:var(--creme);color:var(--escuro);box-shadow:0 3px 0 #bba976,0 8px 14px #0005;text-align:center}[data-jogo=quadro] .placa small{color:#6a5525}
+[data-jogo=quadro] .placa b{font:400 27px/1.15 var(--titulo);overflow-wrap:anywhere;text-wrap:balance}
+[data-jogo=quadro] .placa.certa{background:radial-gradient(circle at 10px 50%,#7a4d08 0 3px,transparent 4px),radial-gradient(circle at calc(100% - 10px) 50%,#7a4d08 0 3px,transparent 4px),linear-gradient(135deg,#ffe48c,#f0b92f 45%,#ffe08a 60%,#e5a820);box-shadow:0 0 0 2px #7a4d08,0 8px 14px #0006}[data-jogo=quadro] .placa.certa small{color:var(--escuro)}
 [data-jogo=quadro] .segredo summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;color:var(--j);font-weight:700;cursor:pointer}[data-jogo=quadro] .segredo p{font-size:22px;font-weight:700}
 /* Desenhar: cabe inteiro em 360 x 640. */
 [data-jogo=quadro] main:has(.mesa){padding-bottom:10px;gap:4px}
 [data-jogo=quadro] .mesa{display:flex;flex-direction:column;gap:8px;flex:1}
 [data-jogo=quadro] .tema{display:flex;align-items:center;gap:12px;justify-content:space-between}[data-jogo=quadro] .tema h1{font-size:22px;line-height:1.15}[data-jogo=quadro] .tema small{color:var(--j);font-size:inherit}[data-jogo=quadro] .tema .link{flex:none;width:58px;font-size:16px}
-[data-jogo=quadro] #ed{flex:1;min-height:336px;contain:size}[data-jogo=quadro] #ed .ed{margin-inline:auto}[data-jogo=quadro] #ed canvas{box-shadow:0 1px 5px #0003}
-[data-jogo=quadro] #ed .ed-l{width:min(100vw,524px);margin-inline:calc(50% - min(50vw,262px))}
+[data-jogo=quadro] #ed{flex:1;min-height:336px;contain:size}[data-jogo=quadro] #ed .ed{margin-inline:auto}[data-jogo=quadro] #ed canvas{border-radius:0;box-shadow:0 0 0 4px #f0b92f,0 0 0 5px #7a4d08}
+[data-jogo=quadro] #ed .ed-l{width:min(100vw,524px);margin-inline:calc(50% - min(50vw,262px));background:var(--creme)}[data-jogo=quadro] #ed .ed-f,[data-jogo=quadro] #ed .ed-s{box-shadow:0 -6px 0 var(--creme)}[data-jogo=quadro] #entregar{margin-top:6px}
 /* Escrever: o campo fica acima do teclado. */
 [data-jogo=quadro] .escreve .moldura{width:min(100%,max(150px,min(250px,100dvh - 490px)))}
 [data-jogo=quadro] .finais{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}[data-jogo=quadro] .final{min-height:44px;padding:4px 14px;border-radius:99px;font-size:16px;font-weight:400;color:var(--tinta)}
 /* Escolher. */
 [data-jogo=quadro] .baixa .moldura{width:150px}
 [data-jogo=quadro] .ops{display:grid;gap:7px;list-style:none;margin:0;padding:0}
-[data-jogo=quadro] .ops button{min-height:46px;padding:5px 12px;font-size:18px}[data-jogo=quadro] .ops button small{color:inherit;font-weight:400}
+[data-jogo=quadro] .ops button{min-height:46px;padding:5px 12px;font-size:18px;border:0;border-left:7px solid var(--j);border-radius:3px;background:var(--creme);color:var(--escuro);box-shadow:0 2px 0 #bba976}[data-jogo=quadro] .ops button:disabled{border-left-color:#7f9d8f;background:#c9d8cb;color:#2f4a3e;box-shadow:none}[data-jogo=quadro] .ops button small{color:inherit;font-weight:400}
 [data-jogo=quadro] .curte{list-style:none;margin:0;padding:0}
-[data-jogo=quadro] .curte li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid #cbd6c8;min-height:52px;line-height:1.2;overflow-wrap:anywhere}[data-jogo=quadro] .curte .voto{font-weight:700}
+[data-jogo=quadro] .curte li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--linha);min-height:52px;line-height:1.2;overflow-wrap:anywhere}[data-jogo=quadro] .curte .voto{font-weight:700}
 [data-jogo=quadro] .curtir{min-height:44px;font-size:16px;padding:4px 12px}[data-jogo=quadro] .curte .curtir{flex:none;width:92px}
 /* Revelar: primeiro o título e quem caiu, depois quem inventou. */
-[data-jogo=quadro] main[data-tela=revelar]:not(.telao) .moldura{width:clamp(126px,100dvh - 510px,240px)}
+[data-jogo=quadro] main[data-tela=revelar]:not(.telao) .moldura{width:clamp(112px,100dvh - 528px,240px)}
 [data-jogo=quadro] main[data-tela=titulo]:not(.telao) .cena .moldura{width:min(100%,max(170px,min(270px,100dvh - 440px)))}
-[data-jogo=quadro] .caiu,[data-jogo=quadro] .acertou{display:grid;gap:8px}[data-jogo=quadro] .autoria h2{color:var(--j)}
+[data-jogo=quadro] .caiu,[data-jogo=quadro] .acertou{display:grid;gap:8px}[data-jogo=quadro] .autoria{display:grid;gap:8px;justify-items:start}[data-jogo=quadro] .autoria h2{padding:7px 14px 8px;background:#a3213a;color:#fff3d6;transform:rotate(-1.6deg);box-shadow:0 3px 0 #5c0f1e}
 [data-jogo=quadro] .chega .placa{animation:quadro-chega .4s cubic-bezier(.2,.9,.3,1.2) both}[data-jogo=quadro] .chega .autoria,[data-jogo=quadro] .chega .acertou{animation:quadro-surge .4s 1.6s both}[data-jogo=quadro] .chega .acertou{animation-delay:.9s}
 @keyframes quadro-chega{from{opacity:0;transform:scale(.85)}}
 @keyframes quadro-surge{from{opacity:0;transform:translateY(10px)}}
+[data-jogo=quadro] main[data-tela=revelar]:not(.telao){gap:8px}[data-jogo=quadro] main[data-tela=revelar]:not(.telao) .autoria h2{padding:5px 12px 6px;font-size:21px}
 /* "Sem sinal" ao lado de quem caiu confundiria. */
 [data-jogo=quadro] main[data-tela=revelar] .gente small{display:none}
-[data-jogo=quadro] main:is([data-tela=revelar],[data-tela=placar]):not(.telao) .pe{position:sticky;bottom:0;margin-inline:-18px;padding:8px 18px 10px;background:var(--fundo)}
+[data-jogo=quadro] main:is([data-tela=revelar],[data-tela=placar]):not(.telao) .pe{position:sticky;bottom:0;margin-inline:-18px;padding:8px 18px 10px;background:#0a3427;border-top:3px solid var(--j)}
 /* Fim. */
-[data-jogo=quadro] .fim{display:grid;gap:18px}[data-jogo=quadro] .premios{display:grid;gap:12px;margin-top:14px}
-[data-jogo=quadro] .galeria{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}[data-jogo=quadro] figure{margin:0;display:grid;gap:6px;align-content:start}[data-jogo=quadro] figcaption{display:grid;gap:2px;line-height:1.2;overflow-wrap:anywhere}
+[data-jogo=quadro] .fim{display:grid;gap:18px}[data-jogo=quadro] .premios{display:grid;gap:12px;margin-top:14px}[data-jogo=quadro] .premios p{padding-left:12px;border-left:4px solid var(--j)}[data-jogo=quadro] .galeria .moldura{--g:8px}
+[data-jogo=quadro] .galeria{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px}[data-jogo=quadro] figure{margin:0;display:grid;gap:6px;align-content:start}[data-jogo=quadro] figcaption{display:grid;gap:2px;line-height:1.2;overflow-wrap:anywhere}
+/* Enquanto todos desenham, a TV mostra a galeria da capa. */
+[data-jogo=quadro] .telao[data-tela=desenhar]>:not(.topo){max-width:48vw}
+[data-jogo=quadro] .telao[data-tela=desenhar]::before{content:"";position:fixed;z-index:-1;right:0;top:0;height:100vh;width:78vh;background:url(capa.svg) 100% 0/auto 100%;-webkit-mask:linear-gradient(90deg,transparent,#000 14%);mask:linear-gradient(90deg,transparent,#000 14%)}[data-jogo=quadro] .telao[data-tela=desenhar] .topo{padding-right:66vh}
 /* Telão: o quadro de um lado, o resto do outro. */
 [data-jogo=quadro] main.telao{gap:1.6vh}
 [data-jogo=quadro] .telao .cena{grid-template-columns:auto 1fr;gap:4vw;align-items:center;flex:1}
-[data-jogo=quadro] .telao .cena .moldura{width:68vh;border-width:1.4vh}[data-jogo=quadro] .telao .cheia .moldura,[data-jogo=quadro] .telao .fecha .moldura{width:56vh}
+[data-jogo=quadro] .telao .cena .moldura{width:68vh;--g:1.9vh}[data-jogo=quadro] .telao .cheia .moldura,[data-jogo=quadro] .telao .fecha .moldura{width:56vh}
 [data-jogo=quadro] .telao .lado{gap:2vh}[data-jogo=quadro] .telao .placa b{font-size:1.7em}
-[data-jogo=quadro] .telao .ops{gap:.9vh}[data-jogo=quadro] .telao .ops li{padding:.18em .7em;border:2px solid var(--j);border-radius:8px;background:#fff;font-weight:700;font-size:1.02em;line-height:1.3;overflow-wrap:anywhere}
+[data-jogo=quadro] .telao .ops{gap:.9vh}[data-jogo=quadro] .telao .ops li{padding:.18em .7em;border-left:.35em solid var(--j);border-radius:3px;background:var(--creme);color:var(--escuro);font-weight:700;font-size:1.02em;line-height:1.3;overflow-wrap:anywhere}
 [data-jogo=quadro] .telao .curte li{min-height:0;padding:.12em 0;font-size:.85em}
 [data-jogo=quadro] .telao .fim{grid-template-columns:1fr 1.9fr;gap:3vw}[data-jogo=quadro] .telao .fim h1{font-size:1.3em}[data-jogo=quadro] .telao .fim .rank li{padding:.08em 0;font-size:.85em}[data-jogo=quadro] .telao .premios{font-size:.7em;gap:.5em}
-[data-jogo=quadro] .telao .galeria{grid-template-columns:repeat(4,1fr);gap:1.6vh 1.4vw;align-content:start}[data-jogo=quadro] .telao .galeria .moldura{width:min(25vh,100%);border-width:.8vh}[data-jogo=quadro] .telao figcaption{font-size:.55em}
+[data-jogo=quadro] .telao .galeria{grid-template-columns:repeat(4,1fr);gap:1.6vh 1.4vw;align-content:start}[data-jogo=quadro] .telao .galeria .moldura{--g:1vh;width:min(25vh,100%)}[data-jogo=quadro] .telao figcaption{font-size:.55em}
 [data-jogo=quadro] .telao[data-tela=fim] .pe{padding:0;margin:0;font-size:.7em}
 [data-jogo=quadro] .telao h1{font-size:1.9em}
 /* Mesa cheia: oito títulos cabem sem rolar. */
 [data-jogo=quadro] .telao .muitas .ops{gap:.7vh}[data-jogo=quadro] .telao .muitas .ops li{font-size:.84em;padding:.2em .7em}[data-jogo=quadro] .telao .muitas .lado{gap:1vh}
 [data-jogo=quadro] main:not(.telao) .muitas{grid-template-columns:112px 1fr;column-gap:14px;row-gap:6px}[data-jogo=quadro] main:not(.telao) .muitas .lado{display:contents}
-[data-jogo=quadro] main:not(.telao) .muitas .moldura{width:112px;border-width:5px;grid-row:1/3}[data-jogo=quadro] main:not(.telao) .muitas h2{align-self:center}[data-jogo=quadro] main:not(.telao) .muitas :is(ul,.ops,details){grid-column:1/-1}
+[data-jogo=quadro] main:not(.telao) .muitas .moldura{--g:7px;width:112px;grid-row:1/3}[data-jogo=quadro] main:not(.telao) .muitas h2{align-self:center}[data-jogo=quadro] main:not(.telao) .muitas :is(ul,.ops,details){grid-column:1/-1}
 [data-jogo=quadro] main:not(.telao) .muitas .ops{gap:5px}[data-jogo=quadro] main:not(.telao) .muitas .ops button{font-size:17px;padding:3px 10px;line-height:1.15;min-height:46px;display:block}
 /* O pior caso: os sete acharam, e nenhum dos sete títulos enganou. */
-[data-jogo=quadro] .telao .fecha .placa{padding:.35em .6em}[data-jogo=quadro] .telao .fecha .placa b{font-size:1.3em}[data-jogo=quadro] .telao .fecha .placa small{font-size:.8em}
-[data-jogo=quadro] .telao .fecha .gente{font-size:.78em}[data-jogo=quadro] .telao .fecha .acertou{gap:.8vh}
-[data-jogo=quadro] .telao .fecha{grid-template:auto 1fr auto/auto 1fr;gap:1.4vh 4vw;align-content:center;align-items:start}[data-jogo=quadro] .telao .fecha .lado{display:contents}[data-jogo=quadro] .telao .fecha .moldura{width:41vh;grid-row:1/3}[data-jogo=quadro] .telao .fecha .resto{grid-column:1/-1}[data-jogo=quadro] .telao .fecha .resto>b{font-size:.85em}
-[data-jogo=quadro] .telao .fecha .curte{display:grid;grid-template-columns:repeat(4,1fr);gap:0 1.6em}[data-jogo=quadro] .telao .fecha .curte li{align-items:start;font-size:.66em;padding:.2em 0;border:0}[data-jogo=quadro] .telao .fecha .curte small{display:block}
+[data-jogo=quadro] .telao .fecha .placa{padding:.25em .6em;gap:0}[data-jogo=quadro] .telao .fecha .placa b{font-size:1.2em}[data-jogo=quadro] .telao .fecha .placa small{font-size:.8em}
+[data-jogo=quadro] .telao .fecha .gente{font-size:.78em}[data-jogo=quadro] .telao .fecha .acertou{gap:.4vh}
+[data-jogo=quadro] .telao .fecha{grid-template:auto 1fr auto/auto 1fr;gap:.8vh 4vw;align-content:center;align-items:start}[data-jogo=quadro] .telao .fecha .lado{display:contents}[data-jogo=quadro] .telao .fecha .moldura{width:41vh;grid-row:1/3}[data-jogo=quadro] .telao .fecha .resto{grid-column:1/-1}[data-jogo=quadro] .telao .fecha .resto>b{font-size:.85em}
+[data-jogo=quadro] .telao .fecha .curte{display:grid;grid-template-columns:repeat(4,1fr);gap:0 1.6em}[data-jogo=quadro] .telao .fecha .curte li{align-items:start;font-size:.66em;padding:.1em 0;border:0}[data-jogo=quadro] .telao .fecha .curte small{display:block}
