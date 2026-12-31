@@ -1,19 +1,29 @@
-[data-jogo=impostor] .carta{height:236px;padding:16px;align-content:center;background:#fff;color:var(--tinta);border-width:3px}
+/* Impostor: cartaz de teatro, vermelho, osso e preto. A carta fechada é uma máscara; os olhos que se mexem são de quem finge. */
+@font-face{font-family:Impostor;src:url(fonte.woff2)format("woff2");font-display:swap}
+body[data-jogo=impostor]{--fundo:#e63b2e;--papel:#fff6e3;--tinta:#120505;--cinza:#1f0705;--linha:#8f1d14;--naj:#fff6e3;--canto:16px;--titulo:Impostor,var(--texto);
+ --vazio:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -18 80 26'%3E%3Cpath d='M-36-5Q-21-23-5-3-20 10-36-5zM36-5Q21-23 5-3 20 10 36-5z' fill='%23120505'/%3E%3C/svg%3E");--espia:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -18 80 26'%3E%3Cpath d='M-36-5Q-21-23-5-3-20 10-36-5zM36-5Q21-23 5-3 20 10 36-5z' fill='%23fff6e3'/%3E%3Cg fill='%23120505'%3E%3Ccircle cx='-26' cy='-6' r='6.500'/%3E%3Ccircle cx='14' cy='-5' r='6.500'/%3E%3C/g%3E%3C/svg%3E");--espia2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -18 80 26'%3E%3Cpath d='M-36-5Q-21-23-5-3-20 10-36-5zM36-5Q21-23 5-3 20 10 36-5z' fill='%23fff'/%3E%3Cg fill='%23120505'%3E%3Ccircle cx='-26' cy='-6' r='6.500'/%3E%3Ccircle cx='14' cy='-5' r='6.500'/%3E%3C/g%3E%3C/svg%3E")}
+/* Hora de revelar: as luzes do teatro se apagam e só o palco fica vermelho. */
+body[data-jogo=impostor]:has(main[data-tela=revelacao]){--fundo:#120505;--papel:#321210;--tinta:#fff6e3;--cinza:#e6d3b4;--linha:#6b2a24;--j:#fff6e3!important;--naj:#120505}
+[data-jogo=impostor] h1{font-size:36px;line-height:1.05}[data-jogo=impostor] h2{font-family:var(--titulo);font-weight:400;font-size:25px}
+[data-jogo=impostor] button:disabled:not([aria-pressed=true]){background:#f3998f;color:#120505}
+[data-jogo=impostor] .gente .falta{background:var(--papel);border-color:var(--tinta);color:var(--tinta)}
+[data-jogo=impostor] input:not([type=radio]){border:3px solid var(--tinta)}
+[data-jogo=impostor] .carta{height:236px;padding:16px;align-content:center;background:var(--papel);color:var(--tinta);border-width:3px}
 [data-jogo=impostor] .carta span{display:grid;gap:8px;justify-items:center;font-weight:400}
 [data-jogo=impostor] .tapada b{font-size:26px;color:var(--j)}
 [data-jogo=impostor] .segredo b{font-size:38px;line-height:1.1;height:84px;display:grid;place-items:center}[data-jogo=impostor] .segredo b.longa{font-size:30px}
 [data-jogo=impostor] :is([data-tela=dicas],[data-tela=votacao]) .carta{height:200px;padding:12px}[data-jogo=impostor] :is([data-tela=dicas],[data-tela=votacao]) .carta[aria-expanded=false]{height:92px}
-[data-jogo=impostor] .nota{padding:12px 14px;border:2px solid var(--linha);border-radius:10px;background:#fff}
+[data-jogo=impostor] .nota{padding:12px 14px;border:2px solid var(--linha);border-radius:10px;background:var(--papel)}
 [data-jogo=impostor] .ordem{margin:0;padding:0;list-style:none;counter-reset:o}[data-jogo=impostor] .muitos{columns:2;column-gap:16px}
 [data-jogo=impostor] .ordem li{counter-increment:o;display:flex;gap:10px;padding:5px 0;font-size:20px;font-weight:600;break-inside:avoid;overflow-wrap:anywhere}[data-jogo=impostor] .ordem li::before{content:counter(o);min-width:1.2em;color:var(--j);font-weight:800;font-variant-numeric:tabular-nums}
 [data-jogo=impostor] .cresce{flex:1;grid-template-rows:auto 1fr}[data-jogo=impostor] .cresce .pe{align-content:end}
 [data-jogo=impostor] .escolhas{display:grid;gap:8px;align-content:start}[data-jogo=impostor] .duas{grid-template-columns:1fr 1fr}
 [data-jogo=impostor] .escolhas label{position:relative;display:grid}[data-jogo=impostor] .escolhas input{position:absolute;inset:0;min-height:0;height:100%;margin:0;opacity:0;cursor:pointer}
-[data-jogo=impostor] .escolhas span{display:grid;align-items:center;min-height:52px;padding:8px 14px;border:2px solid var(--linha);border-radius:10px;background:#fff;font-weight:600;line-height:1.2;overflow-wrap:anywhere}[data-jogo=impostor] .duas span{min-height:68px;text-align:center}
-[data-jogo=impostor] .escolhas :checked+span{border-color:var(--j);background:var(--j);color:#fff}[data-jogo=impostor] .escolhas :focus-visible+span{outline:3px solid var(--j);outline-offset:3px}
-[data-jogo=impostor] .votos{list-style:none;margin:0;padding:0;display:grid;gap:8px}[data-jogo=impostor] .votos li{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:8px 14px;border:2px solid var(--p);border-radius:10px;background:#fff}[data-jogo=impostor] .votos small{grid-column:1/-1}
+[data-jogo=impostor] .escolhas span{display:grid;align-items:center;min-height:52px;padding:8px 14px;border:2px solid var(--linha);border-radius:10px;background:var(--papel);font-weight:600;line-height:1.2;overflow-wrap:anywhere}[data-jogo=impostor] .duas span{min-height:68px;text-align:center}
+[data-jogo=impostor] .escolhas :checked+span{border-color:var(--j);background:var(--j);color:var(--naj)}[data-jogo=impostor] .escolhas :focus-visible+span{outline:3px solid var(--j);outline-offset:3px}
+[data-jogo=impostor] .votos{list-style:none;margin:0;padding:0;display:grid;gap:8px}[data-jogo=impostor] .votos li{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:8px 14px;border:2px solid var(--p);border-radius:10px;background:var(--papel)}[data-jogo=impostor] .votos small{grid-column:1/-1}
 [data-jogo=impostor] .par{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}[data-jogo=impostor] .par p{display:grid;align-content:start}[data-jogo=impostor] .par b{font-size:1.5em;line-height:1.15;color:var(--j)}
-[data-jogo=impostor] .opcoes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}[data-jogo=impostor] .opcoes li{display:grid;place-items:center;min-height:60px;padding:8px;border:2px solid var(--linha);border-radius:10px;background:#fff;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+[data-jogo=impostor] .opcoes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}[data-jogo=impostor] .opcoes li{display:grid;place-items:center;min-height:60px;padding:8px;border:2px solid var(--linha);border-radius:10px;background:var(--papel);text-align:center;line-height:1.2;overflow-wrap:anywhere}
 [data-jogo=impostor] .rank li:has(.mais){display:grid;grid-template-columns:1fr auto 2em}[data-jogo=impostor] .rank .mais{color:var(--cinza);font-weight:600}[data-jogo=impostor] .rank .mais+b{text-align:right}
 [data-jogo=impostor] .telao .ordem li{font-size:1.2em}[data-jogo=impostor] .telao .opcoes{grid-template-columns:repeat(4,1fr)}[data-jogo=impostor] .telao .opcoes li{min-height:14vh}[data-jogo=impostor] .telao .votos{grid-template-columns:1fr 1fr}
 [data-jogo=impostor] .linha{grid-template-columns:1fr auto}
@@ -23,10 +33,10 @@
 [data-jogo=impostor] .telao .votos:has(li:nth-child(10)){grid-template-columns:repeat(5,1fr);font-size:.8em}
 [data-jogo=impostor] .cresce .pe{position:sticky;bottom:0;padding-bottom:12px;margin-bottom:-12px;background:var(--fundo)}
 /* Revelação: o nome enche a tela; o veredito chega dois segundos depois. */
-[data-jogo=impostor] .revela{display:grid;gap:6px;padding:26px 18px;border-radius:14px;background:var(--j);color:#fff;text-align:center}[data-jogo=impostor] .revela h1{font-size:52px}[data-jogo=impostor] .revela b{font-size:26px;line-height:1.2}
+[data-jogo=impostor] .revela{display:grid;gap:6px;padding:26px 18px;border-radius:14px;background:var(--j);color:var(--naj);text-align:center}[data-jogo=impostor] .revela h1{font-size:52px}[data-jogo=impostor] .revela b{font-size:26px;line-height:1.2}
 [data-jogo=impostor] .depois{animation:impostor-depois .3s 2s both}@keyframes impostor-depois{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
 [data-jogo=impostor] .telao .revela{padding:4vh 4vw}[data-jogo=impostor] .telao .revela h1{font-size:4em}[data-jogo=impostor] .telao .revela b{font-size:2em}[data-jogo=impostor] .telao:has(.votos li:nth-child(7)) .revela{padding:2vh 4vw}[data-jogo=impostor] .telao:has(.votos li:nth-child(7)) .revela h1{font-size:2.6em}[data-jogo=impostor] .telao:has(.votos li:nth-child(7)) .revela b{font-size:1.4em}
-[data-jogo=impostor] .quadro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}[data-jogo=impostor] .quadro li{display:grid;place-items:center;min-height:34px;padding:2px 6px;border:1px solid var(--linha);border-radius:6px;background:#fff;font-size:16px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+[data-jogo=impostor] .quadro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}[data-jogo=impostor] .quadro li{display:grid;place-items:center;min-height:34px;padding:2px 6px;border:1px solid var(--linha);border-radius:6px;background:var(--papel);font-size:16px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
 [data-jogo=impostor] .telao .quadro{grid-template-columns:repeat(4,1fr);gap:1vh 1vw}[data-jogo=impostor] .telao .quadro li{min-height:7.5vh;font-size:1em}[data-jogo=impostor] .telao .opcoes:has(li:nth-child(9)) li{min-height:11vh}
 /* Quatro opções na sala: duas por linha, para a palavra não quebrar no meio. */
 [data-jogo=impostor] .seg:has(button:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
@@ -34,3 +44,37 @@
 [data-jogo=impostor] .telao:has(.votos li:nth-child(10)){gap:1.4vh}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .revela{padding:1.2vh 4vw;gap:0}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .revela h1{font-size:2em}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .par p{display:flex;gap:.6em;align-items:baseline}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .votos li{padding:4px 12px}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .pilha{gap:1vh}
 /* Voto muito espalhado no telão: só nome e contagem; quem votou em quem fica nos celulares. */
 [data-jogo=impostor] .telao .votos:has(li:nth-child(10)) li{grid-template-columns:1fr}[data-jogo=impostor] .telao .votos:has(li:nth-child(10)) small{display:none}
+
+/* A máscara. Fechada, tem rosto; aberta, é um cartão igual para todo mundo. */
+[data-jogo=impostor] .carta{border:0;border-radius:20px}
+[data-jogo=impostor] .carta[aria-expanded=false]{border-radius:44px 44px 50% 50%/40px 40px 74% 74%;background:var(--vazio) 50% 34px/170px auto no-repeat var(--papel);padding-top:92px}
+[data-jogo=impostor] .carta .tapada b{font:400 27px/1.1 var(--titulo);color:var(--tinta)}[data-jogo=impostor] .segredo b{font-family:var(--titulo);font-weight:400}
+[data-jogo=impostor] :is([data-tela=dicas],[data-tela=votacao]) .carta[aria-expanded=false]{border-radius:46px;background-position:20px 50%;background-size:84px auto;padding:10px 20px 10px 116px}
+/* Quem está na lista tem rosto; o escolhido olha de volta. */
+[data-jogo=impostor] .escolhas span{border:0;border-radius:16px}[data-jogo=impostor] .escolhas:not(.duas) span{padding-right:84px;background:var(--vazio) right 16px center/54px auto no-repeat var(--papel);font-size:20px}
+[data-jogo=impostor] .escolhas:not(.duas) :checked+span{background:var(--espia) right 16px center/54px auto no-repeat var(--j)}
+[data-jogo=impostor] :is(.quadro,.opcoes) li{border:0}[data-jogo=impostor] .nota{border-color:var(--tinta)}[data-jogo=impostor] .votos li{border-width:3px;border-radius:16px}
+[data-jogo=impostor] .ordem li{border-bottom:2px solid var(--linha)}[data-jogo=impostor] .ordem li::before{font:400 1.15em/1.2 var(--titulo)}
+[data-jogo=impostor] .par{padding:14px 16px;border-radius:16px;background:var(--papel)}[data-jogo=impostor] .par b{font-family:var(--titulo);font-weight:400}
+[data-jogo=impostor] .rank{padding:2px 16px;border-radius:16px;background:var(--papel)}[data-jogo=impostor] .rank li{border-color:#e0ceae}[data-jogo=impostor] .rank li:last-child{border:0}
+[data-jogo=impostor] .revela{border-radius:0;margin-inline:-18px;padding-top:86px;background:var(--espia2) 50% 22px/150px auto no-repeat #e63b2e;color:#120505}[data-jogo=impostor] .revela h1{font-size:58px;line-height:1}
+[data-jogo=impostor] .venceu{border-radius:0;margin-inline:-18px;padding:86px 18px 26px;background:var(--espia2) 50% 24px/150px auto no-repeat #120505;color:#fff6e3;text-align:center}[data-jogo=impostor] .venceu h1{font-size:52px}
+[data-jogo=impostor] .telao .carta{display:none}[data-jogo=impostor] .telao :is(.revela,.venceu){margin-inline:-5vw;background-position:50% 3vh;background-size:auto 9vh;padding-top:14vh}
+[data-jogo=impostor] .telao:has(.votos li:nth-child(7)) .revela{background-position:5vw 50%;padding-top:2vh}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .revela{padding-top:1.2vh}
+[data-jogo=impostor] .telao .venceu h1{font-size:4em}
+[data-jogo=impostor] .telao h1{font-size:2.6em}[data-jogo=impostor] .telao h2{font-size:1.5em}[data-jogo=impostor] .telao .revela h1{font-size:4em}
+[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) .par{padding:.1em .6em}[data-jogo=impostor] .telao:has(.votos li:nth-child(10)) h2{font-size:1.2em}
+/* A máscara fechada tem largura de rosto. */
+[data-jogo=impostor] :is([data-tela=ver],[data-tela=carta]) .carta[aria-expanded=false]{width:264px;align-self:center;justify-self:center}
+/* Na TV com espaço sobrando, a plateia de máscaras ocupa a direita, como na capa. */
+body[data-jogo=impostor]:has(.telao:is([data-tela=ver],[data-tela=dicas],[data-tela=votacao])):not(:has(.quadro,.ordem li:nth-child(5),.gente li:nth-child(5))){background:url(capa.svg) 100% 50%/auto 100vh no-repeat fixed var(--fundo)}
+[data-jogo=impostor] .telao:is([data-tela=ver],[data-tela=dicas],[data-tela=votacao]):not(:has(.quadro,.ordem li:nth-child(5),.gente li:nth-child(5)))>*:not(.topo){max-width:46vw}
+[data-jogo=impostor] .telao:is([data-tela=ver],[data-tela=dicas],[data-tela=votacao]):not(:has(.quadro,.ordem li:nth-child(5),.gente li:nth-child(5))) .topo .link{padding:6px 10px;border-radius:6px;background:#120505;color:#fff6e3}
+/* Quinze pessoas no placar da TV: tudo mais junto, para caber. */
+[data-jogo=impostor] .telao:has(.rank li:nth-child(7)){gap:1.6vh}[data-jogo=impostor] .telao:has(.rank li:nth-child(7)) h1{font-size:1.9em}[data-jogo=impostor] .telao:has(.rank li:nth-child(7)) .par{padding:.2em .6em}[data-jogo=impostor] .telao:has(.rank li:nth-child(7)) .par p{display:flex;gap:.6em;align-items:baseline}[data-jogo=impostor] .telao:has(.rank li:nth-child(7)) .venceu{padding:2vh 5vw;background-position:5vw 50%}
+/* Um celular só: na hora de passar, uma máscara; na acusação, os olhos dela. */
+@media(min-height:600px){[data-jogo=impostor] main[data-tela=passa]{background:url(mascara.svg) 50% 62%/auto 270px no-repeat}[data-jogo=impostor] main[data-tela=revelacao]:not(:has(.revela)){background:var(--espia2) 50% 62%/230px auto no-repeat}}
+[data-jogo=impostor] main.telao[data-tela=revelacao]:not(:has(.votos li:nth-child(7))){gap:1.8vh}[data-jogo=impostor] main.telao[data-tela=revelacao]:not(:has(.votos li:nth-child(7))) .revela{padding-bottom:2vh;gap:0}
+[data-jogo=impostor] .telao[data-tela=placar]{gap:1.8vh}[data-jogo=impostor] .telao[data-tela=placar] .par{padding:.3em .6em}[data-jogo=impostor] .telao[data-tela=placar] .par p{display:flex;gap:.6em;align-items:baseline}
+[data-jogo=impostor] .telao[data-tela=dicas]:not(:has(.quadro)){gap:1.4vh}[data-jogo=impostor] .telao[data-tela=dicas]:not(:has(.quadro)) h1{font-size:2em}[data-jogo=impostor] .telao[data-tela=dicas]:not(:has(.quadro)) .ordem li{font-size:1em;padding:3px 0}
+[data-jogo=impostor] .telao:is([data-tela=ver],[data-tela=votacao]):not(:has(.quadro)){gap:1.6vh}[data-jogo=impostor] .telao:is([data-tela=ver],[data-tela=votacao]):not(:has(.quadro)) h1{font-size:2.1em}[data-jogo=impostor] .telao:is([data-tela=ver],[data-tela=votacao]):not(:has(.quadro,.gente li:nth-child(5))) .gente{font-size:.8em}

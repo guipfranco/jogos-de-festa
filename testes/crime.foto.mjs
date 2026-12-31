@@ -3,7 +3,7 @@ import { comSala } from './navegador.mjs'; import { ARMAS, VESTIGIOS } from '../
 const ruim = [];
 const confere = (q, onde) => q.evaluate(o => {
   const r = [], de = document.documentElement, tl = !!document.querySelector('.telao'); if (de.scrollWidth > de.clientWidth) r.push(o + ': rola de lado'); if (tl && de.scrollHeight > innerHeight + 2) r.push(`${o}: telão passa da altura ${de.scrollHeight}`);
-  for (const e of document.querySelectorAll('.k,.ops button,.faixa button,.tpis li,.tgente section,.papel')) if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) r.push(`${o}: cortado ${e.textContent.slice(0, 30)} ${e.scrollWidth}/${e.clientWidth} ${e.scrollHeight}/${e.clientHeight}`);
+  for (const e of document.querySelectorAll('.k,.ops button,.fita button,.tpis li,.tgente section,.papel')) if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) r.push(`${o}: cortado ${e.textContent.slice(0, 30)} ${e.scrollWidth}/${e.clientWidth} ${e.scrollHeight}/${e.clientHeight}`);
   if (!tl) for (const b of document.querySelectorAll('.crime button')) { const t = b.getBoundingClientRect(); if (t.height < 43.5 || t.width < 43.5) r.push(`${o}: alvo pequeno ${b.textContent} ${t.width}x${t.height}`); }
   return r;
 }, onde).then(r => ruim.push(...r));
@@ -20,7 +20,7 @@ await comSala('crime', ['Ana', 'Beto', 'Caio', 'Dani'], async ({ p, telao, sala,
   const marca = async () => { await p[0].locator('.paineis .cab').first().click(); await p[0].locator('.ops button').nth(2).click(); await p[0].locator('.paineis .go').click(); await dorme(150); };
   await marca(); await marca(); await p[0].locator('.paineis .cab').first().click(); await p[0].locator('.ops button').nth(1).click(); await tira(p[0], '09-perito-marca'); await p[0].locator('.paineis .go').click(); await dorme(150);
   await tira(inv[0], '10-pistas'); await tira(telao, '11-pistas-telao'); for (let i = 0; i < 3; i++) await marca(); await tem(inv[0], 'Conversem');
-  const q = inv[0]; await q.locator('.gentes .cab').first().click(); await q.locator('.gentes .k').nth(0).click(); await q.locator('.gentes .k').nth(1).click(); await q.locator('.gentes .k').nth(1).click(); await q.locator('.faixa button').nth(2).click(); await tira(q, '12-conversa'); await q.locator('.faixa button').nth(2).click();
+  const q = inv[0]; await q.locator('.gentes .cab').first().click(); await q.locator('.gentes .k').nth(0).click(); await q.locator('.gentes .k').nth(1).click(); await q.locator('.gentes .k').nth(1).click(); await q.locator('.fita button').nth(2).click(); await tira(q, '12-conversa'); await q.locator('.fita button').nth(2).click();
   await q.evaluate(() => scrollTo(0, 400)); await tira(q, '13-rolado'); await toca(q, 'Acusar'); const alvo = inv[1]; const nomeDe = async z => ['Ana', 'Beto', 'Caio', 'Dani'][p.indexOf(z)];
   await toca(q, await nomeDe(alvo)); await q.locator('.a .k').nth(0).click(); await q.locator('.v .k').nth(0).click(); await tira(q, '14-acusar'); await q.locator('.pe .go').click(); await tem(telao, 'Errado'); await tira(q, '15-errado'); await tira(telao, '16-errado-telao');
   for (const z of p.slice(1, 3)) { await z.locator('[data-a=pronto]').click(); await dorme(150); } await tem(p[0], 'Troque uma pista'); await p[0].locator('.paineis .ops').nth(0).locator('button').nth(3).click(); await p[0].locator('.paineis .ops').nth(1).locator('button').nth(1).click(); await tira(p[0], '17-troca'); await toca(p[0], 'Trocar e mostrar'); await tem(alvo, 'Conversem');

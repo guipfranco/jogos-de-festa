@@ -1,22 +1,28 @@
-/* Só regras que começam com [data-jogo=cidade]. De noite a tela escurece igual para todos; de dia, papel de jornal. */
-[data-jogo=cidade]{--fundo:#f5f2ea;--linha:#cfc8b8;--cinza:#5b5750}
-[data-jogo=cidade]:has(main:is([data-tela=noite],[data-tela=recado],[data-tela=sono])){--fundo:#141a2e;--tinta:#eef0f7;--cinza:#b4bbd0;--linha:#46507a}
-[data-jogo=cidade] main:is([data-tela=noite],[data-tela=recado],[data-tela=sono]){--j:#f2c14e!important}
+/* Cidade Dorme: a cidadezinha embaixo da lua. A noite é o normal da tela; de dia, o sol nasce atrás das mesmas casas. A cena é a mesma para todos os papéis. */
+body[data-jogo=cidade]{--fundo:#1a1e55;--papel:#292f75;--tinta:#fdf3d7;--cinza:#c6c9ea;--linha:#5f66b4;--naj:#1a1e55;--canto:12px;--j:#ffcf5c!important;--chao:#0c0e33;--cena:url(cena-noite.svg);--rua:url(rua-noite.svg);--astro:url(lua.svg);--onde:86%}
+body[data-jogo=cidade]:is(:has(main:is([data-tela=manha],[data-tela=conversa],[data-tela=voto],[data-tela=veredito])),:has(.raiou)){--fundo:#ffe7b3;--papel:#fffaf0;--tinta:#1a1e55;--cinza:#4a4668;--linha:#d3ab63;--naj:#fff;--j:#2a2f7a!important;--chao:#f3c47c;--cena:url(cena-dia.svg);--rua:url(rua-dia.svg);--astro:url(sol.svg);--onde:12%}
+[data-jogo=cidade] h2{font-family:var(--titulo);font-weight:400}
+[data-jogo=cidade] .gente li{border-color:color-mix(in srgb,var(--p) 60%,var(--tinta))}[data-jogo=cidade] .gente .falta{border-color:var(--cinza)}
+/* A cena só ocupa o vão que sobra entre o texto e os botões: não empurra nem cobre nada. */
+[data-jogo=cidade] main:not(.telao,[data-tela=fim]) .cidade::after{content:"";order:1;flex:1 1 0;min-height:0;max-height:190px;margin:auto -14px -20px;background:var(--cena) 50% 100%/max(100%,390px) auto no-repeat,var(--astro) var(--onde) 0/auto min(100%,150px) no-repeat}
+[data-jogo=cidade] main:not(.telao,[data-tela=fim]) .cidade:has(>.pe)::after{margin-bottom:-12px}
+[data-jogo=cidade] main:not(.telao,[data-tela=fim]) .cidade>.pe{order:2;margin:0 -14px -20px;padding:12px 14px 16px;border:0;background:var(--chao)}
 [data-jogo=cidade] main:not(.telao){padding-inline:14px}
 [data-jogo=cidade] .cidade{flex:1;display:flex;flex-direction:column;gap:12px}
-[data-jogo=cidade] h1{font-size:29px}[data-jogo=cidade] h2{font-size:20px}[data-jogo=cidade] .sub{font-size:15px}
-[data-jogo=cidade] .cidade button{background:none}[data-jogo=cidade] .cidade :is(button.go,button[aria-pressed=true]){background:var(--j);color:#fff}
-[data-jogo=cidade] main:is([data-tela=noite],[data-tela=recado],[data-tela=sono]) :is(button.go,button[aria-pressed=true]){color:#141a2e}
+[data-jogo=cidade] h1{font-size:31px}[data-jogo=cidade] h2{font-size:24px}[data-jogo=cidade] .sub{font-size:15px}
+[data-jogo=cidade] .cidade button:not(.link,:disabled){background:var(--papel)}[data-jogo=cidade] .cidade :is(button.go:not(:disabled),button[aria-pressed=true]:not(.link)){background:var(--j);color:var(--naj)}
 [data-jogo=cidade] button.link{align-self:flex-start;font-size:16px}
 [data-jogo=cidade] .cronica{font:italic 400 18px/1.4 Georgia,"Times New Roman",serif}
-[data-jogo=cidade] .dia{font-size:21px;font-style:normal;padding:14px 0;border-block:3px double var(--tinta)}
+[data-jogo=cidade] .dia{font-size:21px;font-style:normal;padding:11px 0;border-block:3px double var(--tinta)}
 [data-jogo=cidade] .pede{min-height:52px}
 [data-jogo=cidade] .nomes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 [data-jogo=cidade] .nomes button{min-height:50px;padding:3px 6px;font-size:17px;border-color:var(--linha);color:var(--tinta);line-height:1.1;align-content:center}
-[data-jogo=cidade] .nomes button[aria-pressed=true]{border-color:var(--j)}
+[data-jogo=cidade] .nomes button[aria-pressed=true]{border-color:var(--j);color:var(--naj)}
+/* Cada nome é uma janela; a escolhida acende. */
+[data-jogo=cidade] .nomes button{border-radius:24px 24px 5px 5px}
 [data-jogo=cidade] .noite small{display:block;height:15px;font-size:13px;line-height:15px;font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
 [data-jogo=cidade] .segredo{width:100%;align-content:center;gap:4px;border-style:dashed;color:var(--tinta);font-weight:400}
-[data-jogo=cidade] .segredo>b{font-size:19px}[data-jogo=cidade] .segredo small{font-size:14px}
+[data-jogo=cidade] .segredo>b{font:400 22px/1.15 var(--titulo)}[data-jogo=cidade] .segredo small{font-size:14px}
 [data-jogo=cidade] .aberto{border-style:solid;padding:12px;font-size:17px}[data-jogo=cidade] .aberto>b{font-size:26px}
 [data-jogo=cidade] .grande{height:150px}[data-jogo=cidade] .grande>b{font-size:23px}
 [data-jogo=cidade] .lembra{padding:10px 12px;border:2px solid var(--j);border-radius:8px}
@@ -25,7 +31,7 @@
 [data-jogo=cidade] summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 [data-jogo=cidade] :is(.papeis,.votos,.hist){list-style:none;margin:0;padding:0;display:grid;gap:6px;width:100%}
 [data-jogo=cidade] .papeis{grid-template-columns:1fr 1fr;text-align:left}
-[data-jogo=cidade] .papeis li{display:grid;padding:5px 9px;border-left:6px solid var(--p);background:color-mix(in srgb,var(--tinta) 6%,var(--fundo));line-height:1.2;overflow-wrap:anywhere}[data-jogo=cidade] .papeis span{font-size:15px}
+[data-jogo=cidade] .papeis li{display:grid;padding:5px 9px;border-left:6px solid color-mix(in srgb,var(--p) 62%,var(--tinta));background:color-mix(in srgb,var(--tinta) 6%,var(--fundo));line-height:1.2;overflow-wrap:anywhere}[data-jogo=cidade] .papeis span{font-size:15px}
 [data-jogo=cidade] .papeis .saiu b{text-decoration:line-through}
 [data-jogo=cidade] .votos li{display:flex;flex-wrap:wrap;gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--linha);line-height:1.25}[data-jogo=cidade] .votos span{font-size:16px;color:var(--cinza)}
 [data-jogo=cidade] .hist li{padding:6px 0;border-bottom:1px solid var(--linha);font-size:16px;line-height:1.35}
@@ -35,3 +41,9 @@
 [data-jogo=cidade] .telao :is(.cronica,.dia){font-size:1.35em}[data-jogo=cidade] .telao .sub{font-size:.9em}
 [data-jogo=cidade] .telao .papeis{grid-template-columns:repeat(4,1fr);font-size:.8em}[data-jogo=cidade] .telao .papeis span,[data-jogo=cidade] .telao .votos span{font-size:1em}
 [data-jogo=cidade] .telao .votos{grid-template-columns:1fr 1fr;gap:0 3vw;font-size:.85em}
+[data-jogo=cidade] .seg:has(button:nth-child(5)){grid-template-columns:1.6fr}[data-jogo=cidade] .seg:has(button:nth-child(5)) button{padding-inline:2px}
+/* Na TV, a rua inteira no pé da tela; na notícia e de noite, a lua ou o sol ao lado do texto. */
+body[data-jogo=cidade]:has(.telao){background:linear-gradient(transparent 82vh,color-mix(in srgb,var(--chao) 45%,var(--fundo))) var(--fundo)}
+body[data-jogo=cidade]:has(.telao):not(:has(.papeis li:nth-child(9),.votos li:nth-child(3),.gente li:nth-child(9),.regras)){background:var(--rua) 0 100%/100vw auto no-repeat fixed,var(--ceu,none) right 5vw bottom 9vh/auto 50vh no-repeat fixed,var(--fundo)}
+body[data-jogo=cidade]:has(.telao:is([data-tela=noite],[data-tela=recado],[data-tela=sono],[data-tela=manha])){--ceu:var(--astro)}
+[data-jogo=cidade] .telao:is([data-tela=noite],[data-tela=recado],[data-tela=sono],[data-tela=manha]) .cidade{max-width:52vw;padding-bottom:12vh}

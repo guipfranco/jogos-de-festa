@@ -1,7 +1,7 @@
 import { comSala } from './navegador.mjs';
 import assert from 'node:assert/strict';
 // Nada rola de lado, nem em 360 px.
-const cabe = async (q, onde) => { const v = q.viewportSize(); for (const w of v.width < 500 ? [360, v.width] : [v.width]) { await q.setViewportSize({ ...v, width: w }); const [a, b] = await q.evaluate(() => [document.documentElement.scrollWidth, innerWidth]); assert.ok(a <= b, `${onde} rola de lado em ${w}`); } };
+const cabe = async (q, onde) => { const v = q.viewportSize(); for (const w of v.width < 500 ? [360, v.width] : [v.width]) { await q.setViewportSize({ ...v, width: w }); const [a, b] = await q.evaluate(() => [document.documentElement.scrollWidth, innerWidth]); assert.ok(a <= b, `${onde} rola de lado em ${w}`); } const sobra = await q.evaluate(() => document.querySelector('.telao') ? document.documentElement.scrollHeight - innerHeight : 0); assert.ok(sobra <= 2, `${onde} passa da altura da TV: ${sobra}`); };
 await comSala('impostor', ['Ana', 'Beto', 'Maria Aparecida', 'Zé'], async ({ p, telao, base, sala, erros, foto, toca }) => {
   const f = async (q, nome) => { await cabe(q, nome); await foto(q, nome); }, tela = (t, l = [...p, telao]) => Promise.all(l.map(q => q.waitForSelector(`[data-tela=${t}]`)));
   await toca(p[0], '5'); await p[0].locator('[aria-pressed=true]', { hasText: '5' }).waitFor(); await toca(p[0], '3'); await f(p[0], '01-lobby'); await toca(p[0], 'começar'); await tela('ver');

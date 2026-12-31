@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<rect width="400" height="260" fill="#1a1e55"/>
+<circle cx="338" cy="96" r="112" fill="#262b6e"/><circle cx="338" cy="96" r="88" fill="#ffdf8c"/>
+<g fill="#f3c96a"><circle cx="376" cy="62" r="15"/><circle cx="304" cy="60" r="9"/><circle cx="392" cy="110" r="10"/><circle cx="330" cy="34" r="6"/></g>
+<g fill="#ffe9b0"><path d="m214 20 2 6 6 2-6 2-2 6-2-6-6-2 6-2zM180 52l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500zM236 66l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500z"/></g>
+<!-- casas de trás -->
+<path d="M206 260V228L224 206 242 224V196L262 172 284 194V178L300 160V122L314 84 328 122V162H352L374 140 400 162V260z" fill="#3a3f94"/>
+<path d="M312 70h4v18h-4zM307 74h14v4h-14z" fill="#3a3f94"/>
+<!-- alguém no telhado -->
+<g fill="#0c0e33"><path d="M352 126c-3-10 4-17 11-15 7-1 12 6 10 15l7 10-6 3-3-4 4 26h-9l-4-13-6 13h-9l5-24-8 7-4-5z"/><circle cx="361" cy="104" r="7.500"/><path d="M349 101q12-5 25 0l-1 3q-12-4-23 0zM354 100l1-10q7 3 13 0l1 10z"/></g>
+<!-- casas da frente -->
+<path d="M232 260V236L254 210 276 230V206L302 176 330 204V188L334 160H392L400 172V260z" fill="#0c0e33"/>
+<path d="M326 166 342 146H400V166z" fill="#5b3a7d"/><path d="M270 212 302 172 334 212 326 216 302 188 278 216z" fill="#5b3a7d"/><path d="M226 242 254 206 282 240 276 244 254 220 232 246z" fill="#5b3a7d"/>
+<!-- a janela acesa -->
+<path d="M350 184h32v42h-32z" fill="#ffc53d"/><path d="M364 184h4v42h-4zM350 202h32v4h-32z" fill="#0c0e33"/>
+<g fill="#262b6e"><path d="M294 216h16v20h-16zM248 238h12v14h-12z"/></g>
+<path d="M350 230h32l12 30h-56z" fill="#ffc53d" opacity=".25"/>
+</svg>

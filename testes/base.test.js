@@ -31,3 +31,7 @@ test('nomes só de emoji: diferentes entram, igual não', () => {
 test('mínimo que muda com as opções vale ao começar', () => {
   const x = sala('cidade', 5, { narra: 'dono' }); assert.throws(() => x.faz(1, 'comecar'), /pelo menos 6/); x.S.cfg.narra = 'sistema'; x.faz(1, 'comecar'); assert.notEqual(x.S.tela, 'lobby');
 });
+test('cada jogo tem capa e uma letra só dele', () => {
+  const dona = {};
+  for (const [id, { info }] of Object.entries(JOGOS)) { assert.ok(info.capa, id + ' sem capa'); const k = readFileSync(new URL(`../public/jogos/${id}/fonte.woff2`, import.meta.url)).toString('base64'); assert.ok(!dona[k], `${id} usa a letra de ${dona[k]}`); dona[k] = id; }
+});

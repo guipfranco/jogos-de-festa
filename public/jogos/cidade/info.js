@@ -1,4 +1,4 @@
-export default { nome: 'Cidade Dorme', minutos: 30, tv: false, facil: false, melhor: [7, 14], resumo: 'De noite os assassinos escolhem. De dia a turma discute e vota.', min: 5, max: 16, vagas: cfg => ({ min: cfg.narra === 'sistema' ? 5 : 6 }), cor: '#2b3a67', grupo: true,
+export default { nome: 'Cidade Dorme', minutos: 30, tv: false, facil: false, melhor: [7, 14], resumo: 'De noite, os assassinos atacam. De dia, converse e vote em quem sai.', min: 5, max: 16, vagas: cfg => ({ min: cfg.narra === 'sistema' ? 5 : 6 }), cor: '#2a2f7a', capa: { cor: '#1a1e55', tinta: '#fff4d0', tam: 1.1 }, grupo: true,
   como: ['Cada um recebe um papel secreto: assassino, anjo, detetive ou cidadão. Os assassinos sabem quem são os outros assassinos.',
     'De noite, os assassinos escolhem uma vítima, o anjo protege uma pessoa e o detetive descobre se alguém é assassino. Na primeira noite ninguém morre.',
     'De dia, conversem em voz alta e votem em quem sai. Empate tem segunda votação, só entre os empatados. Se empatar de novo, ninguém sai.',

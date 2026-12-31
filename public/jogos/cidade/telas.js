@@ -117,7 +117,7 @@ let solta=false;document.addEventListener('click',()=>{if(document.body.dataset.
 const AGE={papel(v){L.papel=L.papel===onde(v)?null:onde(v);if(v.tela==='papeis')L.viu=true},todos(v){L.todos=L.todos===onde(v)?null:onde(v)},recado(v){L.recado=L.recado===onde(v)?null:onde(v)},sel(v,o){L.sel=o.id},
  mudo(){L.mudo=!L.mudo;try{localStorage.setItem('cidade-mudo',L.mudo?'1':'0')}catch{}if(L.mudo)S()?.cancel()}};
 function prepara(v,h){cx=[v,h];const k=onde(v);if(L.k===k)return;if(v.tela==='papeis')L.viu=false;L.k=k;L.sel=null}
-const envolve=f=>(v,h)=>{prepara(v,h);return`<div class="cidade ${v.d.passo??''}" id="cidade">${f(v,h)}</div>`};
+const envolve=f=>(v,h)=>{prepara(v,h);return`<div class="cidade ${v.d.passo??''}${v.tela==='fim'&&v.d.vence===0?' raiou':''}" id="cidade">${f(v,h)}</div>`};
 function liga(v,h,app){cx=[v,h];fala(v,h);const c=app.querySelector('#cidade');if(!c)return;
  c.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const[v,h]=cx,o=JSON.parse(b.dataset.l),k=b.dataset.l;AGE[o.f](v,o);
   c.innerHTML=T[v.tela](v,h);[...c.querySelectorAll('[data-l]')].find(x=>x.dataset.l===k)?.focus({preventScroll:true})}}

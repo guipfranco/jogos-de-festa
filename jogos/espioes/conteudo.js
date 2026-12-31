@@ -63,7 +63,7 @@ revista rima robô rocha roleta romance rosto roupa rubi ruína sabonete saco sa
 serpente serrote seringa silêncio símbolo sinal sofá solo sonho sopa sorriso sótão sucata suco susto tamanco tapa tartaruga teclado telefone
 telhado tempero terremoto tesoura testa teste texto tigela tijolo tomate torta tosse travessa triângulo trigo tromba trono truque tulipa
 tumba turbante turbina unicórnio uniforme universo urna urubu vacina valsa vampiro vassoura veia veneno vento verniz vespa vigia vilão vinil
-vírgula vírus vitamina vitória vitral vogal zero zumbi abismo acento ácido águia algodão alicate alvo armadilha armadura asfalto assalto
+vírgula vírus vitamina vitória vitral vogal zero zumbi abismo acento ácido águia algodão alicate alvo armadura asfalto assalto
 atleta átomo aula azulejo bainha baile bala balé banana banda barata batalha batida baú beco besouro bife bispo bode boxe bruxa bucha búfalo
 cacto cadeado caderno cálculo cálice camaleão camisa campainha canal canção canguru canhão canivete capacete cartola cassino castor
 cauda caverna cela celular cenoura cérebro chaminé charuto chiclete chumbo chupeta cinema cinza cisne clipe clube cobra cobre colônia
