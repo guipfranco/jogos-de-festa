@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<rect width="400" height="260" fill="#ff7a2f"/>
+<!-- raios do golpe, só à direita -->
+<g fill="#ff9d4a"><path d="M306 138 400 0h-44zM306 138 400 62v40zM306 138 400 150v44zM306 138 400 232v28h-22zM306 138 316 0h-34zM306 138 338 260h-40zM306 138 262 260h-30l0-6z"/></g>
+<!-- tinta escorrendo -->
+<path d="M196 0h204v26c-9 0-10 10-10 24a9 9 0 0 1-18 0c0-16-3-24-12-24s-11 4-11 10a7 7 0 0 1-14 0c0-7-6-12-18-12s-14 3-14 9a7 7 0 0 1-14 0c0-6-5-11-16-11s-12 12-12 34a10 10 0 0 1-20 0c0-24-2-36-12-36s-10 5-10 10a6 6 0 0 1-12 0c0-14-4-20-11-30z" fill="#1d1730"/>
+<g transform="matrix(.82 0 0 .82 74 46.800)"><!-- braços e luvas -->
+<g stroke="#1a1024" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M236 132c-18 2-26 14-22 34M376 122c16-6 22-20 16-36" fill="none" stroke="#1a1024" stroke-width="20"/><path d="M236 132c-18 2-26 14-22 34M376 122c16-6 22-20 16-36" fill="none" stroke="#fff6e0" stroke-width="9"/>
+<!-- camiseta -->
+<path d="M272 72 238 86c-9 4-13 9-15 17l-9 34 33 12 8-14v108c34 8 74 8 106 0V135l8 14 31-12-9-34c-2-8-6-13-15-17l-34-14c-5 13-18 19-35 19s-30-6-35-19z" fill="#fff6e0"/>
+<path d="M186 176c0-18 14-30 32-28 20 2 30 16 27 34-3 20-18 30-34 28-16-1-25-14-25-34z" fill="#c21f3a"/><path d="M212 208l22-8 6 18-22 9z" fill="#1f4fc4"/><path d="M200 166c-8 2-12 8-12 16" fill="none"/>
+<path d="M352 62c2-18 16-28 32-24 18 4 24 20 20 36-5 18-20 24-34 20-14-3-20-15-18-32z" fill="#c21f3a"/><path d="M366 92l22 6-6 18-20-6z" fill="#1f4fc4"/>
+</g>
+<path d="M198 172c2-8 8-13 16-13M364 56c3-7 9-10 16-9" fill="none" stroke="#ff8b9c" stroke-width="6" stroke-linecap="round"/>
+<path d="M264 76c7 15 22 24 43 24s36-9 43-24" fill="none" stroke="#1a1024" stroke-width="4"/>
+<!-- a cara estampada -->
+<ellipse cx="334" cy="140" rx="21" ry="20" fill="#8a5bd0"/>
+<g fill="none" stroke="#1a1024" stroke-width="7" stroke-linecap="round"><path d="M270 118l24 9M352 118l-26 8"/></g>
+<circle cx="283" cy="142" r="11" fill="#1a1024"/><circle cx="286" cy="138" r="3.500" fill="#fff6e0"/><path d="M322 142q12 8 24 0" fill="none" stroke="#1a1024" stroke-width="7" stroke-linecap="round"/>
+<path d="M270 172c22 10 52 10 76-2 0 30-16 44-38 44s-38-14-38-42z" fill="#1a1024"/><path d="M280 176c8 3 16 4 24 4v12c-9 0-17-2-22-5zM316 179c8 0 15-2 21-4l-2 11c-5 3-12 5-19 5z" fill="#fff6e0"/><path d="M290 206c6-8 28-9 36-1-5 6-11 9-18 9s-13-3-18-8z" fill="#ff7a2f"/>
+<!-- esparadrapo -->
+<g transform="rotate(-24 268 218)"><rect x="252" y="212" width="34" height="13" rx="4" fill="#e8b088" stroke="#1a1024" stroke-width="3"/><path d="M264 212v13M274 212v13" stroke="#1a1024" stroke-width="2"/></g>
+<!-- estrelas do golpe -->
+<g fill="#ffd95a" stroke="#1a1024" stroke-width="4" stroke-linejoin="round"><path d="m214 112 5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z" transform="translate(-6 -22)"/><path d="m384 176 5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z" transform="translate(-2 10)"/></g>
+</g></svg>

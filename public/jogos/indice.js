@@ -18,6 +18,9 @@ import finge from './finge/info.js';
 import racha from './racha/info.js';
 import quadro from './quadro/info.js';
 import cidade from './cidade/info.js';
-export const INFO = { impostor, duelo, umadica, lorota, termometro, espioes, crime, fileira, rabisco, sintonia, fogos, fios, topten, mind, fatos, camelo, finge, racha, quadro, cidade };
+import spaceteam from './spaceteam/info.js';
+import jobjob from './jobjob/info.js';
+import teeko from './teeko/info.js';
+export const INFO = { impostor, duelo, umadica, lorota, termometro, espioes, crime, fileira, rabisco, sintonia, fogos, fios, topten, mind, fatos, camelo, finge, racha, quadro, cidade, spaceteam, jobjob, teeko };
 // Os que aparecem na lista. Esqueleto (uma frase só em `como`) fica de fora até ficar pronto.
 export const LISTA = Object.entries(INFO).filter(([, i]) => i.como.length > 1);
