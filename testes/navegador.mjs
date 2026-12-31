@@ -20,7 +20,8 @@ export async function comSala(jogo, nomes, f, { largura = 390, altura = 780 } = 
     const p = []; p[0] = await abre(`${base}/?jogo=${jogo}`, largura, altura, nomes[0]); await p[0].fill('#nome', nomes[0]); await p[0].click('#cria button'); await p[0].waitForURL(/\/s\//);
     const sala = p[0].url(); for (const n of nomes.slice(1)) { const q = await abre(sala, largura, altura, n); await q.fill('#nome', n); await q.click('#entra button'); await q.waitForSelector('.gente'); p.push(q); }
     const telao = await abre(sala + '?telao', 1280, 720, 'telão'); const dir = path.join(import.meta.dirname, '..', 'fotos', jogo); await mkdir(dir, { recursive: true });
-    await f({ p, telao, base, sala, erros, dorme, foto: (q, nome) => q.screenshot({ path: path.join(dir, nome + '.png') }), toca: (q, texto) => q.getByRole('button', { name: texto }).first().click() });
+    await f({ p, telao, base, sala, erros, dorme, foto: (q, nome) => q.screenshot({ path: path.join(dir, nome + '.png') }), // Encerrar e Tirar perguntam antes: já responde que sim.
+      toca: async (q, texto) => { await q.getByRole('button', { name: texto }).first().click(); if (/^(Encerrar|Tirar)/.test(texto)) { const c = q.locator('#dlg[open] [data-certo]'); if (await c.count()) await c.click(); } } });
     if (erros.length) throw Error('Erros no navegador:\n' + erros.join('\n'));
   } finally { await b?.close().catch(() => {}); srv?.closeAllConnections(); srv?.close(); await rm(TRAVA, { force: true }); }
 }

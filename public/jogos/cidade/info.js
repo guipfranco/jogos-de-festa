@@ -1,1 +1,12 @@
-export default { nome: 'Cidade Dorme', resumo: 'De noite os assassinos escolhem. De dia a turma discute e vota.', min: 5, max: 16, cor: '#312e2b', como: ['Em construção.'], cfg: {} };
+export default { nome: 'Cidade Dorme', resumo: 'De noite os assassinos escolhem. De dia a turma discute e vota.', min: 5, max: 16, vagas: cfg => ({ min: cfg.narra === 'sistema' ? 5 : 6 }), cor: '#2b3a67', grupo: true,
+  como: ['Cada um recebe um papel secreto: assassino, anjo, detetive ou cidadão. Os assassinos sabem quem são os outros assassinos.',
+    'De noite, os assassinos escolhem uma vítima, o anjo protege uma pessoa e o detetive descobre se alguém é assassino. Na primeira noite ninguém morre.',
+    'De dia, conversem em voz alta e votem em quem sai. Empate tem segunda votação, só entre os empatados. Se empatar de novo, ninguém sai.',
+    'Quem saiu não fala nem dá sinal, mas vê quem é quem e dá palpite no bolão.',
+    'A cidade ganha se tirar todos os assassinos. Eles ganham quando forem metade de quem sobrou.'],
+  cfg: { narra: { rotulo: 'Quem narra', padrao: 'sistema', opcoes: [['sistema', 'O celular: todos jogam'], ['dono', 'Quem criou a sala'], ['outra', 'Outra pessoa']] },
+    voz: { rotulo: 'Voz, quando o celular narra', padrao: 'dono', opcoes: [['dono', 'No celular de quem criou a sala'], ['telao', 'No telão'], ['nao', 'Só texto']] },
+    conversa: { rotulo: 'Conversa por dia', padrao: 90, opcoes: [[90, '1 min 30'], [120, '2 min'], [180, '3 min'], [0, 'Sem limite']] },
+    revela: { rotulo: 'Papel de quem sai', padrao: true, opcoes: [[true, 'Aparece na hora'], [false, 'Só no fim']] },
+    assassinos: { rotulo: 'Assassinos', padrao: 'auto', opcoes: [['auto', 'Padrão'], [1, '1'], [2, '2'], [3, '3'], [4, '4']] },
+    pacotes: { rotulo: 'Histórias', varios: true, padrao: ['geral'], opcoes: [['geral', 'Geral'], ['reveillon', 'Réveillon e verão'], ['praia', 'Praia'], ['saopaulo', 'São Paulo'], ['minas', 'Minas Gerais']] } } };

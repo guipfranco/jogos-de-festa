@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { JOGOS } from '../jogos/indice.js'; import { sala } from './ajuda.js'; import { DE_TODOS, DO_HOST } from '../nucleo.js'; import { ORIGINAL } from '../public/jogos/originais.js';
+import { JOGOS } from '../jogos/indice.js'; import { sala } from './ajuda.js'; import { DE_TODOS, DO_HOST, entrar, novaSala } from '../nucleo.js'; import { ORIGINAL } from '../public/jogos/originais.js';
 for (const [id, J] of Object.entries(JOGOS)) test(id + ': ficha completa e "seguir" sempre chega ao fim', () => {
   for (const a of Object.keys(J.acoes)) assert.ok(!(a in DO_HOST) && !DE_TODOS.includes(a), `a ação "${a}" é da base; use outro nome`);
   assert.ok(ORIGINAL[id], 'falta o original em public/jogos/originais.js');
@@ -14,4 +14,16 @@ for (const [id, J] of Object.entries(JOGOS)) test(id + ': ficha completa e "segu
 test('tirar alguém com o jogo pausado não solta o relógio', () => {
   const x = sala('umadica', 5); x.faz(1, 'comecar'); x.faz(1, 'pausar'); assert.ok(x.S.resta);
   x.faz(1, 'tirar', { id: x.S.jog[2].id }); assert.equal(x.S.fimEm, null); assert.ok(x.S.resta); x.faz(1, 'retomar'); assert.ok(x.S.fimEm);
+});
+
+test('trocar de jogo guarda as opções de cada um e leva os pacotes ligados', () => {
+  const x = sala('topten', 4), vai = jogo => x.faz(1, 'escolher', { jogo }), [k, c] = Object.entries(JOGOS.topten.info.cfg).find(([, c]) => !c.varios), v = c.opcoes.map(o => o[0]).find(v => v !== c.padrao);
+  x.faz(1, 'cfg', { k, v }); x.faz(1, 'cfg', { k: 'pacotes', v: 'reveillon' }); const p = x.S.cfg.pacotes; assert.ok(p.includes('reveillon'));
+  vai('mind'); assert.equal(x.S.cfg.pacotes, undefined); vai('fatos'); assert.deepEqual(x.S.cfg.pacotes, p); x.faz(1, 'cfg', { k: 'pacotes', v: 'geral' }); vai('topten'); assert.equal(x.S.cfg[k], v); assert.deepEqual(x.S.cfg.pacotes, ['reveillon']);
+});
+test('nomes só de emoji: diferentes entram, igual não', () => {
+  const S = novaSala('ABCD', 'duelo'); entrar(S, 'a', '\u{1F42B}'); entrar(S, 'b', '\u{1F410}'); assert.throws(() => entrar(S, 'c', '\u{1F410}')); entrar(S, 'c', 'Zé'); assert.throws(() => entrar(S, 'd', 'ze'));
+});
+test('mínimo que muda com as opções vale ao começar', () => {
+  const x = sala('cidade', 5, { narra: 'dono' }); assert.throws(() => x.faz(1, 'comecar'), /pelo menos 6/); x.S.cfg.narra = 'sistema'; x.faz(1, 'comecar'); assert.notEqual(x.S.tela, 'lobby');
 });

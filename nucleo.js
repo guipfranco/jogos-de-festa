@@ -8,6 +8,8 @@ export const mix = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { c
 // Compara respostas sem ligar para acento, maiúscula, pontuação e espaço.
 export const normal = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 
+// Nome só de emoji ou de outro alfabeto fica vazio em normal(): aí vale o texto como veio.
+const mesmoNome = (a, b) => (normal(a) || a) === (normal(b) || b);
 const jogo = S => JOGOS[S.jogo];
 const padroes = id => Object.fromEntries(Object.entries(JOGOS[id].info.cfg ?? {}).map(([k, c]) => [k, structuredClone(c.padrao)]));
 export const ativos = S => S.jog.filter(j => !j.fora);
@@ -46,7 +48,7 @@ export function novaSala(cod, id, teste = false) {
 export const conhece = (S, dev) => S.jog.some(j => j.dev === dev);
 export function entrar(S, dev, nome) {
   nome = texto(nome, 16); exige(nome, 'Escreva um nome.'); exige(S.jog.length < 20, 'A sala está cheia.');
-  exige(!S.jog.some(j => normal(j.nome) === normal(nome)), 'Já tem alguém com esse nome. Use outro.');
+  exige(!S.jog.some(j => mesmoNome(j.nome, nome)), 'Já tem alguém com esse nome. Use outro.');
   S.host ??= dev;
   let cor = 0; while (S.jog.some(j => j.cor === cor)) cor++;
   // Quem chega no meio assiste e entra na próxima partida.
@@ -84,13 +86,17 @@ export function relogio(S, agora) {
 }
 export const DE_TODOS = Object.keys(LIVRES).concat('virarHost');
 export const DO_HOST = {
-  escolher(S, m) { exige(!noJogo(S), 'Acabe a partida antes de trocar de jogo.'); exige(Object.hasOwn(JOGOS, m.jogo), 'Jogo desconhecido.'); paraLobby(S); S.jogo = m.jogo; S.cfg = padroes(m.jogo); },
+  escolher(S, m) { exige(!noJogo(S), 'Acabe a partida antes de trocar de jogo.'); exige(Object.hasOwn(JOGOS, m.jogo), 'Jogo desconhecido.'); paraLobby(S);
+    // As opções de cada jogo ficam guardadas na sala, e os pacotes de palavras seguem de um jogo para o outro.
+    (S.cfgs ??= {})[S.jogo] = S.cfg; if (S.cfg.pacotes) S.pacotes = S.cfg.pacotes;
+    S.jogo = m.jogo; S.cfg = { ...padroes(m.jogo), ...S.cfgs[m.jogo] };
+    const tem = jogo(S).info.cfg?.pacotes?.opcoes.map(o => o[0]).filter(p => S.pacotes?.includes(p)); if (tem?.length) S.cfg.pacotes = tem; },
   cfg(S, m) { exige(S.tela === 'lobby', 'O jogo já começou.'); const c = jogo(S).info.cfg ?? {}; exige(Object.hasOwn(c, m.k) && c[m.k].opcoes.some(o => o[0] === m.v), 'Opção inválida.');
     if (!c[m.k].varios) { S.cfg[m.k] = m.v; return; }
     // Várias ao mesmo tempo: o toque liga ou desliga, e sobra sempre ao menos uma. Fica na ordem das opções.
     const tem = S.cfg[m.k] ?? c[m.k].padrao, nova = c[m.k].opcoes.map(o => o[0]).filter(v => (v === m.v) !== tem.includes(v)); exige(nova.length, 'Deixe pelo menos um ligado.'); S.cfg[m.k] = nova; },
   comecar(S, m, agora) {
-    exige(!noJogo(S), 'O jogo já começou.'); const i = jogo(S).info;
+    exige(!noJogo(S), 'O jogo já começou.'); const i = { ...jogo(S).info, ...jogo(S).info.vagas?.(S.cfg) };
     exige(S.jog.length >= i.min, `Este jogo precisa de pelo menos ${i.min} pessoas.`); exige(S.jog.length <= i.max, `Este jogo vai até ${i.max} pessoas.`);
     paraLobby(S); jogo(S).comeca(S, agora); exige(S.tela !== 'lobby', 'O jogo não abriu.');
     S.partida = { id: crypto.randomUUID(), jogo: S.jogo, quem: S.jog.map(j => j.id), inicio: agora, tela: S.tela, cfg: structuredClone(S.cfg) };
