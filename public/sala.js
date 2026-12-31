@@ -6,7 +6,8 @@ let naPausa={},token=ler(chave),V=null,ws=null,dif=0,melhor=1e9,telao=sessionSto
 function ler(k){try{return localStorage.getItem(k)}catch{return null}}
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),agora=()=>performance.now()+dif;
 export function aviso(t){$('aviso').textContent=t;clearTimeout(avisoT);avisoT=setTimeout(()=>$('aviso').textContent='',4000)}
-async function api(cam,corpo){let r;try{r=await fetch('/api/salas/'+cod+cam,corpo?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)}:{})}catch{throw Error('Sem conexão. Confira a internet.')}const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.erro||'Não deu certo. Tente de novo.'),{st:r.status,cod:j.cod});return j}
+// Rede muda não devolve erro: sem resposta em 8 s, conta como sem conexão.
+async function api(cam,corpo){let r;const signal=AbortSignal.timeout?.(8000);try{r=await fetch('/api/salas/'+cod+cam,corpo?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),signal}:{signal})}catch{throw Error('Sem conexão. Confira a internet.')}const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(Error(j.erro||'Não deu certo. Tente de novo.'),{st:r.status,cod:j.cod});return j}
 const indo=new Set();
 async function manda(a,x={}){const k=a+JSON.stringify(x);if(indo.has(k))return false;indo.add(k);try{await api('/acao',{token,a,tela:V?.tela,...x});return true}catch(e){if(e.cod!=='passou')aviso(e.message);return false}finally{confirma();setTimeout(()=>indo.delete(k),250)}}
 // O que as telas dos jogos usam.
@@ -65,14 +66,14 @@ function desenha(){
   if(V&&T&&V.tela!=='lobby'&&!V.resta)T.liga?.(V,h,app,tela!==antes)}
  antes=tela;tique()}
 let rel;function tique(){clearTimeout(rel);const t=$('tempo');if(!t||!V)return;const s=Math.max(0,Math.ceil((V.resta??V.fimEm-agora())/1000));t.textContent=s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s;if(!V.resta)rel=setTimeout(tique,200)}
-function liga(){clearTimeout(volta);const w=ws=new WebSocket(`${location.origin.replace('http','ws')}/api/salas/${cod}/ws${token&&!telao?'?token='+token:''}`);vivo=Date.now();melhor=1e9;
- const p=setInterval(()=>{if(Date.now()-vivo>35000)w.close();else if(w.readyState===1)w.send('ping')},15000);
+function liga(){clearTimeout(volta);const velha=ws,w=ws=new WebSocket(`${location.origin.replace('http','ws')}/api/salas/${cod}/ws${token&&!telao?'?token='+token:''}`);vivo=Date.now();melhor=1e9;velha?.close();
+ const p=setInterval(()=>{if(ws!==w)clearInterval(p);else if(Date.now()-vivo>35000)liga();else if(w.readyState===1)w.send('ping')},15000);
  w.onopen=()=>{for(let i=0;i<5;i++)setTimeout(()=>w.readyState===1&&w.send('h'+Math.round(performance.now())),i*150)};
  w.onmessage=e=>{vivo=Date.now();if(ws!==w||e.data==='pong')return;if(e.data[0]==='h'){const[a,b]=e.data.slice(1).split(',').map(Number),n=performance.now(),m=(n-a)/2;if(m<melhor){melhor=m;dif=b+m-n}return}
   V=JSON.parse(e.data);if(V.eu!=null)try{localStorage.setItem('ultima-sala',cod)}catch{}if(melhor===1e9)dif=V.agora-performance.now();if(token&&!telao&&V.eu==null){token=null;try{localStorage.removeItem(chave)}catch{}aviso('Você saiu da sala.')}desenha();acorda()};
- w.onclose=()=>{clearInterval(p);if(ws!==w)return;api('').then(()=>volta=setTimeout(liga,1000),e=>{if(e.st===404)app.innerHTML=`<h1>${esc(e.message)}</h1><a class="bt" href="/">Início</a>`;else{aviso('Sem conexão. Tentando voltar.');volta=setTimeout(liga,2500)}})}}
+ w.onclose=()=>{clearInterval(p);if(ws!==w)return;api('').then(()=>{if(ws===w)volta=setTimeout(liga,1000)},e=>{if(ws!==w)return;if(e.st===404)app.innerHTML=`<h1>${esc(e.message)}</h1><a class="bt" href="/">Início</a>`;else{aviso('Sem conexão. Tentando voltar.');volta=setTimeout(liga,2500)}})}}
 // A conexão pode morrer calada e ainda se dizer aberta. Depois de um toque ou de acender a tela, pergunta; sem resposta em 3 s, abre outra.
-function confirma(){if(!ws||ws.readyState===0)return;if(ws.readyState>1)return liga();if(duvida)return;const w=ws,t=Date.now();try{w.send('ping')}catch{}duvida=setTimeout(()=>{duvida=0;if(ws===w&&vivo<t){liga();w.close()}},3000)}
+function confirma(){if(!ws||ws.readyState===0)return;if(ws.readyState>1)return liga();if(duvida)return;const w=ws,t=Date.now();try{w.send('ping')}catch{}duvida=setTimeout(()=>{duvida=0;if(ws===w&&vivo<t)liga()},3000)}
 async function acorda(){try{if(!acordado||acordado.released)acordado=await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){acorda();confirma()}});
 function abre(x){dlg.innerHTML=`<div class="pilha">${x}<button data-loc="fecha">Fechar</button></div>`;dlg.style.setProperty('--j',INFO[V.jogo].cor);dlg.showModal()}

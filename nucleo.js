@@ -5,6 +5,11 @@ export class Recusa extends Error { constructor(msg, cod) { super(msg); this.cod
 export const exige = (ok, msg) => { if (!ok) throw new Recusa(msg); };
 export const texto = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 export const mix = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+// Lê o corpo de um pedido. Sem "toString" e "valueOf" vindos de fora, que quebrariam String() e Number() nas regras.
+export function leCorpo(t) {
+  let m; try { m = JSON.parse(t, (k, v) => k === 'toString' || k === 'valueOf' ? undefined : v); } catch {}
+  exige(m && typeof m === 'object', 'Mensagem inválida.'); return m;
+}
 // Compara respostas sem ligar para acento, maiúscula, pontuação e espaço.
 export const normal = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 

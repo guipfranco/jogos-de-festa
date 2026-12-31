@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { Recusa, agir, confere, conhece, entrar, novaSala, relogio, visao } from './nucleo.js';
+import { Recusa, agir, confere, conhece, entrar, leCorpo, novaSala, relogio, visao } from './nucleo.js';
 
 const VIDA = 6 * 3600e3, QUEDA = 3000, SEM_SINAL = 50e3, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ';
 const json = (st, o) => Response.json(o, { status: st, headers: { 'Cache-Control': 'no-store' } });
@@ -7,9 +7,7 @@ const NAO_EXISTE = 'Essa sala não existe ou já acabou.';
 async function corpo(req) {
   if (+req.headers.get('Content-Length') > 8000) throw new Recusa('Mensagem grande demais.');
   const t = await req.text(); if (t.length > 8000) throw new Recusa('Mensagem grande demais.');
-  let m; try { m = JSON.parse(t); } catch {}
-  if (!m || typeof m !== 'object') throw new Recusa('Mensagem inválida.');
-  return m;
+  return leCorpo(t);
 }
 async function responde(f) {
   try { return await f(); } catch (e) {
@@ -23,9 +21,10 @@ export default {
     const url = new URL(req.url);
     if (/^\/s\/[a-z]{4}$/i.test(url.pathname)) return env.ASSETS.fetch(new Request(new URL('/sala', url)));
     if (req.method === 'POST' && url.pathname === '/api/salas') {
+      // Nome vazio ou jogo errado é recusado antes, para não gastar o limite do Wi-Fi inteiro.
+      const m = await corpo(req); entrar(novaSala('', m.jogo), '', m.nome);
       const { success } = await env.CRIAR.limit({ key: req.headers.get('CF-Connecting-IP') || 'local' });
       if (!success) throw new Recusa('Muitas salas criadas agora. Tente daqui a um minuto.');
-      const m = await corpo(req);
       for (let i = 0; i < 6; i++) {
         const cod = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => LETRAS[n % LETRAS.length]).join('');
         let r; try { r = await env.SALA.getByName(cod).criar(cod, m.jogo, m.nome, m.teste === true); } catch (e) { console.warn('criar falhou, tentando outro código:', e.message); continue; }
@@ -55,14 +54,13 @@ export class Sala extends DurableObject {
       this.gravado = this.S && JSON.stringify(this.S); this.alarme = await ctx.storage.getAlarm();
     });
   }
+  // As conexões abertas: de quem é cada uma e quando deu o último sinal de vida.
+  abertas() {
+    return this.ctx.getWebSockets().filter(ws => ws.readyState === WebSocket.OPEN).map(ws => { const a = ws.deserializeAttachment(); return { ws, dev: a.dev, sinal: Math.max(a.em, this.ctx.getWebSocketAutoResponseTimestamp(ws)?.getTime() ?? 0) }; });
+  }
   // Aparelhos com sinal de vida recente. `menos` é a conexão que está fechando.
   vivos(menos) {
-    const agora = Date.now(), l = new Set();
-    for (const ws of this.ctx.getWebSockets()) {
-      if (ws === menos || ws.readyState !== WebSocket.OPEN) continue;
-      const a = ws.deserializeAttachment(), sinal = Math.max(a.em, this.ctx.getWebSocketAutoResponseTimestamp(ws)?.getTime() ?? 0);
-      if (a.dev && agora - sinal < SEM_SINAL) l.add(a.dev);
-    }
+    const agora = Date.now(), l = new Set(this.abertas().filter(c => c.ws !== menos && c.dev && agora - c.sinal < SEM_SINAL).map(c => c.dev));
     return d => l.has(d);
   }
   // Cada linha gravada conta na cota diária: só grava o que mudou.
@@ -76,6 +74,8 @@ export class Sala extends DurableObject {
     const l = [this.visto + VIDA];
     if (this.S.fimEm) l.push(this.S.fimEm);
     if (this.queda) l.push(this.queda);
+    // Quem some sem fechar a conexão não avisa: volta a conferir quando o primeiro sinal vencer.
+    const agora = Date.now(); for (const c of this.abertas()) if (c.dev && agora - c.sinal < SEM_SINAL) l.push(c.sinal + SEM_SINAL);
     const quando = Math.min(...l);
     if (this.alarme === null || quando < this.alarme) { this.alarme = quando; await this.ctx.storage.setAlarm(quando); }
   }
@@ -117,11 +117,15 @@ export class Sala extends DurableObject {
       if (!oque) return json(200, { cod: this.S.cod });
       if (oque === 'ws') {
         if (req.headers.get('Upgrade') !== 'websocket') return json(426, { erro: 'Conexão inválida.' });
-        if (this.ctx.getWebSockets().length >= 80) throw new Recusa('A sala está cheia.');
-        const token = url.searchParams.get('token'), [cliente, ws] = Object.values(new WebSocketPair());
+        const t = url.searchParams.get('token'), dev = conhece(this.S, t) ? t : null, agora = Date.now(); let l = this.abertas();
+        // Conexão morta que ainda se diz aberta: sai a do mesmo aparelho e, se a sala encheu, a de qualquer um. O celular dá sinal a cada 15 s.
+        const morta = c => agora - c.sinal > (dev && c.dev === dev ? 20e3 : l.length >= 80 ? SEM_SINAL : Infinity), fora = l.filter(morta);
+        for (const c of fora) try { c.ws.close(1000); } catch {}
+        l = l.filter(c => !fora.includes(c)); if (l.length >= 80) throw new Recusa('A sala está cheia.');
+        const [cliente, ws] = Object.values(new WebSocketPair());
         this.ctx.acceptWebSocket(ws);
-        ws.serializeAttachment({ dev: conhece(this.S, token) ? token : null, em: Date.now() });
-        this.avisa();
+        ws.serializeAttachment({ dev, em: agora });
+        this.avisa(); await this.agenda();
         return new Response(null, { status: 101, webSocket: cliente });
       }
       if (req.method !== 'POST') return json(405, { erro: 'Método não aceito.' });
