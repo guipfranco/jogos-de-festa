@@ -12,5 +12,9 @@ export const ORIGINAL={
  sintonia:['Dito! (JinxO)','de Martin Ang'],
  fogos:['Hanabi','de Antoine Bauza'],
  fios:['Bomb Busters','de Hisashi Hayashi'],
+ topten:['Top Ten','de Aurélien Picolet'],
+ mind:['The Mind','de Wolfgang Warsch'],
+ fatos:['Fun Facts','de Kasper Lapp'],
+ camelo:['Camel Up','de Steffen Bogen'],
 };
 export const inspirado=id=>ORIGINAL[id]?`Inspirado em ${ORIGINAL[id][0]}${ORIGINAL[id][1]?', '+ORIGINAL[id][1]:''}`:'';
