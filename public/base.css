@@ -14,6 +14,7 @@ form,.pe,.pilha{display:grid;gap:10px;margin:0}.pe{margin-top:auto;padding-top:8
 .gente{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.gente li{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--p) 14%,#fff);border:2px solid var(--p)}.gente .falta{background:none;border-style:dashed;color:var(--cinza)}.gente button{border:0;background:none;min-height:44px;min-width:44px;margin:-6px -10px -6px 0;padding:0;color:inherit}
 .rank{list-style:none;margin:0;padding:0}.rank li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha);font-size:20px}.rank b{font-variant-numeric:tabular-nums}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.seg button{min-height:48px;padding:6px;font-size:16px}
+.fichas{display:flex;flex-wrap:wrap;gap:8px}.fichas button{min-height:46px;padding:6px 14px;font-size:16px;border-radius:99px}
 .qr{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}.qr svg{width:100%;height:auto;background:#fff}.cod{font-size:44px;font-weight:800;letter-spacing:.06em;color:var(--j)}
 .cartao{border:2px solid var(--j);border-radius:14px;background:#fff;padding:20px;display:grid;gap:8px}
 .jogos{display:grid;gap:12px}.jogos button{justify-items:start;text-align:left;padding:14px 16px}.jogos span{font-weight:400;color:var(--tinta);font-size:16px}

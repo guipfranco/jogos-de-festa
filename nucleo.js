@@ -9,7 +9,7 @@ export const mix = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { c
 export const normal = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 
 const jogo = S => JOGOS[S.jogo];
-const padroes = id => Object.fromEntries(Object.entries(JOGOS[id].info.cfg ?? {}).map(([k, c]) => [k, c.padrao]));
+const padroes = id => Object.fromEntries(Object.entries(JOGOS[id].info.cfg ?? {}).map(([k, c]) => [k, structuredClone(c.padrao)]));
 export const ativos = S => S.jog.filter(j => !j.fora);
 export const pessoa = (S, id) => S.jog.find(j => j.id === id);
 export const prazo = (S, agora, seg) => { S.fimEm = seg ? agora + seg * 1000 : null; };
@@ -43,7 +43,10 @@ export function relogio(S, agora) {
 }
 export const DO_HOST = {
   escolher(S, m) { exige(!noJogo(S), 'Acabe a partida antes de trocar de jogo.'); exige(Object.hasOwn(JOGOS, m.jogo), 'Jogo desconhecido.'); paraLobby(S); S.jogo = m.jogo; S.cfg = padroes(m.jogo); },
-  cfg(S, m) { exige(S.tela === 'lobby', 'O jogo já começou.'); const c = jogo(S).info.cfg ?? {}; exige(Object.hasOwn(c, m.k) && c[m.k].opcoes.some(o => o[0] === m.v), 'Opção inválida.'); S.cfg[m.k] = m.v; },
+  cfg(S, m) { exige(S.tela === 'lobby', 'O jogo já começou.'); const c = jogo(S).info.cfg ?? {}; exige(Object.hasOwn(c, m.k) && c[m.k].opcoes.some(o => o[0] === m.v), 'Opção inválida.');
+    if (!c[m.k].varios) { S.cfg[m.k] = m.v; return; }
+    // Várias ao mesmo tempo: o toque liga ou desliga, e sobra sempre ao menos uma. Fica na ordem das opções.
+    const tem = S.cfg[m.k], nova = c[m.k].opcoes.map(o => o[0]).filter(v => (v === m.v) !== tem.includes(v)); exige(nova.length, 'Deixe pelo menos um ligado.'); S.cfg[m.k] = nova; },
   comecar(S, m, agora) {
     exige(!noJogo(S), 'O jogo já começou.'); const i = jogo(S).info;
     exige(S.jog.length >= i.min, `Este jogo precisa de pelo menos ${i.min} pessoas.`); exige(S.jog.length <= i.max, `Este jogo vai até ${i.max} pessoas.`);
