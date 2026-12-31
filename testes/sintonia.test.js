@@ -17,7 +17,8 @@ test('categorias: ao menos 200, sem repetir, curtas', () => {
 });
 test('iguais: acento, plural por palavra, artigo e preposição', () => {
   for (const [a, b] of [['Pão', 'pães'], ['a chave', 'Chaves'], ['guarda-chuva', 'Guarda chuvas'], ['guardachuva', 'guarda-chuva'], ['roupa suja', 'roupas sujas'], ['bolo de chocolate', 'Bolo chocolate'], ['papel', 'papéis'], ['A', 'a'], ['funil', 'funis'], ['fóssil', 'fosseis']]) { assert.ok(P.iguais(a, b), a + ' ' + b); assert.ok(P.iguais(b, a)); }
-  for (const [a, b] of [['TV', 'televisão'], ['queijo', 'cheddar'], ['mãe', 'mão'], ['mães', 'mão'], ['', ''], ['bolo', 'bolo de milho']]) assert.ok(!P.iguais(a, b), a + ' ' + b);
+  for (const [a, b] of [['TV', 'televisão'], ['queijo', 'cheddar'], ['mãe', 'mão'], ['mães', 'mão'], ['', ''], ['bolo', 'bolo de milho'], ['Avó', 'Avô'], ['minha vó', 'meu vô'], ['vovós', 'vovôs'], ['coco', 'cocô'], ['país', 'pai'], ['mal', 'mais']]) { assert.ok(!P.iguais(a, b), a + ' ' + b); assert.ok(!P.iguais(b, a), b + ' ' + a); }
+  for (const [a, b] of [['Avó', 'avós'], ['avo', 'avô'], ['país', 'países'], ['pai', 'pais'], ['cocô', 'COCÔ!']]) assert.ok(P.iguais(a, b) && P.iguais(b, a), a + ' ' + b);
   for (const t of ['Ação!', ' X 9 ', 'Ñandú']) assert.equal(P.normal(t), normal(t));
 });
 test('pontos: 1 com várias pessoas, 3 na dupla, 0 sozinho, 3 por linha', () => {

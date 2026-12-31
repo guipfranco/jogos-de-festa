@@ -1,6 +1,6 @@
 import info from '../../public/jogos/sintonia/info.js';
 import { exige, texto, mix, ativos, prazo, sorteia } from '../../nucleo.js';
-import { LINHAS, MAX, iguais, normal } from '../../public/jogos/sintonia/palavras.js';
+import { LINHAS, MAX, grafia, iguais, normal } from '../../public/jogos/sintonia/palavras.js';
 import CATEGORIAS from './conteudo.js';
 
 const ESCOLHER = 20, PLACAR = 45, LINHA = 3;
@@ -78,7 +78,7 @@ function fecha(S, agora) {
   if (d.n < 3) return abre(S, agora);
   S.tela = 'placar'; prazo(S, agora, PLACAR);
 }
-const separavel = g => new Set(g.itens.map(x => normal(x.t))).size > 1;
+const separavel = g => new Set(g.itens.map(x => grafia(x.t))).size > 1;
 
 export default {
   info,
@@ -106,7 +106,7 @@ export default {
     },
     separar(S, j, m) {
       na(S, 'conferir'); const r = S.d.r, i = r.grupos.findIndex(g => g.g === m.x); if (m.id !== r.id || i < 0 || !separavel(r.grupos[i])) return;
-      let k = Math.max(...r.grupos.map(g => g.g)); const por = Object.values(Object.groupBy(r.grupos[i].itens, x => 'n' + normal(x.t)));
+      let k = Math.max(...r.grupos.map(g => g.g)); const por = Object.values(Object.groupBy(r.grupos[i].itens, x => 'n' + grafia(x.t)));
       r.grupos.splice(i, 1, ...por.map(itens => ({ g: ++k, itens }))); conta(S);
     },
     proxima(S, j, m, agora) { exige(['conferir', 'placar'].includes(S.tela) && m.id === S.d.r.id, 'O jogo já seguiu.'); S.tela === 'conferir' ? fecha(S, agora) : abre(S, agora); },
@@ -132,7 +132,7 @@ export default {
       if (j) { v.rasc = r.rasc[j.id] ?? []; v.fui = r.foi.includes(j.id); if (!v.fui) v.vez = j.id; }
     }
     // Cada grafia uma vez, a mais usada primeiro.
-    const lado = g => ({ g: g.g, textos: Object.values(Object.groupBy(g.itens, x => 'n' + normal(x.t))).sort((a, b) => b.length - a.length || a[0].t.length - b[0].t.length).map(l => l[0].t), quem: gente(g) });
+    const lado = g => ({ g: g.g, textos: Object.values(Object.groupBy(g.itens, x => 'n' + grafia(x.t))).sort((a, b) => b.length - a.length || a[0].t.length - b[0].t.length).map(l => l[0].t), quem: gente(g) });
     // Só o que já foi revelado: quem abre as ferramentas do navegador não se adianta.
     if (S.tela === 'mostrar') Object.assign(v, { passo: r.passo, de: r.passos.length, gs: noPasso(r).map(lado) });
     if (S.tela === 'conferir') v.gs = r.grupos.map(g => ({ ...lado(g), separa: separavel(g) }));

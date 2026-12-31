@@ -52,6 +52,9 @@ const dono = (v, h) => !h.telao && !h.assiste && v.eu === v.d.vez, joga = (v, h)
 // Estado do ponteiro neste celular. Vive fora da tela, que a base refaz quando quer.
 let L = {}, V, H;
 const espera = ms => new Promise(r => setTimeout(r, ms)), junto = () => V.d.modo === 'juntos';
+// Cada um por si, a posição vai quando o dedo solta. Perto do fim do tempo ela vai mesmo com o dedo na tela: vale o que a pessoa está vendo.
+const acabando = () => V.fimEm && V.fimEm - H.agora() < 1500, jaVai = () => junto() || acabando();
+let alarme; function vigia() { clearTimeout(alarme); if (V.fimEm && !junto()) alarme = setTimeout(() => { if (V.tela === 'palpite' && !L.travando) manda(); }, Math.max(0, V.fimEm - H.agora() - 1400)); }
 function acerta() {
   if (V?.tela !== 'palpite') return;
   const d = V.d, svg = document.querySelector('.termo'); if (!svg) return;
@@ -74,7 +77,7 @@ async function manda() {
   l.envia = true; l.sujo = false; const [ok] = await Promise.all([H.manda('mover', { p: Math.round(l.p * 2) / 2, n: ++l.n }), espera(150)]);
   if (!ok && (l.falhas = (l.falhas ?? 0) + 1) < 4) { l.sujo = true; await espera(600); } else { if (!ok) l.n = 0; l.falhas = 0; }
   l.envia = false; if (l !== L || V.tela !== 'palpite') return;
-  if (l.sujo) { if (junto() || !l.dedo) manda(); } else acerta();
+  if (l.sujo) { if (jaVai() || !l.dedo) manda(); } else acerta();
 }
 async function trava() {
   const l = L; if (l.travando) return; l.travando = true; mostra();
@@ -87,7 +90,7 @@ let ligado;
 function ligaDedo() {
   if (ligado) return; ligado = true;
   // Na janela, para o arraste continuar mesmo se a tela for refeita debaixo do dedo.
-  addEventListener('pointermove', e => { if (L.dedo?.id !== e.pointerId) return; const svg = document.querySelector('.termo.mexe'); if (svg) poe(P(noSvg(svg, e) - L.dedo.dif), junto()); });
+  addEventListener('pointermove', e => { if (L.dedo?.id !== e.pointerId) return; const svg = document.querySelector('.termo.mexe'); if (svg) poe(P(noSvg(svg, e) - L.dedo.dif), jaVai()); });
   const solta = e => { if (L.dedo?.id !== e.pointerId) return; L.dedo = null; mostra(); L.sujo = true; manda(); };
   addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
 }
@@ -102,7 +105,7 @@ export default {
   palpite(v, h) {
     V = v; H = h; const d = v.d, g = d.modo === 'juntos';
     // A base só chama liga() quando o HTML muda. As posições ficam fora do HTML e entram aqui, para não refazer botão e ponteiro a cada movimento.
-    queueMicrotask(acerta);
+    queueMicrotask(acerta); vigia();
     if (L.dedo && L.k === d.k && L.html) return L.html;
     const mexe = joga(v, h) && !d.ok.includes(v.eu), meu = dono(v, h);
     const o = { nivel: g || joga(v, h), mexe, alvo: meu ? d.alvo : undefined };
@@ -139,7 +142,7 @@ export default {
     svg.addEventListener('pointerdown', e => {
       if (e.button || L.dedo && L.dedo.svg.isConnected) return;
       e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch {}
-      const y = noSvg(svg, e), dif = y - Y(L.p); L.dedo = { id: e.pointerId, svg, dif: Math.abs(dif) < 30 ? dif : 0 }; poe(P(y - L.dedo.dif), junto());
+      const y = noSvg(svg, e), dif = y - Y(L.p); L.dedo = { id: e.pointerId, svg, dif: Math.abs(dif) < 30 ? dif : 0 }; poe(P(y - L.dedo.dif), jaVai());
     });
     let t; app.querySelector('.tecla').addEventListener('input', e => { poe(+e.target.value, junto()); if (!junto()) { clearTimeout(t); t = setTimeout(() => { if (!L.travando) manda(); }, 300); } });
     const em = (id, f) => document.getElementById(id)?.addEventListener('click', f);
