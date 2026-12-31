@@ -16,5 +16,9 @@ export const ORIGINAL={
  mind:['The Mind','de Wolfgang Warsch'],
  fatos:['Fun Facts','de Kasper Lapp'],
  camelo:['Camel Up','de Steffen Bogen'],
+ finge:["Fakin' It",'da Jackbox Games'],
+ racha:["Split the Room",'da Jackbox Games'],
+ quadro:["Drawful",'da Jackbox Games'],
+ cidade:["Máfia e Lobisomem",'de Dmitry Davidoff'],
 };
 export const inspirado=id=>ORIGINAL[id]?`Inspirado em ${ORIGINAL[id][0]}${ORIGINAL[id][1]?', '+ORIGINAL[id][1]:''}`:'';
