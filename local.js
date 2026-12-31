@@ -5,7 +5,7 @@ import { Recusa, agir, conhece, entrar, novaSala, relogio, visao } from './nucle
 const RAIZ = path.join(import.meta.dirname, 'public'), TIPO = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg' };
 const salas = new Map(), wss = new WebSocketServer({ noServer: true, maxPayload: 1000 });
 const avisa = s => { const vivos = new Set([...s.ws].map(w => w.dev)); for (const w of s.ws) w.send(JSON.stringify(visao(s.S, w.dev, Date.now(), d => vivos.has(d)))); };
-function depois(s) { clearTimeout(s.t); avisa(s); if (s.S.fimEm) s.t = setTimeout(() => { try { relogio(s.S, Date.now()); } catch (e) { console.error(e); } depois(s); }, Math.max(0, s.S.fimEm - Date.now()) + 5); }
+function depois(s) { clearTimeout(s.t); avisa(s); if (s.S.fimEm) s.t = setTimeout(() => { try { relogio(s.S, Date.now()); } catch (e) { console.error(e); } depois(s); }, Math.max(0, s.S.fimEm - Date.now()) + 5); s.t?.unref?.(); }
 export function servidor(porta) {
   const srv = http.createServer(async (req, res) => {
     const u = new URL(req.url, 'http://x'), json = (st, o) => { res.writeHead(st, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
