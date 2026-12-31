@@ -45,7 +45,7 @@ await comSala('fileira', ['Ana', 'Beto', 'Maria Fernanda S'], async ({ p, telao,
     const T = (await import('/jogos/fileira/telas.js')).default, C = (...v) => v.map((a, i) => [a, a % 10 + 1]), nomes = ['Ana', 'Guilhermina Alves', 'Zé', 'Maria', 'Beto'], app = document.getElementById('app');
     const v = { cod: 'X', tela: 'vez', eu: 2, d: { rodada: 2, total: 5, k: dados.k ?? 9, comeca: 1, dupla: false, quem: nomes.map((_, i) => ({ id: i + 1, n: [9, 20, 7, 12, 3][i], fichas: [12, 3, 0, 4, 1][i], dobra: i !== 2, pega: 0 })), mesa: C(3, 4, 5, 6, 7, 8), dono: 1, vez: 2, deve: false, ult: { tipo: 'baixou', id: 1, que: '6 em sequência', venceu: 5 }, mao: C(3, 9, 10, 1, 1, 6, 2, 8, 8, 4, 5, 7, 7, 7, 2, 10, 3, 1, 6, 6), ...dados }, jog: [] };
     const h = { esc: String, telao: false, assiste: false, nome: i => nomes[i - 1], cor: i => ['#c62828', '#1565c0', '#2e7d32', '#8e24aa', '#b85c00'][i - 1], plural: (n, a, b) => n + ' ' + (n === 1 ? a : b), manda() {} };
-    app.innerHTML = '<div class="topo"><span>Fileira · ABCD</span><span id="tempo">45</span><button class="link">Menu</button></div>' + T.vez(v, h); T.liga(v, h);
+    app.innerHTML = '<div class="topo"><span>Scout · ABCD</span><span id="tempo">45</span><button class="link">Menu</button></div>' + T.vez(v, h); T.liga(v, h);
   }, dados); await dorme(80); await foto(p[2], nome); await cabe(p[2], nome); };
   await longa(360, 640, '16-mao-comprida'); await longa(780, 360, '17-deitado'); await longa(640, 360, '17b-deitado-12', { k: 10, mesa: [[5, 1], [5, 2], [5, 3]], mao: [[3, 9], [9, 1], [10, 2], [1, 3], [1, 4], [6, 1], [6, 2], [6, 3], [8, 9], [4, 9], [5, 9], [7, 8]] });
   await carta(p[2], 5).click(); await carta(p[2], 7).click(); await foto(p[2], '17c-deitado-serve'); await p[2].locator('[data-fl=pega]').first().click(); await foto(p[2], '17d-deitado-pega'); await cabe(p[2], 'deitado pega'); await p[2].setViewportSize({ width: 390, height: 780 }); await p[2].reload(); await dorme(300);
@@ -59,5 +59,8 @@ await comSala('fileira', ['Ana', 'Beto', 'Maria Fernanda S'], async ({ p, telao,
   await toca(p[0], 'Menu'); await foto(p[0], '25-menu'); await toca(p[0], 'Tirar Zé'); await tela(p[0], 'virar'); await foto(p[0], '26-saiu'); await cabe(p[0], 'saiu');
   await toca(p[0], 'Menu'); await toca(p[0], 'Encerrar'); for (const n of ['Maria', 'Guilhermina']) { await tela(p[0], 'lobby'); await p[0].getByRole('button', { name: 'Tirar ' + n }).click(); await dorme(150); }
   await toca(p[0], 'começar'); await tela(p[0], 'virar'); await p[0].setViewportSize({ width: 360, height: 640 }); await foto(p[0], '26b-dupla-virar'); await cabe(p[0], 'dupla virar'); await toca(p[0], 'Ficar com'); await toca(p[1], 'Ficar com'); await tela(p[1], 'vez'); await toca(p[0], 'Menu'); await toca(p[0], 'Seguir sem'); await dorme(200); q = await [p[0], p[1]].find(Boolean); for (const w of p.slice(0, 2)) if (/Sua vez/.test(await w.locator('h1').textContent())) q = w; await q.setViewportSize({ width: 360, height: 640 }); await foto(q, '27-dupla'); await cabe(q, 'dupla');
+  // O fim: com 2 pessoas, "Seguir" até acabar.
+  for (let i = 0; i < 200 && !await p[0].locator('#app[data-tela=fim]').count(); i++) { await post('acao', { token: await p[0].evaluate(() => localStorage['sala-' + location.pathname.slice(3)]), a: 'seguir' }); await dorme(20); }
+  await tela(p[0], 'fim'); await dorme(200); await foto(p[0], '28-fim'); await cabe(p[0], 'fim'); await foto(telao, '29-fim-telao');
 });
 console.log('ok'); process.exit(); // o relógio da sala com tempo por vez deixaria o processo aberto

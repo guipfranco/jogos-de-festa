@@ -110,6 +110,7 @@ function ligaTudo() {
   const solta = e => { const a = L.arrasta; if (!a || a.id !== e.pointerId) return; L.arrasta = null; if (vivo() && !a.mexeu && e.type === 'pointerup') toca(a.de); };
   document.addEventListener('pointerup', solta); document.addEventListener('pointercancel', solta); addEventListener('resize', () => vivo() && pinta());
 }
+const FOGUEIRA = '<svg class="fogueira" viewBox="0 0 130 140" aria-hidden="true"><path d="M65 4c9 24 34 35 40 64 4-6 5-12 4-19 17 22 20 47 7 66-9 13-28 20-51 20s-42-7-51-20c-12-18-7-42 8-58 1 8 4 14 8 17-3-27 25-40 35-70z" fill="#ff5a2b"/><path d="M66 40c6 18 25 29 27 52 1 24-12 38-28 38S35 118 36 96c1-20 21-31 30-56z" fill="#ffa02e"/><path d="M65 78c4 11 15 18 15 32 0 13-7 20-15 20s-16-7-16-20c0-12 12-18 16-32z" fill="#ffe27a"/><path d="m12 134 106-18" stroke="#6d3320" stroke-width="14" stroke-linecap="round"/><path d="m16 116 104 18" stroke="#8f4a28" stroke-width="14" stroke-linecap="round"/></svg>';
 const corpo = (v, h, cima) => `<section class="cena" id="fl" data-k="${v.d.rodada}-${v.d.k}"><div class="cima">${cima}${placar(v, h)}${legenda(v, h)}${v.tela === 'vez' ? '<div class="mesa" id="fl-mesa"></div>' : ''}</div>${joga(v, h) ? '<div class="baixo"><div id="fl-mao" class="mao" role="group" aria-label="Sua fileira"></div><div class="acoes" id="fl-acoes"></div></div>' : ''}</section>`;
 
 export default {
@@ -126,7 +127,13 @@ export default {
     const d = v.d, r = d.res, q = !h.telao && r.quem === v.eu ? 'Você' : h.nome(r.quem);
     const t = r.motivo === 'acabou' ? `${q} ficou sem nenhuma` : r.motivo === 'pegaram' ? `Ninguém venceu ${q === 'Você' ? 'o seu grupo' : `o grupo de ${q}`}` : 'A rodada parou';
     const j = id => v.jog.find(x => x.id === id), l = [...r.l].sort((a, b) => (j(b.id)?.pontos ?? 0) - (j(a.id)?.pontos ?? 0));
-    return `<h1>${t}</h1><p class="sub">${contaRodada(d)}.${r.motivo === 'parada' ? ' Passaram três voltas sem ninguém jogar.' : ''}</p><table class="contas"><thead><tr><th></th><th>${d.dupla ? 'Ganhou' : 'Fichas'}</th><th>Na mão</th><th>Total</th></tr></thead><tbody>${l.map(x => `<tr><th style="--p:${h.cor(x.id)}">${h.nome(x.id)}</th><td>${x.ganhou ? '+' + x.ganhou : 0}</td><td>${x.perdeu ? '−' + x.perdeu : 0}</td><td><b>${String(j(x.id)?.pontos ?? 0).replace('-', '−')}</b></td></tr>`).join('')}</tbody></table>${r.quem !== null && r.l.some(x => x.id === r.quem && x.mao) ? `<p class="sub">${q} baixou por último e não perde pelo que sobrou na mão.</p>` : ''}${h.telao || h.assiste ? '' : `<div class="pe">${h.botao(d.rodada === d.total ? 'Ver o resultado' : 'Próxima rodada', 'proxima')}</div>`}`;
+    return `<div class="varal" aria-hidden="true"></div><h1>${t}</h1><p class="sub">${contaRodada(d)}.${r.motivo === 'parada' ? ' Passaram três voltas sem ninguém jogar.' : ''}</p><table class="contas"><thead><tr><th></th><th>${d.dupla ? 'Ganhou' : 'Fichas'}</th><th>Na mão</th><th>Total</th></tr></thead><tbody>${l.map(x => `<tr><th style="--p:${h.cor(x.id)}">${h.nome(x.id)}</th><td>${x.ganhou ? '+' + x.ganhou : 0}</td><td>${x.perdeu ? '−' + x.perdeu : 0}</td><td><b>${String(j(x.id)?.pontos ?? 0).replace('-', '−')}</b></td></tr>`).join('')}</tbody></table>${r.quem !== null && r.l.some(x => x.id === r.quem && x.mao) ? `<p class="sub">${q} baixou por último e não perde pelo que sobrou na mão.</p>` : ''}${h.telao || h.assiste ? '' : `<div class="pe">${h.botao(d.rodada === d.total ? 'Ver o resultado' : 'Próxima rodada', 'proxima')}</div>`}`;
+  },
+  // Quem ganhou aparece no varal da festa, junto da fogueira.
+  fim(v, h) {
+    const l = v.jog.filter(j => !j.fora).sort((a, b) => b.pontos - a.pontos), g = l.filter(j => j.pontos === l[0]?.pontos), n = g.map(j => h.nome(j.id)), todos = l.length > 1 && g.length === l.length;
+    const t = todos ? l[0].pontos > 0 ? 'Todo mundo empatou' : 'Fim de jogo' : `${n.length > 1 ? n.slice(0, -1).join(', ') + ' e ' + n.at(-1) + ' empataram' : (n[0] ?? 'Ninguém') + ' ganhou'}`;
+    return `<div class="festa"><div class="varal" aria-hidden="true"></div>${FOGUEIRA}<h1>${t}</h1>${l.length && !(todos && l[0].pontos <= 0) ? `<p>${h.plural(l[0].pontos, 'ponto', 'pontos').replace('-', '−')}</p>` : ''}</div><ol class="rank">${l.map(j => `<li><span>${h.nome(j.id)}</span><b>${String(j.pontos).replace('-', '−')}</b></li>`).join('')}</ol>`;
   },
   liga(v, h) {
     V = v; H = h; const d = v.d; if (!document.getElementById('fl')) return;

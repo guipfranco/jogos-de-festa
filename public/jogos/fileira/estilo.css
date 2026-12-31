@@ -1,53 +1,62 @@
-/* Só regras que começam com [data-jogo=fileira] */
+/* Scout: noite de arraial. Vinho escuro, clarão de fogueira, toalha xadrez na mesa e um varal de bandeirinhas. */
+/* --j aqui é o clarão, e não a cor do info.js: a página inicial é branca e precisa da escura. */
+body[data-jogo=fileira]{--j:#ffcf5a!important;--naj:#3a0b2c;--fundo:#4a0f3a;--papel:#651a48;--tinta:#fff3d6;--cinza:#eab9c4;--linha:#8d3a66;--canto:12px;--pano:#2b0a22;--bom:#8ff0ae;--mau:#ffb0a0;color-scheme:dark}
+body[data-jogo=fileira]::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(110% 46% at 50% 106%,#94283f,transparent)}
+[data-jogo=fileira] #aviso{background:var(--tinta);color:var(--pano)}[data-jogo=fileira] button:disabled:not([aria-pressed=true]){background:#5c2347;color:var(--cinza)}
+[data-jogo=fileira] .gente li{border-color:color-mix(in srgb,var(--p) 55%,#fff)}
+[data-jogo=fileira] h1{font-weight:400;font-size:40px;letter-spacing:.01em}
+[data-jogo=fileira] .varal{height:min(21vw,84px);margin:-8px -18px 0;background:url(varal.svg)center top/100% auto no-repeat}
+[data-jogo=fileira] .festa{position:relative;display:grid;justify-items:center;gap:4px;margin-inline:-18px;padding:0 18px 16px;text-align:center;background:radial-gradient(closest-side,#a83340,transparent)}[data-jogo=fileira] .festa .varal{justify-self:stretch;margin-top:0}[data-jogo=fileira] .festa h1{font-size:50px;line-height:1}[data-jogo=fileira] .festa p{font-size:22px;font-weight:700}[data-jogo=fileira] .fogueira{height:132px;margin-top:-18px;transform-origin:50% 100%;animation:fileira-fogo 2.6s ease-in-out infinite}
+@keyframes fileira-fogo{50%{transform:scale(.97,1.05)}}
 [data-jogo=fileira] main{gap:8px}
 [data-jogo=fileira] .cena{display:flex;flex-direction:column;gap:12px;flex:1}
-[data-jogo=fileira] .cima{display:grid;gap:8px}[data-jogo=fileira] .cima h1{font-size:28px}[data-jogo=fileira] .cima p{line-height:1.3}
+[data-jogo=fileira] .cima{display:grid;gap:8px}[data-jogo=fileira] .cima h1{font-size:34px}[data-jogo=fileira] .cima p{line-height:1.3}
 [data-jogo=fileira] .baixo{display:grid;gap:8px;margin-top:auto}
-[data-jogo=fileira] .recomeca{padding:10px 12px;border-left:4px solid var(--j);background:#fff}
+[data-jogo=fileira] .recomeca{padding:10px 12px;border-left:4px solid var(--j);background:var(--papel)}
 /* Uma bandeirinha: o número que vale em cima, o outro embaixo, na cor dele. */
-[data-jogo=fileira] .f{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding-top:5px;background:var(--c);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 8px),0 100%);color:var(--tinta);border-top:3px solid #0003}
+[data-jogo=fileira] .f{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding-top:5px;background:var(--c);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 8px),0 100%);color:var(--pano);border-top:3px solid #0003}
 [data-jogo=fileira] .f b{font-size:27px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-[data-jogo=fileira] .f small{margin-top:2px;min-width:22px;padding:0 3px;border-radius:9px;background:var(--c);box-shadow:0 0 0 1.5px #0005;font-size:13px;line-height:15px;font-weight:600;color:var(--tinta);text-align:center}
+[data-jogo=fileira] .f small{margin-top:2px;min-width:22px;padding:0 3px;border-radius:9px;background:var(--c);box-shadow:0 0 0 1.5px #0005;font-size:13px;line-height:15px;font-weight:600;color:var(--pano);text-align:center}
 /* A mão: linhas do mesmo cordão. */
 [data-jogo=fileira] .mao{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));row-gap:8px;margin:0 -8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 [data-jogo=fileira] .b{position:relative;display:block;height:68px;min-height:0;padding:4px 2px 3px;border:0;border-radius:0;background:none;touch-action:none}
-[data-jogo=fileira] .b::before{content:"";position:absolute;z-index:1;top:5px;left:0;right:0;height:3px;background:var(--tinta);pointer-events:none}
-[data-jogo=fileira] :is(.desce,.segue)::after{position:absolute;top:-6px;font:700 20px/1 system-ui;color:var(--tinta)}
+[data-jogo=fileira] .b::before{content:"";position:absolute;z-index:1;top:5px;left:0;right:0;height:3px;background:#f3dcae;pointer-events:none}
+[data-jogo=fileira] :is(.desce,.segue)::after{position:absolute;top:-6px;font:700 20px/1 var(--texto);color:var(--tinta)}
 [data-jogo=fileira] .desce::after{content:"›";right:-7px;top:-5px}[data-jogo=fileira] .segue::after{content:"›";left:-7px;top:-5px}
-[data-jogo=fileira] .mao{--s:#8a8d94}[data-jogo=fileira] .mao.bom{--s:#14703a}[data-jogo=fileira] .mao.ruim{--s:#b3261e}
+[data-jogo=fileira] .mao{--s:#fff3d6}[data-jogo=fileira] .mao.bom{--s:#3fcf78}[data-jogo=fileira] .mao.ruim{--s:#ff6a54}
 [data-jogo=fileira] .b.s{background:var(--s)}[data-jogo=fileira] .b.s1{border-radius:10px 0 0 10px;padding-left:4px}[data-jogo=fileira] .b.s2{border-radius:0 10px 10px 0;padding-right:4px}[data-jogo=fileira] .b.s1.s2{border-radius:10px}
 [data-jogo=fileira] .encaixa .b:not(.s){padding-inline:4px}[data-jogo=fileira] .encaixa .b:not(.s) .f{opacity:.85}
 [data-jogo=fileira] .encaixa .b:not(.s){background:linear-gradient(var(--j),var(--j)) 0 60%/2px 60% no-repeat}
 [data-jogo=fileira] .encaixa .b:last-child:not(.s){box-shadow:inset -1.5px 0 var(--j)}
 [data-jogo=fileira] .acoes{display:grid;gap:8px}[data-jogo=fileira] .dois{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}[data-jogo=fileira] .dois button{padding-inline:6px}[data-jogo=fileira] .dois small{color:inherit;font-weight:400;font-size:14px}
-[data-jogo=fileira] .diz{min-height:46px;display:grid;align-content:center;font-size:17px;line-height:1.3}[data-jogo=fileira] .diz.bom{color:#14703a;font-weight:700}[data-jogo=fileira] .diz.ruim{color:#b3261e;font-weight:700}[data-jogo=fileira] .diz.fraco{font-weight:700}
+[data-jogo=fileira] .diz{min-height:46px;display:grid;align-content:center;font-size:17px;line-height:1.3}[data-jogo=fileira] .diz.bom{color:var(--bom);font-weight:700}[data-jogo=fileira] .diz.ruim{color:var(--mau);font-weight:700}[data-jogo=fileira] .diz.fraco{font-weight:700}
 /* Quem está na roda, na ordem da vez. */
 [data-jogo=fileira] .roda{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;list-style:none;margin:0;padding:0}
-[data-jogo=fileira] .roda li{display:grid;padding:5px 3px 3px;border:2px solid var(--linha);border-top:5px solid var(--p);border-radius:8px;background:#fff;text-align:center;line-height:1.25}
-[data-jogo=fileira] .roda li.vez{border-color:var(--p);background:color-mix(in srgb,var(--p) 16%,#fff)}
+[data-jogo=fileira] .roda li{display:grid;padding:5px 3px 3px;border:2px solid var(--linha);border-top:5px solid color-mix(in srgb,var(--p) 55%,#fff);border-radius:8px;background:var(--papel);text-align:center;line-height:1.25}
+[data-jogo=fileira] .roda li.vez{border-color:var(--j);background:#8a2340}
 [data-jogo=fileira] .roda li>b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [data-jogo=fileira] .nn{display:flex;justify-content:center;gap:7px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}[data-jogo=fileira] .nn i{font-style:normal;display:flex;align-items:center;gap:2px;white-space:nowrap}
-[data-jogo=fileira] .nn svg{flex:none;width:11px;height:13px;fill:var(--cinza)}[data-jogo=fileira] .nn .o{fill:#fff}[data-jogo=fileira] .so{font-weight:400;font-size:14px;margin-left:3px}
+[data-jogo=fileira] .nn svg{flex:none;width:11px;height:13px;fill:var(--cinza)}[data-jogo=fileira] .nn .o{fill:var(--papel)}[data-jogo=fileira] .so{font-weight:400;font-size:14px;margin-left:3px}
 [data-jogo=fileira] .roda small{font-size:12px;white-space:nowrap}
 [data-jogo=fileira] main:not(.telao) .n5 li{padding-inline:0}[data-jogo=fileira] main:not(.telao) .n5 .nn{gap:5px;font-size:14px}[data-jogo=fileira] main:not(.telao) .n5 .nn i{gap:1px}[data-jogo=fileira] main:not(.telao) .n5 .nn svg{width:8px;height:10px}
 [data-jogo=fileira] :is(.n4,.n5) .so,[data-jogo=fileira] :is(.n4,.n5) .longo{display:none}[data-jogo=fileira] .n3 .so{display:none}
-[data-jogo=fileira] .legenda{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;line-height:1.3;color:var(--cinza)}[data-jogo=fileira] .legenda span{display:inline-flex;align-items:center;gap:4px}[data-jogo=fileira] .legenda svg{flex:none;width:11px;height:13px;fill:var(--cinza)}[data-jogo=fileira] .legenda .o{fill:#fff}
+[data-jogo=fileira] .legenda{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;line-height:1.3;color:var(--cinza)}[data-jogo=fileira] .legenda span{display:inline-flex;align-items:center;gap:4px}[data-jogo=fileira] .legenda svg{flex:none;width:11px;height:13px;fill:var(--cinza)}[data-jogo=fileira] .legenda .o{fill:var(--fundo)}
 /* Mesa. */
-[data-jogo=fileira] .mesa{display:grid;gap:6px;align-content:start;padding:10px;border-radius:12px;background:#efe9dc;min-height:150px}
-[data-jogo=fileira] .dono{font-size:16px}[data-jogo=fileira] .mesa .sub{color:#4d4a42}[data-jogo=fileira] .vazia{align-self:center}
+[data-jogo=fileira] .mesa{display:grid;gap:6px;align-content:start;padding:10px;border-radius:12px;background:repeating-linear-gradient(0deg,#ffffff0d 0 13px,transparent 13px 26px),repeating-linear-gradient(90deg,#ffffff0d 0 13px,transparent 13px 26px),#7a1c3c;min-height:150px}
+[data-jogo=fileira] .dono{font-size:16px}[data-jogo=fileira] .mesa .sub{color:#ffdfd0}[data-jogo=fileira] .vazia{align-self:center}
 [data-jogo=fileira] .grupo{display:flex;justify-content:center;gap:4px}
 [data-jogo=fileira] .grupo>*{flex:0 1 46px;height:64px;min-height:0;padding:0;border:0;border-radius:0;background:none}
 [data-jogo=fileira] .grupo.pode>*{flex-basis:60px}[data-jogo=fileira] .grupo.pode button{height:auto;display:block}[data-jogo=fileira] .grupo.pode button .f{height:64px}
-[data-jogo=fileira] .grupo em{display:block;width:100%;margin-top:3px;padding:3px 0;border:2px solid var(--j);border-radius:8px;background:#fff;font-style:normal;font-size:14px;letter-spacing:-.02em}
-[data-jogo=fileira] .lados{display:flex;justify-content:center;align-items:center;gap:12px}[data-jogo=fileira] .lados button:not(.link){display:block;width:62px;height:80px;padding:5px;border-color:transparent;background:none}[data-jogo=fileira] .lados button[aria-pressed=true]:not(.link){background:#14703a}
+[data-jogo=fileira] .grupo em{display:block;width:100%;margin-top:3px;padding:3px 0;border:2px solid var(--j);border-radius:8px;background:var(--fundo);font-style:normal;font-size:14px;letter-spacing:-.02em}
+[data-jogo=fileira] .lados{display:flex;justify-content:center;align-items:center;gap:12px}[data-jogo=fileira] .lados button:not(.link){display:block;width:62px;height:80px;padding:5px;border-color:transparent;background:none}[data-jogo=fileira] .lados button[aria-pressed=true]:not(.link){background:#3fcf78}
 /* Contas da rodada. */
 [data-jogo=fileira] .contas{width:100%;border-collapse:collapse;font-size:19px;font-variant-numeric:tabular-nums}
 [data-jogo=fileira] .contas :is(td,th){padding:10px 4px;border-bottom:1px solid var(--linha);text-align:right;white-space:nowrap}[data-jogo=fileira] .contas thead th{font-size:15px;font-weight:400;color:var(--cinza)}
-[data-jogo=fileira] .contas tbody th{white-space:normal;text-align:left;overflow-wrap:anywhere}[data-jogo=fileira] .contas tbody th::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:99px;background:var(--p)}
+[data-jogo=fileira] .contas tbody th{white-space:normal;text-align:left;overflow-wrap:anywhere}[data-jogo=fileira] .contas tbody th::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:99px;background:color-mix(in srgb,var(--p) 55%,#fff)}
 /* Celular baixo: tudo da vez cabe sem rolar. */
 @media(max-height:720px) and (orientation:portrait){
 [data-jogo=fileira] main:has(.cena){padding-block:4px 10px;gap:0}[data-jogo=fileira] .cena{gap:8px}[data-jogo=fileira] :is(.cima,.baixo,.acoes){gap:6px}
-[data-jogo=fileira] .cima h1{font-size:24px}[data-jogo=fileira] .cima p{font-size:16px;line-height:1.25}[data-jogo=fileira] .recomeca{padding:6px 10px}
+[data-jogo=fileira] .cima h1{font-size:29px;line-height:1}[data-jogo=fileira] .cima p{font-size:16px;line-height:1.25}[data-jogo=fileira] .recomeca{padding:6px 10px}
 [data-jogo=fileira] .mesa{padding:6px 10px;gap:3px;min-height:128px}[data-jogo=fileira] .mesa .sub{font-size:15px}
 [data-jogo=fileira] .grupo>*{height:58px}[data-jogo=fileira] .grupo.pode button .f{height:58px}[data-jogo=fileira] .grupo em{margin-top:2px;padding:1px 0}
 [data-jogo=fileira] .b{height:64px}[data-jogo=fileira] .mao{row-gap:5px}[data-jogo=fileira] .diz{min-height:42px;font-size:16px;line-height:1.25}[data-jogo=fileira] .acoes button{min-height:48px;padding-block:4px}
@@ -68,3 +77,6 @@
 [data-jogo=fileira] .telao .mesa{padding:1.6vh 3vh;min-height:46vh;justify-items:center;align-content:center;gap:1.4vh}[data-jogo=fileira] .telao .dono{font-size:1em}
 [data-jogo=fileira] .telao .grupo{gap:1vw;width:100%}[data-jogo=fileira] .telao .grupo>*{flex-basis:9vw;height:27vh}[data-jogo=fileira] .telao .f{padding-top:2.4vh}[data-jogo=fileira] .telao .f b{font-size:13vh}[data-jogo=fileira] .telao .f small{font-size:4vh;line-height:1.3;min-width:1.6em;border-radius:1em}
 [data-jogo=fileira] .telao .contas{font-size:1.2em}[data-jogo=fileira] .telao .contas thead th{font-size:.7em}[data-jogo=fileira] .telao .contas :is(td,th){padding:.25em .5em}
+[data-jogo=fileira] main.telao h1{font-size:2.4em}[data-jogo=fileira] .telao .cima h1{font-size:2em}[data-jogo=fileira] main.telao>.varal{position:fixed;inset:0 0 auto;height:14vh;margin:0;background:url(varal.svg)left top/auto 100% repeat-x}[data-jogo=fileira] main.telao:has(>.varal){padding-top:15vh}
+[data-jogo=fileira] main.telao:has(.festa){padding-top:15vh}[data-jogo=fileira] .telao .festa{margin:0;gap:1vh;padding-bottom:2vh}[data-jogo=fileira] .telao .festa .varal{position:fixed;inset:0 0 auto;z-index:-1;height:16vh;margin:0;background:url(varal.svg)left top/auto 100% repeat-x}[data-jogo=fileira] .telao .festa h1{font-size:3.4em}[data-jogo=fileira] .telao .festa p{font-size:1.3em}[data-jogo=fileira] .telao .fogueira{height:25vh;margin:0}
+[data-jogo=fileira] .telao .regras ol{font-size:.64em}

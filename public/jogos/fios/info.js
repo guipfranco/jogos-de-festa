@@ -1,12 +1,12 @@
 import { MISSOES } from './missoes.js';
 export default {
-  nome: 'Bomb Busters', minutos: 25, tv: false, facil: false, melhor: [3, 5], resumo: 'Religuem a luz do prédio juntos, sem mostrar os fios.', min: 2, max: 5, cor: '#0b5c8a', grupo: true,
+  nome: 'Bomb Busters', minutos: 25, tv: false, facil: false, melhor: [3, 5], resumo: 'Achem os fios iguais e cortem em pares, sem estourar a bomba.', min: 2, max: 5, cor: '#1a1712', capa: { cor: '#ffc917', tinta: '#1a1712', tam: 1 }, grupo: true,
   como: [
     'Toda fileira vai do menor para o maior, da esquerda para a direita, inclusive as dos outros. Você só vê os números dos seus fios. Há quatro de cada número.',
-    'Na sua vez, aponte um fio de alguém e diga o número. Você precisa ter um igual. Acertou, os dois ficam ligados.',
-    'Errou: o número daquele fio aparece para todos e o apagão fica mais perto.',
-    'Se todos os que restam de um número são seus, ligue sozinho.',
-    'Não vale contar o que você tem nem dar palpite na vez dos outros. Liguem tudo e a luz volta.',
+    'Na sua vez, aponte um fio de alguém e diga o número. Você precisa ter um igual. Acertou, os dois são cortados.',
+    'Errou: o número daquele fio aparece para todos e o pavio queima mais um pouco.',
+    'Se todos os que restam de um número são seus, corte sozinho.',
+    'Não vale contar o que você tem nem dar palpite na vez dos outros. Cortem tudo e a bomba vira peso de papel.',
   ],
   cfg: {
     missao: { rotulo: 'Missão', padrao: 1, opcoes: Object.entries(MISSOES).map(([k, m]) => [+k, `${k}. ${m.nome}`]) },

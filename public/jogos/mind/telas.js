@@ -33,7 +33,7 @@ export default{
   return`<div class="mind">${estado(v,h)}${nova?`<div class="houve"><h1>${d.fase===1?'Concentração':`Fase ${d.fase}`}</h1><p>${h.plural(d.fase,'carta','cartas')} para cada pessoa. A partir de agora, silêncio.</p></div>`:houve(v,h)}
   ${!nova&&d.ev.o!=='erro'&&d.topo?`<p class="napilha">Na pilha: <b>${d.topo}</b></p>`:''}
   ${joga?d.minha.length?`<section><h2>${d.minha.length>1?'Suas cartas':'Sua carta'}</h2>${mao(v)}</section>`:'<p>Suas cartas acabaram.</p>':['pausa','saiu'].includes(d.ev.o)?quantas(v,h):''}
-  <div class="pe">${h.gente(d.quantas.map(x=>x[0]),d.prontos)}</div><div class="fixo">${!joga?'<p>Começa quando todos se concentrarem.</p>':foi?'<p class="foi">Esperando os outros se concentrarem.</p>':h.botao('Já me concentrei','pronto',{k:d.k})}</div></div>`},
+  <div class="sopro" aria-hidden="true"><i></i></div><div class="pe">${h.gente(d.quantas.map(x=>x[0]),d.prontos)}</div><div class="fixo">${!joga?'<p>Começa quando todos se concentrarem.</p>':foi?'<p class="foi">Esperando os outros se concentrarem.</p>':h.botao('Já me concentrei','pronto',{k:d.k})}</div></div>`},
  contagem:(v,h)=>mesa(v,h,true),
  jogo:(v,h)=>mesa(v,h,false),
  votacao(v,h){const d=v.d,joga=d.minha&&!h.telao&&!h.assiste,foi=d.sim.includes(v.eu),n=d.minha?.[0];
@@ -42,7 +42,7 @@ export default{
   <div class="pe">${h.gente(d.quantas.map(x=>x[0]),d.sim)}${!joga?'<p>Esperando a resposta de todos.</p>':foi?`<p class="foi">Esperando os outros.</p>${h.botao('Desistir da estrela','votar',{sim:false,k:d.k},'')}`:h.botao('Aceitar','votar',{sim:true,k:d.k})+h.botao('Não usar agora','votar',{sim:false,k:d.k},'')}</div></div>`},
  passou(v,h){const d=v.d;return`<div class="mind${houve(v,h)?' com':''}"><div class="feito"><h1>Fase <strong>${d.fase}</strong> completa</h1>${d.premio?`<p>${PREMIO[d.premio]}</p>`:''}${estado(v,h)}</div>${houve(v,h)}
   <div class="pe">${h.telao||h.assiste?`<p>A próxima é a fase ${d.fase+1}.</p>`:h.botao(`Ir para a fase ${d.fase+1}`,'proxima',{k:d.k})}</div></div>`},
- fim(v,h){const d=v.d,e=d.ev,ultima=e.o==='carta'?`${quem(v,h,e.j)} baixou a última carta, o ${e.n}.`:e.o==='erro'?`${quem(v,h,e.j)} baixou o ${e.n} antes da hora e custou uma vida, mas deu.`:e.o==='estrela'?'Uma estrela levou as últimas cartas.':'';return`<div class="mind acabou-m"><div class="pilha-m final"><span>${d.venceu?'Fases completas':'Vocês chegaram à fase'}</span><strong>${d.fase}</strong><span>de ${d.fases}</span></div>
+ fim(v,h){const d=v.d,e=d.ev,ultima=e.o==='carta'?`${quem(v,h,e.j)} baixou a última carta, o ${e.n}.`:e.o==='erro'?`${quem(v,h,e.j)} baixou o ${e.n} antes da hora e custou uma vida, mas deu.`:e.o==='estrela'?'Uma estrela levou as últimas cartas.':'';return`<div class="mind acabou-m ${d.venceu?'luz':'breu'}"><div class="pilha-m final"><span>${d.venceu?'Fases completas':'Vocês chegaram à fase'}</span><strong>${d.fase}</strong><span>de ${d.fases}</span></div>
   <div class="houve"><h1>${d.venceu?'Vocês conseguiram, sem combinar nada':'As vidas acabaram'}</h1>${d.venceu?ultima&&`<p>${ultima}</p>`:houve(v,h)}${d.venceu?`<p>Sobraram ${h.plural(d.vidas,'vida','vidas')} e ${h.plural(d.estrelas,'estrela','estrelas')}.</p>`:''}</div></div>`},
  liga(v,h,app){
   const chave=v.cod+v.d.k,[,tela,topo]=antes.split('|'),mudou=antes&&!antes.startsWith(chave+'|');
