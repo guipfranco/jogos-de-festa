@@ -2,10 +2,10 @@ import test from 'node:test'; import assert from 'node:assert/strict';
 import { sala } from './ajuda.js'; import { PERGUNTAS } from '../jogos/lorota/conteudo.js'; import { chave, mostra, perto } from '../jogos/lorota/regras.js';
 const abre = (n, cfg) => { const x = sala('lorota', n, cfg); x.faz(1, 'comecar'); return x; };
 const q = x => PERGUNTAS[x.S.d.perguntas[x.S.d.n]];
-// Em pergunta de nome próprio a opção sai com maiúsculas ("Lorota Numero 1"): compara sem elas.
+// Em pergunta de nome próprio a opção sai com maiúsculas ("Coisa Numero 1"): compara sem elas.
 const ig = (a, b) => assert.equal(a.toLowerCase(), b.toLowerCase());
 const op = (x, t) => x.S.d.ops.findIndex(o => o.t.toLowerCase() === t.toLowerCase()), certa = x => x.S.d.ops.findIndex(o => o.certa);
-const escreve = (x, n) => { for (let i = 1; i <= n; i++) x.faz(i, 'escrever', { t: 'lorota numero ' + i }); };
+const escreve = (x, n) => { for (let i = 1; i <= n; i++) x.faz(i, 'escrever', { t: 'coisa numero ' + i }); };
 const segue = (x, i = 1) => x.faz(i, 'seguinte', { n: x.S.d.n, p: x.S.d.p });
 const pontos = x => x.S.jog.map(j => j.pontos);
 
@@ -31,13 +31,13 @@ test('partida inteira, pontos e triplo na última', () => {
     const antes = pontos(x), k = n === 4 ? 3 : 1;
     assert.equal(x.ve(1).d.vale, k); escreve(x, 4); assert.equal(x.S.tela, 'escolher'); assert.equal(x.S.d.ops.length, 5);
     // 1 acha a verdade; 2 e 3 caem na de 1; 4 cai na de 2.
-    x.faz(1, 'votar', { i: certa(x) }); x.faz(2, 'votar', { i: op(x, 'Lorota numero 1') }); x.faz(3, 'votar', { i: op(x, 'Lorota numero 1') }); x.faz(4, 'votar', { i: op(x, 'Lorota numero 2') });
-    assert.equal(x.S.tela, 'revelar'); ig(x.ve(0).d.t, 'Lorota numero 2'); assert.deepEqual(x.ve(0).d.cairam, [4]); assert.deepEqual(x.ve(0).d.de, [2]);
-    segue(x, 3); ig(x.ve(0).d.t, 'Lorota numero 1'); segue(x, 2); assert.ok(x.ve(0).d.certa); assert.equal(x.ve(0).d.resto.length, 2);
+    x.faz(1, 'votar', { i: certa(x) }); x.faz(2, 'votar', { i: op(x, 'Coisa numero 1') }); x.faz(3, 'votar', { i: op(x, 'Coisa numero 1') }); x.faz(4, 'votar', { i: op(x, 'Coisa numero 2') });
+    assert.equal(x.S.tela, 'revelar'); ig(x.ve(0).d.t, 'Coisa numero 2'); assert.deepEqual(x.ve(0).d.cairam, [4]); assert.deepEqual(x.ve(0).d.de, [2]);
+    segue(x, 3); ig(x.ve(0).d.t, 'Coisa numero 1'); segue(x, 2); assert.ok(x.ve(0).d.certa); assert.equal(x.ve(0).d.resto.length, 2);
     assert.deepEqual(pontos(x).map((p, i) => p - antes[i]), [4 * k, k, 0, 0]);
     segue(x, 4); if (n < 4) { assert.equal(x.S.tela, 'placar'); assert.equal(x.ve(0).d.proximaUltima, n === 3); segue(x); }
   }
-  assert.equal(x.S.tela, 'fim'); assert.deepEqual(pontos(x), [28, 7, 0, 0]); ig(x.ve(0).d.melhor.t, 'Lorota numero 1'); assert.equal(x.ve(0).d.melhor.n, 2);
+  assert.equal(x.S.tela, 'fim'); assert.deepEqual(pontos(x), [28, 7, 0, 0]); ig(x.ve(0).d.melhor.t, 'Coisa numero 1'); assert.equal(x.ve(0).d.melhor.n, 2);
   assert.equal(new Set(x.S.d.perguntas).size, 5);
 });
 test('a verdade escrita é recusada, de qualquer jeito, sem os outros saberem', () => {
@@ -54,7 +54,7 @@ test('verdade com enfeite também é recusada, e boa mentira com palavra parecid
 test('acertar a verdade por acaso não custa nada; insistir tira o ponto de achar a verdade só naquela pergunta', () => {
   for (const vezes of [1, 2]) {
     const x = abre(3); for (let k = 0; k < vezes; k++) assert.throws(() => x.faz(1, 'escrever', { t: q(x).verdade }), k ? /não te dá mais pontos/ : /bem diferente/);
-    escreve(x, 3); for (const k of [1, 2]) x.faz(k, 'votar', { i: certa(x) }); x.faz(3, 'votar', { i: op(x, 'Lorota numero 1') }); while (!x.ve(0).d.certa) segue(x);
+    escreve(x, 3); for (const k of [1, 2]) x.faz(k, 'votar', { i: certa(x) }); x.faz(3, 'votar', { i: op(x, 'Coisa numero 1') }); while (!x.ve(0).d.certa) segue(x);
     assert.deepEqual(pontos(x), [vezes === 1 ? 3 : 1, 2, 0]); assert.deepEqual(x.ve(0).d.sabiam, vezes === 1 ? [] : [1]);
     segue(x); segue(x); assert.throws(() => x.faz(1, 'escrever', { t: q(x).verdade }), /bem diferente/, 'na pergunta seguinte, conta de novo');
   }
@@ -116,7 +116,7 @@ test('fora de hora, repetido ou malfeito', () => {
 });
 test('saída no meio não trava e não quebra a revelação', () => {
   const x = abre(5); escreve(x, 4); x.faz(1, 'tirar', { id: 5 }); assert.equal(x.S.tela, 'escolher');
-  const i = op(x, 'Lorota numero 4'); for (const k of [1, 2]) x.faz(k, 'votar', { i }); x.faz(4, 'votar', { i: certa(x) }); x.faz(1, 'tirar', { id: 4 }); assert.equal(x.S.tela, 'escolher');
+  const i = op(x, 'Coisa numero 4'); for (const k of [1, 2]) x.faz(k, 'votar', { i }); x.faz(4, 'votar', { i: certa(x) }); x.faz(1, 'tirar', { id: 4 }); assert.equal(x.S.tela, 'escolher');
   x.faz(3, 'votar', { i }); assert.equal(x.S.tela, 'revelar'); assert.deepEqual(x.ve(0).d.de, [4]); assert.deepEqual(pontos(x), [0, 0, 0]); segue(x); assert.deepEqual(x.ve(0).d.cairam, []);
-  const y = abre(4); escreve(y, 4); for (let k = 1; k <= 4; k++) y.faz(k, 'votar', { i: op(y, 'Lorota numero ' + (k % 4 + 1)) }); y.faz(1, 'tirar', { id: 3 }); let g = 0; while (y.S.tela === 'revelar' && g++ < 9) segue(y); assert.equal(y.S.tela, 'placar'); assert.ok(y.S.jog.every(j => j.pontos === 1));
+  const y = abre(4); escreve(y, 4); for (let k = 1; k <= 4; k++) y.faz(k, 'votar', { i: op(y, 'Coisa numero ' + (k % 4 + 1)) }); y.faz(1, 'tirar', { id: 3 }); let g = 0; while (y.S.tela === 'revelar' && g++ < 9) segue(y); assert.equal(y.S.tela, 'placar'); assert.ok(y.S.jog.every(j => j.pontos === 1));
 });
