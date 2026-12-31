@@ -1,7 +1,6 @@
 import { FAIXAS } from './info.js';
-// O termômetro: a escala vai de y=BASE (0) a y=TOPO (100), em unidades do SVG. Tubo de 64 com centro em x=180.
+// O mostrador do rádio: a escala vai de y=BASE (0) a y=TOPO (100), em unidades do SVG. Faixa de 64 com centro em x=180.
 const TOPO = 36, BASE = 346, M = 180, R = 32, Y = p => BASE - (BASE - TOPO) * p / 100, P = y => Math.min(100, Math.max(0, (BASE - y) / (BASE - TOPO) * 100));
-const TUBO = `M${M - R} ${TOPO}a${R} ${R} 0 0 1 ${2 * R} 0V${BASE + 14}a46 46 0 1 1 ${-2 * R} 0Z`;
 
 function faixas(alvo) {
   let ate = 0, r = '', n = '';
@@ -42,9 +41,11 @@ function etiquetas(l, v, h) {
 }
 // `nivel`: com ponteiro. `largo`: com espaço dos lados para os nomes.
 function escala(d, h, { alvo, nivel, mexe, marcas, largo, baixo, ate } = {}) {
-  let tr = ''; for (let i = 0; i <= 20; i++) tr += `<path d="M${M + R} ${Y(i * 5)}h${i % 5 ? -10 : -18}"/>`;
-  const svg = `<svg class="termo${mexe ? ' mexe' : ''}${baixo ? ' baixo' : ''}" viewBox="${largo ? '0 0 360 444' : '60 0 240 444'}"${ate === undefined ? '' : ` style="--y:${Y(ate)}"`} aria-hidden="true"><defs><clipPath id="tubo"><path d="${TUBO}"/></clipPath></defs><path class="vidro" d="${TUBO}"/><g clip-path="url(#tubo)">${nivel ? `<rect class="nivel merc" x="${M - 50}" y="0" width="100" height="500"/>` : ''}<circle class="merc" cx="${M}" cy="393" r="46"/><g class="tr">${tr}</g>${alvo === undefined ? '' : faixas(alvo)}</g><path class="borda" d="${TUBO}"/>${marcas ?? ''}${nivel ? `<g class="nivel"><path class="linha" d="M${M - 58} 0h116"/>${mexe ? `<rect class="pega" x="${M + 40}" y="-24" width="62" height="48" rx="14"/><path class="sobe" d="M${M + 62} -5l9 -9 9 9M${M + 62} 5l9 9 9 -9"/>` : ''}</g>` : ''}</svg>`;
-  return `<div class="escala"><p class="ex">${h.esc(d.escala[1])}</p>${mexe ? `<input class="tecla" id="nivel-${h.esc(d.k)}" type="range" min="0" max="100" step="1" value="50" aria-label="Palpite, de ${h.esc(d.escala[0])} a ${h.esc(d.escala[1])}">` : ''}${svg}<p class="ex">${h.esc(d.escala[0])}</p></div>`;
+  // As linhas das estações passam do desenho e enchem o vidro; a faixa do meio é onde o alvo aparece. O ponteiro e o botão seguem --y.
+  let tr = '', est = ''; for (let i = 0; i <= 20; i++) { const c = i % 5 ? 8 : 16; tr += `<path d="M${M + R} ${Y(i * 5)}h${-c}M${M - R} ${Y(i * 5)}h${c}"/>`; if (i % 2 === 0) est += `<path d="M-400 ${Y(i * 5)}h1160"/>`; }
+  const ondas = lado => `<path d="M${M + lado * 48} -8q${lado * 7} 8 0 16M${M + lado * 60} -15q${lado * 13} 15 0 30M${M + lado * 73} -22q${lado * 19} 22 0 44"/>`;
+  const svg = `<svg class="termo${mexe ? ' mexe' : ''}${baixo ? ' baixo' : ''}" viewBox="${largo ? '0 0 360 444' : '60 0 240 444'}"${ate === undefined ? '' : ` style="--y:${Y(ate)}"`} aria-hidden="true"><g class="est">${est}</g><rect class="faixa" x="${M - R}" y="${TOPO - 14}" width="${2 * R}" height="${BASE - TOPO + 28}" rx="9"/><g class="tr">${tr}</g>${alvo === undefined ? '' : faixas(alvo)}<rect class="borda" x="${M - R}" y="${TOPO - 14}" width="${2 * R}" height="${BASE - TOPO + 28}" rx="9"/><g class="botao"><circle class="roda" cx="${M}" cy="402" r="32"/><circle class="roda2" cx="${M}" cy="402" r="21"/><path class="risco" d="M${M} 384v12"/></g>${marcas ?? ''}${nivel ? `<g class="nivel"><path class="linha" d="M${M - 38} 0h${mexe ? 82 : 76}"/><g class="ondas">${ondas(-1)}${mexe ? '' : ondas(1)}</g>${mexe ? `<rect class="pega" x="${M + 40}" y="-24" width="62" height="48" rx="14"/><path class="sobe" d="M${M + 62} -5l9 -9 9 9M${M + 62} 5l9 9 9 -9"/>` : ''}</g>` : ''}</svg>`;
+  return `<div class="escala"><p class="ex">${h.esc(d.escala[1])}</p><div class="vidro">${mexe ? `<input class="tecla" id="nivel-${h.esc(d.k)}" type="range" min="0" max="100" step="1" value="50" aria-label="Palpite, de ${h.esc(d.escala[0])} a ${h.esc(d.escala[1])}">` : ''}${svg}</div><p class="ex">${h.esc(d.escala[0])}</p></div>`;
 }
 const conta = d => `<p class="sub">Dica ${d.rodada} de ${d.total}</p>`;
 const dito = (d, h) => d.voz ? `Escute a dica de ${h.nome(d.vez)}` : `“${h.esc(d.dica)}”`;
@@ -114,7 +115,7 @@ export default {
     const o = { nivel: g || joga(v, h), mexe, alvo: undefined };
     const fazer = meu ? (g ? 'Eles estão procurando o ponto. Não entregue!' : 'Esperando os palpites. Não entregue!') : h.telao || h.assiste ? (g ? 'O grupo procura o ponto.' : 'Cada um marca no próprio celular.') : mexe ? (g ? 'Combinem e arrastem até o ponto da dica.' : 'Arraste até o ponto da dica.') : 'Palpite travado. Esperando os outros.';
     let resto = '';
-    // Os outros estão procurando ao lado: o alvo fica atrás de um toque, e o termômetro só o desenha enquanto está aberto.
+    // Os outros estão procurando ao lado: o alvo fica atrás de um toque, e o mostrador só o desenha enquanto está aberto.
     if (meu) { const s = h.segredo('<b>O ponto está no azul escuro</b>', 'Ver o ponto de novo', 'alvo'); if (s.includes('aria-expanded="true"')) o.alvo = d.alvo; resto += s; }
     if (mexe) resto += g ? `<div class="pe"><button class="go" id="travar">Arraste para marcar</button><div class="pilha" id="confirma" hidden><p><b>Todo mundo concorda?</b></p><div class="seg"><button class="go" id="sim">Sim, travar</button><button id="nao">Ainda não</button></div></div></div>` : `<div class="pe"><button class="go" id="travar">Arraste para marcar</button></div>`;
     else if (joga(v, h) && !g) resto += `<div class="pe">${h.botao('Mudar meu palpite', 'destravar', {}, '')}</div>`;
@@ -136,16 +137,16 @@ export default {
       return `${!top ? '<h1>Ninguém pontuou</h1>' : `<div class="venceu" style="--p:${h.cor(l.find(j => j.pontos === top).id)}"><h1>${g.length > 1 ? g.slice(0, -1).join(', ') + ' e ' + g.at(-1) + ' empataram' : g[0] + ' ganhou'}</h1><p>${h.plural(top, 'ponto', 'pontos')}</p></div>`}${h.ranking()}`;
     }
     const m = d.max ? d.grupo / d.max : 0;
-    // O termômetro da partida: sobe até a parte dos pontos que o grupo fez.
-    return cena(`<h1>${m >= .75 ? 'Vocês pensam igual.' : m >= .5 ? 'Vocês se entendem bem.' : m >= .25 ? 'Vocês se entendem, às vezes.' : 'Cada cabeça, um termômetro.'}</h1><div class="total"><b>${d.grupo}</b><span>de ${d.max} pontos</span></div>`, `<div class="final">${escala({ escala: ['0', h.plural(d.max, 'ponto', 'pontos')], k: '' }, h, { nivel: true, ate: m * 100 })}</div>`);
+    // O mostrador da partida: o ponteiro sobe até a parte dos pontos que o grupo fez.
+    return cena(`<h1>${m >= .75 ? 'Vocês pensam igual.' : m >= .5 ? 'Vocês se entendem bem.' : m >= .25 ? 'Vocês se entendem, às vezes.' : 'Cada cabeça, uma estação.'}</h1><div class="total"><b>${d.grupo}</b><span>de ${d.max} pontos</span></div>`, `<div class="final">${escala({ escala: ['0', h.plural(d.max, 'ponto', 'pontos')], k: '' }, h, { nivel: true, ate: m * 100 })}</div>`);
   },
   liga(v, h, app, mudou) {
     clearTimeout(socorro); const emp = app.querySelector('#empacou');
     if (emp) socorro = setTimeout(() => { emp.hidden = false; }, Math.max(0, emp.dataset.pula - h.agora() + 150));
     if (v.tela === 'revelacao') {
       if (mudou) app.querySelector('.termo').classList.add('anima');
-      // Nome comprido encolhe para caber ao lado do tubo.
-      for (const t of app.querySelectorAll('.marca text')) { const w = t.getComputedTextLength(), cabe = h.telao ? 195 : 118; if (w > cabe) t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * cabe / w + 'px'; }
+      // Nome comprido encolhe para caber ao lado da faixa.
+      for (const t of app.querySelectorAll('.marca text')) { const w = t.getComputedTextLength(), cabe = h.telao ? 190 : 112; if (w > cabe) t.style.fontSize = parseFloat(getComputedStyle(t).fontSize) * cabe / w + 'px'; }
     }
     if (v.tela !== 'palpite') return;
     V = v; H = h; ligaDedo(); acerta();

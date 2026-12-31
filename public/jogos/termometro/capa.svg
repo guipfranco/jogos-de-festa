@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<rect width="400" height="260" fill="#10245a"/>
+<g fill="none" stroke="#1d3b86" stroke-width="13"><circle cx="312" cy="112" r="118"/><circle cx="312" cy="112" r="154"/><circle cx="312" cy="112" r="190"/></g>
+<!-- o rádio -->
+<g transform="translate(24 14) scale(.95)">
+<path d="M224 268V126c0-64 38-106 88-106s88 42 88 106v142z" fill="#081537" transform="translate(-7 5)"/>
+<path d="M224 268V126c0-64 38-106 88-106s88 42 88 106v142z" fill="#e2552f"/>
+<path d="M236 268V127c0-57 32-94 76-94s76 37 76 94v141" fill="none" stroke="#ffb938" stroke-width="5"/>
+<!-- o mostrador e os dois extremos -->
+<path d="M246 134a66 66 0 0 1 132 0c0 8-5 12-12 12H258c-7 0-12-4-12-12z" fill="#fff0cf"/>
+<path d="M312 134 338.800 79.200A61 61 0 0 1 364.800 103.500z" fill="#8db8ef"/><path d="M312 134 346.100 83.400A61 61 0 0 1 360.100 96.400z" fill="#143f96"/>
+<path d="m254.500 116 9 3M262 99.500l8 5.500M274 85.500l6 7.500M289.500 76l3.500 9M306 72l.5 9.500M322 72.500l-1.500 9" stroke="#10245a" stroke-width="4" stroke-linecap="round"/>
+<path d="M312 134 349 92" stroke="#e2552f" stroke-width="8" stroke-linecap="round"/><circle cx="312" cy="134" r="11" fill="#10245a"/>
+<circle cx="267" cy="131" r="5.500" fill="#e2552f"/><path d="M267 121v-1.500M267 142v-1M257 131h-1M278 131h-1M259.500 123.500l1 1M274.500 123.500l-1 1M259.500 138.500l1-1M274.500 138.500l-1-1" stroke="#e2552f" stroke-width="3" stroke-linecap="round"/>
+<path d="M357 121v20M348.300 126l17.400 10M348.300 136l17.400-10" stroke="#143f96" stroke-width="3.500" stroke-linecap="round"/>
+<!-- alto-falante e botões -->
+<g fill="#7d2412"><rect x="252" y="160" width="10" height="46" rx="5"/><rect x="270" y="160" width="10" height="46" rx="5"/><rect x="288" y="160" width="10" height="46" rx="5"/><rect x="307" y="160" width="10" height="46" rx="5"/><rect x="326" y="160" width="10" height="46" rx="5"/><rect x="344" y="160" width="10" height="46" rx="5"/><rect x="362" y="160" width="10" height="46" rx="5"/></g>
+<g stroke="#7d2412" stroke-width="4"><circle cx="277" cy="233" r="16" fill="#fff0cf"/><circle cx="347" cy="233" r="16" fill="#fff0cf"/><path d="m277 233-7-10M347 233l8-9" stroke="#10245a" stroke-width="5" stroke-linecap="round"/></g>
+</g>
+</svg>

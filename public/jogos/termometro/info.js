@@ -3,11 +3,11 @@ export const FAIXAS = [[4, 4], [10, 3], [16, 2]];
 // Até quantas pessoas a opção "Conforme a mesa" joga com um ponteiro só.
 export const JUNTOS_ATE = 8;
 export default {
-  nome: 'Sintonia', minutos: 25, tv: false, facil: false, melhor: [4, 10], resumo: 'Uma dica para acertar o ponto entre dois extremos.', min: 3, max: 16, cor: '#1a56b0', grupo: cfg => cfg.modo !== 'cada',
+  nome: 'Sintonia', minutos: 25, tv: false, facil: false, melhor: [4, 10], resumo: 'Ouça a dica e arraste o ponteiro até o ponto certo entre dois extremos.', min: 3, max: 16, cor: '#10245a', capa: { cor: '#10245a', tinta: '#fff0cf', tam: 1.3 }, grupo: cfg => cfg.modo !== 'cada',
   como: [
     'Uma pessoa vê em segredo um ponto entre dois extremos, como "Comida de rua ruim" e "Comida de rua boa".',
     'Ela dá uma dica curta que ficaria bem naquele ponto. Não vale número nem palavra da escala.',
-    'Os outros arrastam o termômetro até onde acham que é e travam.',
+    'Os outros arrastam o ponteiro até onde acham que é e travam.',
     'Quanto mais perto, mais pontos: 4, 3, 2 ou nada. No cada um por si, quem deu a dica ganha a média dos outros.',
     'Até 8 pessoas, o ponteiro é um só e os pontos são do grupo. Com 9 ou mais, é cada um por si. Dá para mudar nas opções.',
   ],

@@ -1,5 +1,5 @@
 export default {
-  nome: 'Drawful', minutos: 20, tv: true, facil: true, melhor: [4, 7], resumo: 'Desenhe uma frase maluca, invente títulos falsos e ache o verdadeiro.', min: 3, max: 8, cor: '#15803d',
+  nome: 'Drawful', minutos: 20, tv: true, facil: true, melhor: [4, 7], resumo: 'Desenhe uma frase maluca e invente títulos falsos para os desenhos dos outros.', min: 3, max: 8, cor: '#0f4a38', capa: { cor: '#0f4a38', tinta: '#fff3d6', tam: 1.15 },
   como: [
     'Cada pessoa desenha uma frase maluca que só ela vê. Não vale escrever no desenho.',
     'Os desenhos aparecem um a um, e todos, menos quem desenhou, inventam um título que pareça o verdadeiro.',

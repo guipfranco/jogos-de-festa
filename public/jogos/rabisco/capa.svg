@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<rect width="400" height="260" fill="#fbf4df"/>
+<!-- a página rasgada mostra o lápis vermelho por baixo -->
+<path d="M262 0l-7 12 5 15-9 13 6 17-8 12 7 18-10 14 6 16-7 13 7 17-9 15 5 14-8 16 7 13-8 17 6 15-7 13 5 14-4 16H400V0z" fill="#e0402f"/>
+<path d="M262 0l-7 12 5 15-9 13 6 17-8 12 7 18-10 14 6 16-7 13 7 17-9 15 5 14-8 16 7 13-8 17 6 15-7 13 5 14-4 16h-8l4-16-5-14 7-13-6-15 8-17-7-13 8-16-5-14 9-15-7-17 7-13-6-16 10-14-7-18 8-12-6-17 9-13-5-15 7-12z" fill="#fff"/>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<!-- folha 1: um cavalo -->
+<g transform="translate(222 7) rotate(-6 55 45)"><path d="M3 6h112v88H3z" fill="#8f1d12" stroke="none"/><path d="M0 0h112v90H0z" fill="#fff" stroke="none"/>
+<path d="M27 44c13-7 32-6 44-4l10-20 2-11 7 8 12 11-4 7-9-2-6 17c0 8-6 10-10 10H38c-10 0-13-8-11-16zM34 60l-3 23M45 60l1 23M68 60l-1 23M78 57l3 25M27 45c-10 0-12 11-8 22" stroke="#1f3da8" stroke-width="4.500"/><circle cx="89" cy="24" r="2.600" fill="#1f3da8"/><path d="m79 21-8 4M77 27l-8 4M74 33l-8 4" stroke="#e0402f" stroke-width="4"/></g>
+<!-- folha 2: está virando outra coisa -->
+<g transform="translate(288 72) rotate(7 55 45)"><path d="M-3 6h112v88H-3z" fill="#8f1d12" stroke="none"/><path d="M0 0h112v90H0z" fill="#fff" stroke="none"/>
+<path d="M18 40h64v13H18zM24 53v30M36 53v30M66 53v30M77 53v30M74 40l4-22h21v13H88l-3 9M18 43c-9 1-10 11-7 18" stroke="#1f3da8" stroke-width="4.500"/><circle cx="87" cy="24" r="2.600" fill="#1f3da8"/><path d="M76 20h-8M75 27h-8M74 34h-8" stroke="#e0402f" stroke-width="4"/></g>
+<!-- folha 3: uma mesa -->
+<g transform="translate(236 150) rotate(-4 65 48)"><path d="M3 6h132v100H3z" fill="#8f1d12" stroke="none"/><path d="M0 0h132v110H0z" fill="#fff" stroke="none"/>
+<path d="M12 47h108v13H12zM21 60v31M111 60v31M92 47l-4-15h20l-4 15" stroke="#1f3da8" stroke-width="5"/><path d="M98 32V20" stroke="#1f3da8" stroke-width="4"/><path d="M98 19c-9 2-13-6-6-9 0-8 12-8 12 0 8 2 4 11-6 9z" fill="#e0402f" stroke="#e0402f" stroke-width="3"/><path d="M12 50c-7 3-7 13-4 20" stroke="#1f3da8" stroke-width="4"/></g>
+<g stroke="#fbf4df" stroke-width="6"><path d="M334 22c22 2 34 12 38 32M360 45l13 12 9-15"/><path d="M389 172c2 20-1 28-5 36M374 194l9 16 12-13"/></g>
+</g>
+</svg>

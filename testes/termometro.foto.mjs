@@ -38,7 +38,7 @@ await comSala('termometro', ['Ana', 'Beto', 'Maria Fernanda S'], async ({ p, tel
   await dorme(2000); await foto(p[0], '11-juntos-fim'); await foto(telao, '12-juntos-fim-telao');
 
   // Cada um por si, com 16 pessoas; 13 delas direto pela API.
-  await toca(p[0], 'Trocar de jogo'); await p[0].locator('dialog').getByRole('button', { name: 'Termômetro' }).click(); await tela(p[0], 'lobby'); await toca(p[0], 'Cada um por si');
+  await toca(p[0], 'Trocar de jogo'); await p[0].locator('dialog').getByRole('button', { name: 'Sintonia' }).click(); await tela(p[0], 'lobby'); await toca(p[0], 'Cada um por si');
   const nomes = ['João', 'Guilhermina Alves', 'Zé', 'Tia Cida', 'Wanderley', 'Bia', 'Rô', 'Marcão da Kombi', 'Lu', 'Dona Neusa', 'Pedro', 'Iara', 'Wellington Gomes'], tk = [];
   for (const nome of nomes) tk.push((await post('entrar', { nome })).token);
   // Sorteia de novo até a vez cair num celular aberto.

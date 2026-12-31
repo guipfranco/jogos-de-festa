@@ -1,5 +1,5 @@
 export default {
-  nome: 'Telestrations', minutos: 20, tv: true, facil: true, melhor: [4, 10], resumo: 'Frase vira desenho, que vira frase, que vira desenho.', min: 3, max: 12, cor: '#00677a',
+  nome: 'Telestrations', minutos: 20, tv: true, facil: true, melhor: [4, 10], resumo: 'Desenhe a frase que chegou ou adivinhe o desenho. No fim, vejam no que deu.', min: 3, max: 12, cor: '#1f3da8', capa: { cor: '#fbf4df', tinta: '#1f3da8', tam: .98 },
   como: [
     'Cada pessoa começa um caderno com uma frase.',
     'O caderno troca de mão: quem recebe uma frase desenha, quem recebe um desenho escreve o que está vendo.',
