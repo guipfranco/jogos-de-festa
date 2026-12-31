@@ -2,12 +2,12 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Jogos de festa</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><link rel="stylesheet" href="/base.css"></head>
 <body><main id="app"></main><div id="aviso" role="status"></div>
 <script type="module">
-import{INFO}from'/jogos/indice.js';import{ORIGINAL,inspirado}from'/jogos/originais.js';
+import{INFO,LISTA}from'/jogos/indice.js';import{ORIGINAL,inspirado}from'/jogos/originais.js';
 const app=document.getElementById('app'),esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 let id=new URLSearchParams(location.search).get('jogo');
 function mostra(){const i=INFO[id];
  app.innerHTML=i?`<div class="topo"><button class="link" id="volta">Todos os jogos</button></div><h1>${esc(i.nome)}</h1><p>${esc(i.resumo)}</p><p class="sub">De ${i.min} a ${i.max} pessoas. ${esc(inspirado(id))}.</p><ol>${i.como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${i.umCelular?`<a class="bt" href="${i.umCelular}">Jogar com um celular só</a>`:''}<form class="pe" id="cria"><label for="nome"><b>Seu nome</b></label><input id="nome" maxlength="16" autocomplete="given-name" required><button class="go">Criar sala</button></form>`
- :`<h1>Jogos de festa</h1><p>Todo mundo na mesma sala, cada um no seu celular.</p><div class="jogos">${Object.entries(INFO).map(([k,i])=>`<button data-id="${k}" style="--j:${i.cor}">${esc(i.nome)}<span class="orig">Tipo ${esc(ORIGINAL[k]?.[0]??'')}</span><span>${esc(i.resumo)} De ${i.min} a ${i.max}.</span></button>`).join('')}</div><form class="pe" id="entra"><label for="cod"><b>Já tem uma sala? Código de 4 letras</b></label><input id="cod" maxlength="4" pattern="[A-Za-z]{4}" autocomplete="off" autocapitalize="characters" required><button>Entrar</button></form>`;
+ :`<h1>Jogos de festa</h1><p>Todo mundo na mesma sala, cada um no seu celular.</p><div class="jogos">${LISTA.map(([k,i])=>`<button data-id="${k}" style="--j:${i.cor}">${esc(i.nome)}<span class="orig">Tipo ${esc(ORIGINAL[k]?.[0]??'')}</span><span>${esc(i.resumo)} De ${i.min} a ${i.max}.</span></button>`).join('')}</div><form class="pe" id="entra"><label for="cod"><b>Já tem uma sala? Código de 4 letras</b></label><input id="cod" maxlength="4" pattern="[A-Za-z]{4}" autocomplete="off" autocapitalize="characters" required><button>Entrar</button></form>`;
  app.style.setProperty('--j',i?.cor??'#333')}
 app.onclick=e=>{const b=e.target.closest('[data-id]');if(b){id=b.dataset.id;mostra();scrollTo(0,0)}if(e.target.id==='volta'){id=null;mostra()}};
 app.onsubmit=async e=>{e.preventDefault();if(e.target.id==='entra')return location.href='/s/'+document.getElementById('cod').value.toUpperCase();

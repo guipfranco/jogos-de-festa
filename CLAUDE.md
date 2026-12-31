@@ -25,7 +25,7 @@ Jogos para jogar na mesma sala física, cada pessoa no próprio celular e, se ho
 - `v`: `eu` (meu id ou null), `host`, `jog`, `cfg`, `d` (o que a sua `visao` devolveu), `fimEm`. O cabeçalho com relógio e menu já vem da base.
 - `h`: `esc` (use em TODO texto que veio de gente), `botao(texto, acao, dados, classe, atributos)`, `gente(ids, idsProntos)`, `ranking()`, `nome(id)` (já escapado), `cor(id)`, `plural`, `telao` (letra grande, sem botões), `assiste` (quem não joga: sem botões), `manda(acao, dados)`, `aviso(texto)`.
 - `<form data-f="acao">` manda os campos pelo `name`. Campo com `id` guarda o que está sendo digitado quando a sala muda; dê id diferente a cada rodada (ex.: `resp-3`).
-- `liga` roda depois de cada desenho, para controles próprios (arrastar etc.).
+- `liga` roda depois de cada desenho, para controles próprios (arrastar etc.). Só há novo desenho quando o HTML muda: dado que o controle precisa receber tem de aparecer no HTML (ex.: num `data-`).
 - O telão é opcional: o jogo tem de funcionar só com celulares. Tudo que é público também aparece no celular.
 - Estilo em `estilo.css`, sempre com `[data-jogo=<id>]` na frente. Cores: `--j` (do jogo), `--tinta`, `--linha`, `--cinza`, `--fundo`.
 

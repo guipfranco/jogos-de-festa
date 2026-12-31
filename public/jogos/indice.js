@@ -15,3 +15,5 @@ import mind from './mind/info.js';
 import fatos from './fatos/info.js';
 import camelo from './camelo/info.js';
 export const INFO = { impostor, duelo, umadica, lorota, termometro, espioes, crime, fileira, rabisco, sintonia, fogos, fios, topten, mind, fatos, camelo };
+// Os que aparecem na lista. Esqueleto (uma frase só em `como`) fica de fora até ficar pronto.
+export const LISTA = Object.entries(INFO).filter(([, i]) => i.como.length > 1);

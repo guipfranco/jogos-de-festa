@@ -1,1 +1,14 @@
-export default { nome: 'Telefone Rabiscado', resumo: 'Frase vira desenho, que vira frase, que vira desenho.', min: 3, max: 12, cor: '#00677a', como: ['Em construção.'], cfg: {} };
+export default {
+  nome: 'Telefone Rabiscado', resumo: 'Frase vira desenho, que vira frase, que vira desenho.', min: 3, max: 12, cor: '#00677a',
+  como: [
+    'Cada pessoa começa um caderno com uma frase.',
+    'O caderno troca de mão: quem recebe uma frase desenha, quem recebe um desenho escreve o que está vendo.',
+    'Ninguém vê o que veio antes, só a última página. Não vale escrever letras no desenho.',
+    'No fim, os cadernos são abertos página por página, e cada um vota no melhor momento.',
+  ],
+  cfg: {
+    etapas: { rotulo: 'Quantas vezes o caderno troca de mão', padrao: 6, opcoes: [['volta', 'Volta completa'], [6, 'Até 6'], [4, 'Até 4']] },
+    desenhar: { rotulo: 'Tempo para desenhar', padrao: 90, opcoes: [[60, '60 s'], [90, '90 s'], [120, '120 s']] },
+    escrever: { rotulo: 'Tempo para escrever', padrao: 45, opcoes: [[30, '30 s'], [45, '45 s'], [60, '60 s']] },
+  },
+};

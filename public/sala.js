@@ -1,5 +1,5 @@
 // Página da sala, comum a todos os jogos. Cada jogo entrega as telas em /jogos/<id>/telas.js; o contrato está no CLAUDE.md.
-import{INFO}from'/jogos/indice.js';import{ORIGINAL,inspirado}from'/jogos/originais.js';
+import{INFO,LISTA}from'/jogos/indice.js';import{ORIGINAL,inspirado}from'/jogos/originais.js';
 const $=id=>document.getElementById(id),app=$('app'),dlg=$('dlg'),cod=location.pathname.slice(3).toUpperCase(),chave='sala-'+cod;
 const PES=['#c62828','#1565c0','#2e7d32','#8e24aa','#b85c00','#00838f','#ad1457','#4e6b00','#5d4037','#3949ab','#00695c','#a0405c','#546e7a','#7b5e00','#6a1b9a','#1b5e20','#0277bd','#bf360c','#455a64','#880e4f'];
 let naPausa={},token=ler(chave),V=null,ws=null,dif=0,melhor=1e9,telao=sessionStorage.getItem('telao')===cod,html='',antes='',T=null,Tid='',avisoT,volta,acordado;
@@ -65,7 +65,7 @@ const emGrupo=()=>{const g=INFO[V.jogo].grupo;return typeof g==='function'?g(V.c
 const LOC={fecha:()=>dlg.close(),
  telao(){telao=!telao;telao?sessionStorage.setItem('telao',cod):sessionStorage.removeItem('telao');const w=ws;ws=null;w?.close();V=null;desenha();liga()},
  menu(){const jogando=!['lobby','fim'].includes(V.tela);abre(`<h2>Como se joga</h2><ol>${INFO[V.jogo].como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${emGrupo()?'':h.ranking()}${V.host&&jogando?`${V.fimEm?h.botao('Pausar','pausar',{},''):''}${h.botao('Seguir sem esperar quem falta','seguir',{},'')}${V.jog.filter(j=>!j.dono).map(j=>h.botao('Tirar '+esc(j.nome),'tirar',{id:j.id},'link')).join('')}${h.botao('Encerrar e voltar para a sala','lobby',{},'')}`:''}`)},
- trocar(){abre(`<h2>Trocar de jogo</h2>${Object.entries(INFO).map(([k,i])=>h.botao(`${esc(i.nome)}<small>Tipo ${esc(ORIGINAL[k]?.[0]??'')}</small>`,'escolher',{jogo:k},k===V.jogo?'go':'')).join('')}`)}};
+ trocar(){abre(`<h2>Trocar de jogo</h2>${LISTA.map(([k,i])=>h.botao(`${esc(i.nome)}<small>Tipo ${esc(ORIGINAL[k]?.[0]??'')}</small>`,'escolher',{jogo:k},k===V.jogo?'go':'')).join('')}`)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-loc]');if(!b||b.disabled)return;if(b.dataset.loc)return LOC[b.dataset.loc]();if(dlg.contains(b))dlg.close();manda(b.dataset.a,JSON.parse(b.dataset.m||'{}'))});
 // <form data-f="acao">: manda os campos pelo name.
 app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;

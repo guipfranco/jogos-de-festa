@@ -1,1 +1,51 @@
-/* Só regras que começam com [data-jogo=rabisco] */
+/* Só regras que começam com [data-jogo=rabisco]. O editor traz o próprio estilo (desenho.js). */
+[data-jogo=rabisco]{--fundo:#e9eff0}
+[data-jogo=rabisco] h1{font-size:30px}[data-jogo=rabisco] .topo .link{flex:none}
+[data-jogo=rabisco] .folha{background:#fff;border-radius:6px;box-shadow:0 1px 5px #0003;overflow:hidden;width:100%;margin-inline:auto}
+[data-jogo=rabisco] .desenho{display:block;width:100%;height:auto}
+[data-jogo=rabisco] textarea{font-size:22px;line-height:1.3;resize:none;min-height:80px}
+[data-jogo=rabisco] .sug{min-height:56px;justify-items:start;text-align:left;font-weight:400;color:var(--tinta)}[data-jogo=rabisco] .sug[aria-pressed=true]{color:#fff}
+/* Folha pautada para as frases. */
+[data-jogo=rabisco] .linhas{--h:1.4em;padding:0 .7em;line-height:var(--h);font-size:30px;font-weight:700;background:repeating-linear-gradient(#fff 0 calc(var(--h) - 1px),#b9d3dc calc(var(--h) - 1px) var(--h));border-radius:6px;box-shadow:0 1px 5px #0003;text-wrap:wrap}
+/* Desenhar: cabe inteiro em 360 x 640. */
+[data-jogo=rabisco] main:has(.mesa){padding-bottom:10px;gap:4px}
+[data-jogo=rabisco] .mesa{display:flex;flex-direction:column;gap:8px;flex:1}
+[data-jogo=rabisco] .tema{font-size:24px;line-height:1.15}[data-jogo=rabisco] .tema.longa{font-size:20px}[data-jogo=rabisco] .tema small{color:var(--j);font-size:inherit}
+[data-jogo=rabisco] #ed{flex:1;min-height:336px;contain:size}[data-jogo=rabisco] #ed .ed{margin-inline:auto}[data-jogo=rabisco] #ed canvas{box-shadow:0 1px 5px #0003}
+[data-jogo=rabisco] #ed .ed-l{width:min(100vw,524px);margin-inline:calc(50% - min(50vw,262px))}
+[data-jogo=rabisco] .olha{display:grid;gap:12px}[data-jogo=rabisco] .olha .folha{width:min(100%,max(200px,100dvh - 330px))}
+/* Apresentação. */
+[data-jogo=rabisco] .cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px}[data-jogo=rabisco] .cab .sub{flex:none}
+[data-jogo=rabisco] main[data-tela=voto] .cab{display:grid;gap:4px}
+[data-jogo=rabisco] .pontos{display:flex;gap:5px}[data-jogo=rabisco] .pontos i{flex:1;height:6px;border-radius:3px;background:#b7c6ca}[data-jogo=rabisco] .pontos .foi{background:var(--j)}
+[data-jogo=rabisco] .pg{display:grid;gap:8px;align-content:start}[data-jogo=rabisco] .so{flex:1;align-content:center}[data-jogo=rabisco] .so .linhas{font-size:38px}
+[data-jogo=rabisco] .cita{font-size:22px;font-weight:700;line-height:1.2}
+[data-jogo=rabisco] .pg .folha{width:min(100%,max(220px,100dvh - 330px))}
+[data-jogo=rabisco] .fr .folha{width:min(100%,max(210px,100dvh - 396px))}[data-jogo=rabisco] .fr .linhas{font-size:24px}[data-jogo=rabisco] .fr .longa{font-size:20px}
+[data-jogo=rabisco] .branca{display:grid;place-items:center;aspect-ratio:1;padding:12%;text-align:center;font-size:26px;color:var(--cinza)}
+[data-jogo=rabisco] .chega .nova{animation:rabisco-chega .45s .25s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes rabisco-chega{from{opacity:0;transform:translateY(18px) rotate(-1.5deg)}}
+[data-jogo=rabisco] main[data-tela=pagina] .pe{position:sticky;bottom:0;margin-inline:-18px;padding:10px 18px;background:var(--fundo);text-align:center}
+/* Votação. */
+[data-jogo=rabisco] .album{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+[data-jogo=rabisco] .mini{display:grid;grid-template-rows:1fr auto;place-items:stretch;gap:0;padding:0;overflow:hidden;border:2px solid var(--j);border-radius:10px;background:#fff;color:var(--tinta);text-align:center;min-height:120px}
+[data-jogo=rabisco] .mini.apaga{border-color:transparent}[data-jogo=rabisco] .mini.escolhi{outline:4px solid var(--j)}
+[data-jogo=rabisco] .tx{display:grid;place-content:center;padding:10px;font-size:18px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+[data-jogo=rabisco] .de{padding:5px 8px;font-size:16px;font-weight:400;line-height:1.25;background:color-mix(in srgb,var(--j) 12%,#fff)}[data-jogo=rabisco] .apaga .tx{color:var(--cinza)}
+[data-jogo=rabisco] .top{display:grid;gap:28px}[data-jogo=rabisco] .votos{font-size:22px;font-weight:800;color:var(--j)}[data-jogo=rabisco] .top .linhas{font-size:24px}
+[data-jogo=rabisco] .quadro{margin-top:14px}
+/* Telão: a página de um lado, quem fez e a frase do outro. */
+[data-jogo=rabisco] .telao h1{font-size:1.9em}
+[data-jogo=rabisco] .telao>.pg:is(.des,.fr,.vazia){grid-template:auto 1fr/1fr auto;column-gap:4vw;flex:1}
+[data-jogo=rabisco] .telao>.pg .folha{width:68vh}[data-jogo=rabisco] .telao>.pg:is(.des,.fr,.vazia) .folha{grid-area:1/2/3/3}
+[data-jogo=rabisco] .telao .cita{font-size:1.9em;align-self:end}[data-jogo=rabisco] .telao .fez{font-size:1.3em}
+[data-jogo=rabisco] .telao .des .cita{align-self:start}[data-jogo=rabisco] .telao .linhas{font-size:2.1em;align-self:start}[data-jogo=rabisco] .telao .so .linhas{font-size:3em}
+[data-jogo=rabisco] .telao .branca{font-size:1.5em}[data-jogo=rabisco] .telao .pontos i{height:1vh}
+[data-jogo=rabisco] .telao .album{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4vh}[data-jogo=rabisco] .telao .mini{border-color:transparent;min-height:0;width:26vh}[data-jogo=rabisco] .telao .mini:not(:has(svg)){min-height:30vh}
+[data-jogo=rabisco] .telao .cheio .mini{width:19vh}[data-jogo=rabisco] .telao .cheio .mini:not(:has(svg)){min-height:22vh}
+[data-jogo=rabisco] .telao .tx{font-size:.95em}[data-jogo=rabisco] .telao .cheio .tx{font-size:.72em;padding:.4em}[data-jogo=rabisco] .telao .de{font-size:.72em}[data-jogo=rabisco] .telao:has(.album) .gente{font-size:.7em}
+[data-jogo=rabisco] .telao .cheio .de{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-jogo=rabisco] .telao .top{grid-template-columns:repeat(3,1fr);gap:3vw}[data-jogo=rabisco] .telao .top .pg{gap:.3em}[data-jogo=rabisco] .telao .top .folha{width:30vh;margin:0}
+[data-jogo=rabisco] .telao .top :is(.cita,.linhas){font-size:.85em}[data-jogo=rabisco] .telao .top :is(.votos,.fez){font-size:.85em}
+[data-jogo=rabisco] .telao .quadro{margin:auto 0 0}[data-jogo=rabisco] .telao .quadro h2{font-size:.85em}[data-jogo=rabisco] .telao .quadro .rank{font-size:.68em;columns:4;column-gap:3em}[data-jogo=rabisco] .telao .quadro li{padding:.1em 0;break-inside:avoid}
+[data-jogo=rabisco] main.telao[data-tela=fim]{gap:1.5vh}[data-jogo=rabisco] .telao[data-tela=fim] h1{font-size:1.5em}[data-jogo=rabisco] .telao[data-tela=fim] .pe{padding:0;margin:0;font-size:.7em}
