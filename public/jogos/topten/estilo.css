@@ -1,50 +1,63 @@
-/* Só regras que começam com [data-jogo=topten] */
-[data-jogo=topten] .menor{font-size:26px}
+/* Top Ten: do quase nada ao exagero total. Noite roxa, fogo, e a mesma carinha que esquenta de 1 a 10. */
+body[data-jogo=topten]{--fundo:#25093f;--papel:#3a1560;--tinta:#fff3df;--cinza:#d3bbe6;--linha:#6a409a;--canto:18px;--naj:#25093f;--noite:#25093f;--escala:linear-gradient(90deg,#ffedb3 10%,#ffe28a 0 20%,#ffd55f 0 30%,#ffc53d 0 40%,#ffb02b 0 50%,#ff9a24 0 60%,#ff8220 0 70%,#ff6b24 0 80%,#fb5130 0 90%,#f2383f 0)}
+[data-jogo=topten] main{border-top:10px solid;border-image:var(--escala) 1}
+[data-jogo=topten] h1{font-size:27px;line-height:1.15}[data-jogo=topten] .menor{font-size:23px}[data-jogo=topten] h2{line-height:1.25}
+[data-jogo=topten] #aviso{color:var(--noite)}
+[data-jogo=topten] button.go,[data-jogo=topten] .temas button{border:0;box-shadow:0 5px 0 #a33a00}[data-jogo=topten] :is(button.go,.temas button):active{transform:translateY(5px);box-shadow:none}
+[data-jogo=topten] button:disabled:not([aria-pressed=true]){background:#40225f;color:var(--cinza);box-shadow:none}
+[data-jogo=topten] .segredo-base{border-width:3px;background:var(--papel)}
+[data-jogo=topten] .gente li:not(.falta){background:var(--p);border-color:#fff6;color:#fff}[data-jogo=topten] .gente .falta{border-color:color-mix(in srgb,var(--p) 55%,#fff)}[data-jogo=topten] .gente li:not(.falta) small{color:#fff}
+[data-jogo=topten] .carinha{display:block;flex:none;width:44px;height:44px;overflow:visible}
 [data-jogo=topten] .conta{display:flex;justify-content:space-between;align-items:center;gap:12px}
-[data-jogo=topten] .vidas{display:flex;align-items:center;gap:5px;font-size:16px;color:var(--cinza)}[data-jogo=topten] .vidas span{margin-right:3px}
-[data-jogo=topten] .vidas i{width:.95em;height:.95em;border:2px solid var(--j);border-radius:50%}[data-jogo=topten] .vidas .tem{background:var(--j)}
+/* Cada vida é uma chama. */
+[data-jogo=topten] .vidas{--chama:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M10.500 0C12 5 19 8.500 19 15.500 19 20.500 15 24 10 24S1 20.500 1 15.500C1 12 3 9.500 4.500 8 5 10.500 6 11.500 7.500 12 7 7.500 8 3 10.500 0z'/%3E%3C/svg%3E") center/contain no-repeat;display:flex;align-items:center;gap:4px;font-size:16px;color:var(--cinza)}[data-jogo=topten] .vidas span{margin-right:3px}
+[data-jogo=topten] .vidas i{width:1em;height:1.2em;background:#6a409a;-webkit-mask:var(--chama);mask:var(--chama)}[data-jogo=topten] .vidas .tem{background:linear-gradient(#ff5a24 30%,#ffc53d)}
 [data-jogo=topten] .vidas .caiu{animation:tt-cai .5s 1.2s both}
-[data-jogo=topten] .tema{display:grid;gap:10px;padding:14px;border-radius:14px;background:#fbe6dc}
-[data-jogo=topten] .pontas{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:17px;line-height:1.25}
-[data-jogo=topten] .pontas b{display:block;font-size:24px;line-height:1.1;color:var(--j)}[data-jogo=topten] .pontas p+p{text-align:right}
-[data-jogo=topten] .regua i{font-style:normal;font-size:15px;text-align:center;padding:3px 0;border-radius:6px;background:#fff}[data-jogo=topten] .regua .eu{background:var(--j);color:#fff;font-weight:800;font-size:20px;padding:5px 0}
-[data-jogo=topten] .num{font-size:60px;line-height:1;color:var(--j);font-variant-numeric:tabular-nums}
+/* O tema: cartão que vai do amarelo ao fogo, como a escala. */
+[data-jogo=topten] .tema{display:grid;gap:8px;padding:14px;border-radius:var(--canto);background:linear-gradient(100deg,#ffdf7d,#ffb02b 45%,#ff7a1a);color:var(--noite)}
+[data-jogo=topten] .regua{display:flex;align-items:center;gap:8px}[data-jogo=topten] .regua b{font:400 26px/1 var(--titulo)}[data-jogo=topten] .regua i{flex:1;height:18px;margin:0 4px;background:var(--noite);clip-path:polygon(0 42%,100% 0,100% 100%,0 58%)}
+[data-jogo=topten] .pontas{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:17px;line-height:1.25;font-weight:600}[data-jogo=topten] .pontas p+p{text-align:right}
+[data-jogo=topten] .meu{display:flex;align-items:center;justify-content:center;gap:16px}[data-jogo=topten] .meu .carinha{width:96px;height:96px}[data-jogo=topten] .num{font:400 76px/1 var(--titulo);color:var(--j)}
 /* Quando alguém sai da ordem, o erro e o título seguinte ocupam o mesmo lugar: a lista não pula quando um troca pelo outro. */
-[data-jogo=topten] .titulo{display:grid}[data-jogo=topten] .titulo>*{grid-area:1/1}[data-jogo=topten] main :is(.titulo.erro>h1,.titulo.errou>.fora){visibility:hidden;animation:none}[data-jogo=topten] main .titulo.errou>h1{animation:none}
-[data-jogo=topten] main:not(.telao) .titulo{position:sticky;top:0;z-index:2;padding:6px 0;background:var(--fundo)}[data-jogo=topten] main:not(.telao) .titulo h1{font-size:28px}
-[data-jogo=topten] .fora{display:grid;gap:4px;color:#a31515}[data-jogo=topten] .fora p{display:flex;align-items:center;gap:10px;font-weight:700}
-[data-jogo=topten] .fora i{width:1.7em;height:1.7em;border:4px solid #c21b1b;border-radius:50%;animation:tt-pisca .5s 1.5s 4 both}
-[data-jogo=topten] .temas{display:grid;gap:14px}[data-jogo=topten] .temas button{justify-items:start;gap:8px;padding:16px;text-align:left;font-size:21px}[data-jogo=topten] .temas span{font-weight:400;font-size:17px;color:var(--tinta)}[data-jogo=topten] .temas span b{color:var(--j)}
-[data-jogo=topten] .notas label{display:grid;grid-template-columns:124px 1fr;gap:10px;align-items:center}[data-jogo=topten] .notas label span{display:grid;line-height:1.2;padding-left:10px;border-left:5px dashed var(--p)}[data-jogo=topten] .notas .foi span{border-left-style:solid}
-[data-jogo=topten] .notas b{font-size:16px;overflow-wrap:anywhere}[data-jogo=topten] .notas small{font-size:14px}[data-jogo=topten] .notas input{min-height:48px}
+[data-jogo=topten] .titulo{display:grid;align-items:center}[data-jogo=topten] .titulo>*{grid-area:1/1}[data-jogo=topten] main :is(.titulo.erro>h1,.titulo.errou>.fora){visibility:hidden;animation:none}[data-jogo=topten] main .titulo.errou>h1{animation:none}
+[data-jogo=topten] main:not(.telao) .titulo{position:sticky;top:0;z-index:2;padding:6px 0;background:var(--fundo)}[data-jogo=topten] main:not(.telao) .titulo h1{font-size:25px}
+[data-jogo=topten] .fora{display:grid;gap:4px;padding:10px 14px;border-radius:var(--canto);background:#c3122f;color:#fff}[data-jogo=topten] main:not(.telao) .fora h1{font-size:21px}[data-jogo=topten] .fora p{margin-top:4px;display:flex;align-items:center;gap:10px;font-weight:700}
+[data-jogo=topten] .fora i{width:1.3em;height:1.5em;background:#7d0a1d;-webkit-mask:var(--chama);mask:var(--chama);--chama:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M10.500 0C12 5 19 8.500 19 15.500 19 20.500 15 24 10 24S1 20.500 1 15.500C1 12 3 9.500 4.500 8 5 10.500 6 11.500 7.500 12 7 7.500 8 3 10.500 0z'/%3E%3C/svg%3E") center/contain no-repeat;animation:tt-apaga 1.2s 1.6s both}
+[data-jogo=topten] .temas{display:grid;gap:16px}[data-jogo=topten] .temas button{justify-items:start;gap:8px;padding:16px;background:linear-gradient(100deg,#ffdf7d,#ffb02b 45%,#ff7a1a);color:var(--noite);text-align:left;font-size:21px}[data-jogo=topten] .temas span{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px}[data-jogo=topten] .temas span b{flex:none;font:400 20px/1 var(--titulo)}[data-jogo=topten] .temas .carinha{width:34px;height:34px}
+[data-jogo=topten] .notas label{display:grid;grid-template-columns:124px 1fr;gap:10px;align-items:center}[data-jogo=topten] .notas label span{display:grid;line-height:1.2;padding-left:10px;border-left:6px dashed color-mix(in srgb,var(--p) 60%,#fff)}[data-jogo=topten] .notas .foi span{border-left-style:solid}
+[data-jogo=topten] .notas b{font-size:16px;overflow-wrap:anywhere}[data-jogo=topten] .notas small{font-size:14px}[data-jogo=topten] .notas input{min-height:48px}[data-jogo=topten] input::placeholder{color:var(--cinza)}
+/* A fila sobe em degraus: cada lugar é um pouco maior que o anterior. */
 [data-jogo=topten] .fila{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-[data-jogo=topten] .fila li{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 10px;border:2px solid var(--p,var(--linha));border-radius:10px;background:color-mix(in srgb,var(--p,#fff) 10%,#fff)}
-[data-jogo=topten] .fila .vaga{border-style:dashed;background:none}[data-jogo=topten] .lugar{width:2em;font-weight:800;font-variant-numeric:tabular-nums}
-[data-jogo=topten] .quem{flex:1;display:grid;justify-items:start;line-height:1.2;text-align:left}[data-jogo=topten] .quem small{font-size:15px;color:var(--cinza);overflow-wrap:anywhere}
-[data-jogo=topten] .arruma li{padding:0 0 0 10px;min-height:52px}[data-jogo=topten] .arruma button{border:0;background:none;color:var(--tinta);min-height:48px}
-[data-jogo=topten] .arruma .quem{padding:4px 6px;align-content:center}[data-jogo=topten] .arruma .move{width:46px;padding:0;border-left:2px solid var(--linha);border-radius:0}
-[data-jogo=topten] .arruma .solta{padding:0;border-style:dashed;background:#fff}[data-jogo=topten] .arruma .solta .quem{padding:4px 14px}
-[data-jogo=topten] .seta{width:13px;height:13px;border:solid var(--tinta);border-width:4px 0 0 4px;transform:translateY(3px) rotate(45deg)}[data-jogo=topten] .desce{transform:translateY(-3px) rotate(225deg)}
-[data-jogo=topten] .mostra li{padding-right:6px}[data-jogo=topten] .mostra .vez{outline:4px solid var(--j);outline-offset:1px;scroll-margin:110px 0 90px}[data-jogo=topten] .mostra .agora{scroll-margin:110px 0 90px}
+[data-jogo=topten] .fila li{--d:0;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 10px;border:2px solid transparent;border-radius:12px;background:var(--p,transparent);color:#fff}
+[data-jogo=topten] main:not(.telao) :is(.mostra,.fila:not(.arruma)) li{margin-left:calc(var(--d)*4px)}[data-jogo=topten] .fila li:nth-child(1){--d:8}[data-jogo=topten] .fila li:nth-child(2){--d:7}[data-jogo=topten] .fila li:nth-child(3){--d:6}[data-jogo=topten] .fila li:nth-child(4){--d:5}[data-jogo=topten] .fila li:nth-child(5){--d:4}[data-jogo=topten] .fila li:nth-child(6){--d:3}[data-jogo=topten] .fila li:nth-child(7){--d:2}[data-jogo=topten] .fila li:nth-child(8){--d:1}
+[data-jogo=topten] .fila .vaga{border:2px dashed var(--linha);color:var(--cinza)}[data-jogo=topten] .lugar{width:2em;font-weight:800;font-variant-numeric:tabular-nums}
+[data-jogo=topten] .quem{flex:1;display:grid;justify-items:start;line-height:1.2;text-align:left}[data-jogo=topten] .quem small{font-size:15px;color:inherit;overflow-wrap:anywhere}
+[data-jogo=topten] .arruma li{padding:0 0 0 10px;min-height:52px}[data-jogo=topten] .arruma button{border:0;background:none;color:inherit;min-height:48px}
+[data-jogo=topten] .arruma .quem{padding:4px 6px;align-content:center}[data-jogo=topten] .arruma .move{width:46px;padding:0;border-left:2px solid #ffffff59;border-radius:0}[data-jogo=topten] .arruma .move:disabled{background:none;opacity:.4}
+[data-jogo=topten] .arruma .solta{padding:0;border:2px dashed var(--cinza);border-left:12px solid var(--p);background:var(--papel)}[data-jogo=topten] .arruma .solta .quem{padding:4px 14px}
+[data-jogo=topten] .seta{width:13px;height:13px;border:solid currentColor;border-width:4px 0 0 4px;transform:translateY(3px) rotate(45deg)}[data-jogo=topten] .desce{transform:translateY(-3px) rotate(225deg)}
+[data-jogo=topten] .mostra li{padding-right:6px}[data-jogo=topten] .mostra .vez{outline:4px solid #ffd55f;outline-offset:1px;scroll-margin:110px 0 90px}[data-jogo=topten] .mostra .agora{scroll-margin:110px 0 90px}
 /* O destaque só passa para a próxima pessoa quando o suspense acaba. */
 [data-jogo=topten] .mostra .agora+.vez{animation:tt-vez .2s 1.4s both}
-[data-jogo=topten] .carta{display:grid;place-items:center;width:52px;height:40px;border-radius:8px;background:#fff;border:2px dashed var(--linha);color:var(--cinza);font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
-[data-jogo=topten] .aberto .carta{background:var(--tinta);border:2px solid var(--tinta);color:#fff;font-size:28px}[data-jogo=topten] .ruim .carta{background:#c21b1b;border-color:#c21b1b}
-[data-jogo=topten] .mostra em{font-style:normal;font-size:14px;font-weight:700;line-height:1.1;color:#a31515;max-width:84px;text-align:right}
+[data-jogo=topten] .carta{display:flex;align-items:center;justify-content:center;gap:4px;flex:none;width:52px;height:42px;border-radius:9px;background:var(--noite);border:2px dashed #ffffff80;color:#fff;font:400 22px/1 var(--titulo)}[data-jogo=topten] .carta .carinha{width:34px;height:34px}
+[data-jogo=topten] .aberto .carta{width:82px;gap:3px;background:var(--g);border:2px solid var(--noite);color:var(--noite);font-size:24px}[data-jogo=topten] .ruim .carta{background:#fff;border:3px solid #c3122f;color:#a80f27}
+[data-jogo=topten] .mostra em{font-style:normal;font-size:14px;font-weight:700;line-height:1.1;max-width:84px;text-align:right}
 /* Suspense: a carta treme fechada e só então mostra o número. */
-[data-jogo=topten] .agora .carta{animation:tt-treme 1.1s both,tt-fecha 1.1s steps(1) both}[data-jogo=topten] .agora .carta b{animation:tt-abre .3s 1.1s both}
-[data-jogo=topten] :is(.agora em,.depois,.resto .carta b){animation:tt-surge .3s 1.4s both}
-[data-jogo=topten] :is([data-tela=revelar] .pe,[data-tela=falar]>.pe){position:sticky;bottom:0;padding-bottom:8px;background:var(--fundo)}
+[data-jogo=topten] .agora .carta{animation:tt-treme 1.1s both,tt-fecha 1.1s steps(1) both}[data-jogo=topten] .agora .carta :is(b,svg){animation:tt-abre .3s 1.1s both}
+[data-jogo=topten] :is(.agora em,.depois,.resto .carta :is(b,svg)){animation:tt-surge .3s 1.4s both}
+[data-jogo=topten] :is([data-tela=revelar] .pe,[data-tela=falar]>.pe){position:sticky;bottom:0;padding-bottom:10px;background:var(--fundo)}
 @keyframes tt-treme{0%,100%{transform:none}10%,30%,50%,70%,90%{transform:rotate(-4deg)}20%,40%,60%,80%{transform:rotate(4deg)}}
-@keyframes tt-fecha{from{background:#fff;border-color:var(--tinta)}}
+@keyframes tt-fecha{from{background:var(--noite);border-color:#ffffff80}}
 @keyframes tt-abre{from{opacity:0;transform:scale(2.2)}}@keyframes tt-surge{from{opacity:0;visibility:hidden}}
 @keyframes tt-vez{from{outline-color:transparent}}
-@keyframes tt-pisca{from{background:#c21b1b}50%{background:#c21b1b}51%{background:none}}
-@keyframes tt-cai{from{background:var(--j)}40%{background:var(--j);transform:scale(1.7)}}
-[data-jogo=topten] .feitas{list-style:none;margin:0;padding:0}[data-jogo=topten] .feitas li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--linha)}[data-jogo=topten] .feitas small{display:block}[data-jogo=topten] .feitas b{flex:none}
+@keyframes tt-apaga{from{background:#ffc53d}40%{background:#ffc53d;transform:scale(1.35)}}
+@keyframes tt-cai{from{background:#ff7a1a}40%{background:#ff7a1a;transform:scale(1.7)}}
+[data-jogo=topten] .desfecho{display:grid;justify-items:center;gap:8px;text-align:center}[data-jogo=topten] .desfecho .carinha{width:180px;height:180px}[data-jogo=topten] .desfecho h1{font-size:34px}
+[data-jogo=topten] .feitas{list-style:none;margin:0;padding:0}[data-jogo=topten] .feitas li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--linha)}[data-jogo=topten] .feitas small{display:block}[data-jogo=topten] .feitas b{flex:none;color:#ffc53d}
 /* Telão */
-[data-jogo=topten] .telao .vidas{font-size:1em}[data-jogo=topten] .telao h1{font-size:1.7em}[data-jogo=topten] .telao .pontas{font-size:1em}[data-jogo=topten] .telao .pontas b{font-size:1.4em}[data-jogo=topten] .telao .tema{padding:.7em 1em}
-[data-jogo=topten] .telao .fila{grid-auto-flow:column;grid-auto-columns:1fr;gap:.4em;margin:auto 0}[data-jogo=topten] .telao .fila li{flex-direction:column;justify-content:space-between;gap:.2em;padding:.35em .2em;min-height:6.8em}
-[data-jogo=topten] .telao .lugar{width:auto}[data-jogo=topten] .telao .quem{flex:none;justify-items:center;text-align:center;font-size:.72em}[data-jogo=topten] .telao .carta{order:-1;width:2.1em;height:1.5em;font-size:1.7em}[data-jogo=topten] .telao .mostra em{font-size:.55em;max-width:none;text-align:center;min-height:2.2em}
-[data-jogo=topten] .telao .feitas{font-size:.75em}
-[data-jogo=topten] .telao .fora{display:flex;align-items:center;justify-content:space-between;gap:1em}[data-jogo=topten] .telao .fora i{width:1.4em;height:1.4em}
+[data-jogo=topten] .telao .vidas{font-size:1em}[data-jogo=topten] .telao h1{font-size:1.5em}[data-jogo=topten] .telao .pontas{font-size:1em}[data-jogo=topten] .telao .tema{padding:.45em .9em;gap:.15em}[data-jogo=topten] .telao .regua{gap:.4em}[data-jogo=topten] .telao .regua b{font-size:1.3em}[data-jogo=topten] .telao .regua i{height:.8em}[data-jogo=topten] .telao .regua .carinha{width:1.8em;height:1.8em}
+[data-jogo=topten] .telao{gap:2vh}[data-jogo=topten] .telao[data-tela=falar] .gente{font-size:.82em}
+[data-jogo=topten] .telao .fila{grid-auto-flow:column;grid-auto-columns:1fr;gap:.4em;margin:auto 0;align-items:end}[data-jogo=topten] .telao .fila li{flex-direction:column;justify-content:space-between;gap:.2em;padding:.35em .2em;min-height:calc(6.8em - var(--d)*.13em)}
+[data-jogo=topten] .telao .lugar{width:auto}[data-jogo=topten] .telao .quem{flex:none;justify-items:center;text-align:center;font-size:.72em}[data-jogo=topten] .telao .carta{order:-1;width:100%;height:1.7em;font-size:1.35em;gap:.05em;letter-spacing:-.05em}[data-jogo=topten] .telao .carta .carinha{width:1.25em;height:1.25em}[data-jogo=topten] .telao .mostra em{font-size:.55em;max-width:none;text-align:center;min-height:2.2em}
+[data-jogo=topten] .telao .feitas{font-size:.75em}[data-jogo=topten] .telao .desfecho{grid-template-columns:auto auto;justify-content:center;align-items:center;justify-items:start;gap:0 1em}[data-jogo=topten] .telao .desfecho .carinha{grid-row:1/3;width:6em;height:6em}[data-jogo=topten] .telao .desfecho h1{align-self:end;font-size:2em}[data-jogo=topten] .telao .desfecho .vidas{align-self:start}
+[data-jogo=topten] .telao .fora{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.2em .6em}

@@ -1,14 +1,15 @@
+import { CALOR, carinha } from './carinha.js';
 // Quem está com o celular na mão e joga. O aparelho virado telão nunca mostra o que é de uma pessoa só.
 const joga = (v, h) => !h.telao && !h.assiste, chefe = (v, h) => joga(v, h) && v.eu === v.d.chefe, meu = (v, h) => joga(v, h) ? v.d.meu : undefined;
 const vidas = (d, caiu) => `<div class="vidas" role="img" aria-label="${d.vidas} de ${d.max} vidas"><span>Vidas</span>${Array.from({ length: d.max }, (_, i) => `<i class="${i < d.vidas ? 'tem' : caiu && i === d.vidas ? 'caiu' : ''}"></i>`).join('')}</div>`;
 const conta = (d, caiu) => `<div class="conta"><p class="sub">Rodada ${d.n} de ${d.total}</p>${vidas(d, caiu)}</div>`;
-// O tema com as duas pontas.
-const tema = (t, h) => `<div class="tema"><h2>${h.esc(t[0])}</h2><div class="pontas"><p><b>1</b>${h.esc(t[1])}</p><p><b>10</b>${h.esc(t[2])}</p></div></div>`;
+// O tema com as duas pontas, da carinha 1 à carinha 10.
+const tema = (t, h) => `<div class="tema"><h2>${h.esc(t[0])}</h2><div class="regua">${carinha(1)}<b>1</b><i></i><b>10</b>${carinha(10)}</div><div class="pontas"><p>${h.esc(t[1])}</p><p>${h.esc(t[2])}</p></div></div>`;
 const nota = (d, id, h) => d.notas?.[id] ? `<small>${h.esc(d.notas[id])}</small>` : '';
 const pessoa = (v, id, h) => `<span class="quem"><b>${h.nome(id)}</b>${chefe(v, h) ? nota(v.d, id, h) : ''}</span>`;
 
 // O número de quem olha, atrás de um toque. Não aparece em mais nenhum lugar da tela.
-const secreto = (n, h) => h.segredo(`<b class="num">${n}</b>`, 'Ver meu número secreto', 'num');
+const secreto = (n, h) => h.segredo(`<span class="meu">${carinha(n)}<b class="num">${n}</b></span>`, 'Ver meu número secreto', 'num');
 // Sugere quem fala agora, a partir de quem ordena. É só sugestão: qualquer pessoa pode falar antes.
 const roda = v => { const l = v.jog.map(j => j.id), i = l.indexOf(v.d.chefe); return [...l.slice(i), ...l.slice(0, i)].filter(id => v.d.quem.includes(id) && !v.d.falou.includes(id)); };
 const agoraFala = (v, h) => { const l = roda(v), id = l[0]; return !l.length ? `<p>Todo mundo falou. ${h.nome(v.d.chefe)} vai pôr em ordem.</p>` : `<p class="fala"><b>${id === v.eu && joga(v, h) ? 'Agora é você' : `Agora fala ${h.nome(id)}`}</b> · ${l.length === 1 ? 'falta 1 pessoa' : `faltam ${l.length} pessoas`}</p>`; };
@@ -20,7 +21,7 @@ export default {
   tema(v, h) {
     const d = v.d, topo = `${conta(d)}${d.nota ? `<p><b>${h.esc(d.nota)}</b></p>` : ''}`;
     if (!chefe(v, h)) return `${topo}<h1>${h.nome(d.chefe)} está escolhendo o tema</h1><p>Depois, é ${h.nome(d.chefe)} quem põe as respostas em ordem.</p>`;
-    return `${topo}<h1>Escolha o tema da rodada</h1><p>Você vai pôr as respostas em ordem.</p><div class="temas">${d.temas.map((t, i) => h.botao(`<b>${h.esc(t[0])}</b><span><b>1</b> ${h.esc(t[1])}</span><span><b>10</b> ${h.esc(t[2])}</span>`, 'tema', { k: d.k, i }, '')).join('')}</div>`;
+    return `${topo}<h1>Escolha o tema da rodada</h1><p>Você vai pôr as respostas em ordem.</p><div class="temas">${d.temas.map((t, i) => h.botao(`<b>${h.esc(t[0])}</b><span>${carinha(1)}<b>1</b> ${h.esc(t[1])}</span><span>${carinha(10)}<b>10</b> ${h.esc(t[2])}</span>`, 'tema', { k: d.k, i }, '')).join('')}</div>`;
   },
   falar(v, h) {
     const d = v.d, n = meu(v, h), falta = d.quem.filter(id => !d.falou.includes(id)), foi = d.falou.includes(v.eu);
@@ -49,7 +50,7 @@ export default {
     const titulo = d.acabou ? (morreu ? 'Acabaram as vidas' : erros ? h.plural(erros, 'vida perdida', 'vidas perdidas') + ' na rodada' : 'Ordem perfeita') : minha ? 'Sua vez. Mostre o número' : `Agora, ${h.nome(vez)}`;
     const linha = (id, i) => {
       const aberto = i < d.abertos, ruim = d.erros.includes(id), agora = aberto && i === d.abertos - 1, n = d.nums[id];
-      return `<li class="${aberto ? 'aberto' : ''}${ruim ? ' ruim' : ''}${agora ? ' agora' : ''}${!aberto && d.acabou ? ' resto' : ''}${!d.acabou && i === d.abertos ? ' vez' : ''}" style="--p:${h.cor(id)}">${pessoa(v, id, h)}${ruim ? '<em>menor que o anterior</em>' : ''}<span class="carta">${n === undefined ? '?' : `<b>${n}</b>`}</span></li>`;
+      return `<li class="${aberto ? 'aberto' : ''}${ruim ? ' ruim' : ''}${agora ? ' agora' : ''}${!aberto && d.acabou ? ' resto' : ''}${!d.acabou && i === d.abertos ? ' vez' : ''}" style="--p:${h.cor(id)}">${pessoa(v, id, h)}${ruim ? '<em>menor que o anterior</em>' : ''}<span class="carta" ${n === undefined ? '' : `style="--g:${CALOR[n - 1]}"`}>${n === undefined ? '?' : `${carinha(n)}<b>${n}</b>`}</span></li>`;
     };
     const k = d.k + '/' + d.abertos; if (k !== erro.k) erro = { k, ate: errou ? performance.now() + ESPERA + DURA : 0 };
     const nota = errou ? `<div class="fora depois"><h1>Fora de ordem: ${d.nums[ult]} depois de ${d.nums[d.ordem[d.abertos - 2]]}</h1><p><i></i>Menos uma vida</p></div>` : '';
@@ -59,7 +60,7 @@ export default {
   },
   fim(v, h) {
     const d = v.d, ganhou = d.vidas > 0, m = d.vidas / d.max;
-    return `<h1>${ganhou ? 'Vocês venceram' : 'Acabaram as vidas'}</h1>${vidas(d)}<p>${!ganhou ? `Foram ${d.feitas.length} de ${h.plural(d.total, 'rodada', 'rodadas')}. A próxima vai melhor.` : m === 1 ? 'Nenhum erro. Isso já é telepatia.' : m > .5 ? 'Sobrou vida. Vocês se conhecem bem.' : 'Foi por pouco, mas valeu.'}</p>
+    return `<div class="desfecho">${carinha(ganhou ? 10 : 1)}<h1>${ganhou ? 'Vocês venceram' : 'Acabaram as vidas'}</h1>${vidas(d)}</div><p>${!ganhou ? `Foram ${d.feitas.length} de ${h.plural(d.total, 'rodada', 'rodadas')}. A próxima vai melhor.` : m === 1 ? 'Nenhum erro. Isso já é telepatia.' : m > .5 ? 'Sobrou vida. Vocês se conhecem bem.' : 'Foi por pouco, mas valeu.'}</p>
       <ol class="feitas">${d.feitas.map(f => `<li><span>${h.esc(f.tema[0])}<small>${h.nome(f.chefe)} ordenou</small></span><b>${f.erros ? h.plural(f.erros, 'erro', 'erros') : 'Perfeita'}</b></li>`).join('')}</ol>`;
   },
   liga(v, h, app) {

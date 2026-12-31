@@ -52,7 +52,7 @@ function sorteada(x) {
   const a = um(op); joga(x, a, { rolar: {}, etapa: { b: um(b) }, corrida: { b: um(c), em: um(['vence', 'perde']) }, placa: { casa: um(l), lado: um([1, -1]) } }[a]);
 }
 
-test('começo: três moedas, jegues nas casas 1 a 3, bodes no fim da pista só na opção', () => {
+test('começo: três moedas, camelos nas casas 1 a 3, bodes no fim da pista só na opção', () => {
   for (let g = 0; g < 200; g++) for (const edicao of ['cinco', 'bodes']) {
     const x = comeca(3 + g % 6, { edicao }), D = d(x); assert.equal(x.S.tela, 'corrida'); assert.ok(x.S.jog.every(j => j.pontos === 3)); assert.equal(D.pista.slice(1, 4).flat().length, 5); assert.equal(D.pista.slice(14, 17).flat().length, edicao === 'bodes' ? 2 : 0);
     assert.deepEqual(D.fichas[0], edicao === 'bodes' ? [5, 3, 2, 2] : [5, 3, 2]); assert.ok(x.S.fimEm);
@@ -122,7 +122,7 @@ test('etapa: 5, 3 e 2 para o primeiro, 1 para o segundo, menos 1 para o resto, e
   x.S.jog.forEach(j => { j.pontos = 0; }); poe(x, { 1: [0], 5: [1], 6: [2], 8: [3], 12: [4] }); joga(x, 'etapa', { b: 0 }); joga(x, 'etapa', { b: 0 }); joga(x, 'etapa', { b: 0 }); for (const q of [0, 1, 2, 3, 4]) rola(x, q, 1);
   assert.deepEqual([c, a, b].map(k => din(x, k)), [1, 1, 0]); assert.equal(x.ve(0).d.fecha.l.find(l => l.j === b).perdoado, 0);
 });
-test('corrida toda: secreta até o fim, paga por ordem de aposta, cada jegue uma vez por pessoa', () => {
+test('corrida toda: secreta até o fim, paga por ordem de aposta, cada camelo uma vez por pessoa', () => {
   const x = comeca(7, { tempo: 0 }), o = d(x).ordem; poe(x, { 1: [0], 5: [1, 2], 6: [3], 15: [4] });
   joga(x, 'corrida', { b: 3, em: 'vence' }); for (let i = 1; i < 7; i++) joga(x, 'corrida', { b: 4, em: 'vence' }); nega(() => joga(x, 'corrida', { b: 3, em: 'perde' }), /já apostou/); joga(x, 'corrida', { b: 0, em: 'perde' }); 
   for (const m of [{ b: 1 }, { b: 5, em: 'vence' }, { b: '1', em: 'vence' }, { em: 'perde' }, { b: 1, em: 'constructor' }]) nega(() => joga(x, 'corrida', m));

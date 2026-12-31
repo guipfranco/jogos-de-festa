@@ -68,7 +68,7 @@ export default {
     const d = v.d, m = d.de ? d.pts / d.de : 0, perfeitas = d.feitas.filter(f => f.pts === f.de).length;
     // Quanto a turma foi além do acaso: 0 é pôr as setas sem saber nada, 1 é acertar tudo.
     const a = ACASO[Math.min(8, Math.max(2, Math.round(d.de / (d.feitas.length || 1))))], s = (m - a) / (1 - a), lista = h.telao ? d.feitas.slice(-5) : d.feitas;
-    return `<h1>Fim de jogo</h1><div class="total"><b>${d.pts}</b><span>de ${pontos(h, d.de)}</span></div><p>${!d.de ? 'Nenhuma pergunta valeu.' : m === 1 ? 'Perfeito. Aqui ninguém tem segredo.' : s >= .75 ? 'Vocês se conhecem muito bem.' : s >= .5 ? 'Vocês se conhecem bem.' : s >= .25 ? 'Vocês ainda têm o que descobrir.' : 'Hora de conversar mais.'}</p>${d.de ? `<p>Filas perfeitas: <b>${perfeitas}</b> de ${d.feitas.length}</p>` : ''}
+    return `<div class="final"><img src="/jogos/fatos/turma.svg" alt=""><div><h1>Fim de jogo</h1><div class="total"><b>${d.pts}</b><span>de ${pontos(h, d.de)}</span></div></div></div><div class="trena" aria-hidden="true"><i style="width:${Math.round(m * 100)}%"></i></div><p>${!d.de ? 'Nenhuma pergunta valeu.' : m === 1 ? 'Perfeito. Aqui ninguém tem segredo.' : s >= .75 ? 'Vocês se conhecem muito bem.' : s >= .5 ? 'Vocês se conhecem bem.' : s >= .25 ? 'Vocês ainda têm o que descobrir.' : 'Hora de conversar mais.'}</p>${d.de ? `<p>Filas perfeitas: <b>${perfeitas}</b> de ${d.feitas.length}</p>` : ''}
       <ul class="feitas">${lista.map(f => `<li><span>${f.t}</span><b>${f.pts} de ${f.de}</b></li>`).join('')}</ul>`;
   },
   liga(v, h, app) {

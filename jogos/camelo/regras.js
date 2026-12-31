@@ -1,16 +1,16 @@
 import info from '../../public/jogos/camelo/info.js';
 import { exige, mix, ativos, prazo, pessoa } from '../../nucleo.js';
 
-// Bichos: 0 a 4 são os jegues; 5 (preto) e 6 (branco) são os bodes, que andam na contramão e não valem para classificação.
+// Bichos: 0 a 4 são os camelos; 5 (preto) e 6 (branco) são os bodes, que andam na contramão e não valem para classificação.
 // S.d: { bodes, pista: 18 casas, cada uma uma pilha de baixo para cima (0: saiu pela largada, 1 a 16: a pista, 17: cruzou a chegada),
-//        dados: [{ b, n }] rolados na etapa, fichas: valores que restam de cada jegue, bil: { id: [[jegue, valor]] }, placas: [{ j, casa, lado }],
+//        dados: [{ b, n }] rolados na etapa, fichas: valores que restam de cada camelo, bil: { id: [[camelo, valor]] }, placas: [{ j, casa, lado }],
 //        final: { vence, perde: [{ j, b }] } na ordem em que apostaram, ganho: { id: { dados, placa } } da etapa, já pagos,
 //        ordem: ids, vez, n: número da jogada, etapa, reg: jogadas, fecha: fechamento da etapa, acabou, res: resultado da corrida }
 // Nenhum dado é sorteado antes da hora: não há o que vazar.
-const JEGUES = 5, FIM = 17, POR_ETAPA = 5, PREMIO = [8, 5, 3, 2, 1], ANOTA = 12;
-const sorte = n => Math.floor(Math.random() * n), dado = () => 1 + sorte(3), jegue = b => Number.isInteger(b) && b >= 0 && b < JEGUES;
+const CAMELOS = 5, FIM = 17, POR_ETAPA = 5, PREMIO = [8, 5, 3, 2, 1], ANOTA = 12;
+const sorte = n => Math.floor(Math.random() * n), dado = () => 1 + sorte(3), camelo = b => Number.isInteger(b) && b >= 0 && b < CAMELOS;
 const onde = (d, b) => d.pista.findIndex(l => l.includes(b));
-const ordem = d => d.pista.flat().filter(b => b < JEGUES).reverse(); // do primeiro ao último: mais à frente, e na mesma casa quem está em cima
+const ordem = d => d.pista.flat().filter(b => b < CAMELOS).reverse(); // do primeiro ao último: mais à frente, e na mesma casa quem está em cima
 const depois = (d, id) => d.ordem[(d.ordem.indexOf(id) + 1) % d.ordem.length];
 const anota = (d, x) => { d.reg.push(x); if (d.reg.length > ANOTA) d.reg.shift(); };
 
@@ -19,21 +19,21 @@ const relogio = (S, agora) => prazo(S, agora, (S.cfg.tempo === 'auto' ? ativos(S
 
 function abreEtapa(S, agora) {
   const d = S.d; d.etapa++; d.dados = []; d.placas = []; d.fecha = null; d.bil = {}; d.ganho = {};
-  d.fichas = Array.from({ length: JEGUES }, () => d.bodes ? [5, 3, 2, 2] : [5, 3, 2]);
+  d.fichas = Array.from({ length: CAMELOS }, () => d.bodes ? [5, 3, 2, 2] : [5, 3, 2]);
   for (const id of d.ordem) { d.bil[id] = []; d.ganho[id] = { dados: 0, placa: 0 }; }
   S.tela = 'corrida'; relogio(S, agora);
 }
 function passa(S, agora) { const d = S.d; d.vez = depois(d, d.vez); d.n++; relogio(S, agora); }
 
-// Qual bode anda: o do dado, a não ser que só um carregue jegue (anda ele) ou que um esteja direto em cima do outro (anda o de cima).
+// Qual bode anda: o do dado, a não ser que só um carregue camelo (anda ele) ou que um esteja direto em cima do outro (anda o de cima).
 function qualBode(d, b) {
-  const leva = [5, 6].filter(x => { const p = d.pista[onde(d, x)]; return p.slice(p.indexOf(x) + 1).some(y => y < JEGUES); });
+  const leva = [5, 6].filter(x => { const p = d.pista[onde(d, x)]; return p.slice(p.indexOf(x) + 1).some(y => y < CAMELOS); });
   if (leva.length === 1) return leva[0];
   const p = d.pista[onde(d, 5)], i = p.indexOf(5), k = p.indexOf(6);
   return k >= 0 && Math.abs(i - k) === 1 ? p[Math.max(i, k)] : b;
 }
 function anda(S, b, n) {
-  const d = S.d, rumo = b < JEGUES ? 1 : -1, de = onde(d, b), p = d.pista[de], tropa = p.splice(p.indexOf(b));
+  const d = S.d, rumo = b < CAMELOS ? 1 : -1, de = onde(d, b), p = d.pista[de], tropa = p.splice(p.indexOf(b));
   let para = Math.max(0, Math.min(FIM, de + n * rumo)); const placa = d.placas.find(x => x.casa === para);
   if (placa) { pessoa(S, placa.j).pontos++; d.ganho[placa.j].placa++; para += placa.lado * rumo; }
   // Quem é mandado de volta entra por baixo da pilha.
@@ -41,10 +41,10 @@ function anda(S, b, n) {
   return { b, leva: tropa.slice(1), de, para, placa: placa ? { j: placa.j, casa: placa.casa, lado: placa.lado } : null };
 }
 function rola(S, agora, auto) {
-  const d = S.d, j = pessoa(S, d.vez), faltam = Array.from({ length: JEGUES }, (_, b) => b).filter(b => !d.dados.some(x => x.b === b));
-  if (d.bodes && !d.dados.some(x => x.b >= JEGUES)) faltam.push(JEGUES + sorte(2)); // o dado dos bodes é um só, com as duas cores
+  const d = S.d, j = pessoa(S, d.vez), faltam = Array.from({ length: CAMELOS }, (_, b) => b).filter(b => !d.dados.some(x => x.b === b));
+  if (d.bodes && !d.dados.some(x => x.b >= CAMELOS)) faltam.push(CAMELOS + sorte(2)); // o dado dos bodes é um só, com as duas cores
   const saiu = faltam[sorte(faltam.length)], n = dado(); d.dados.push({ b: saiu, n }); j.pontos++; d.ganho[j.id].dados++;
-  const x = anda(S, saiu < JEGUES ? saiu : qualBode(d, saiu), n);
+  const x = anda(S, saiu < CAMELOS ? saiu : qualBode(d, saiu), n);
   d.acabou = x.para === FIM || x.para === 0; anota(d, { o: 'rolou', j: j.id, n, dado: saiu, ...x, auto: !!auto });
   if (d.acabou || d.dados.length === POR_ETAPA) fechaEtapa(S, agora); else passa(S, agora);
 }
@@ -86,12 +86,12 @@ export default {
   acoes: {
     rolar(S, j, m, agora) { minhaVez(S, j, m); rola(S, agora); },
     etapa(S, j, m, agora) {
-      minhaVez(S, j, m); const d = S.d; exige(jegue(m.b), 'Escolha um jegue.'); exige(d.fichas[m.b].length, 'As apostas nesse jegue acabaram nesta etapa.');
+      minhaVez(S, j, m); const d = S.d; exige(camelo(m.b), 'Escolha um camelo.'); exige(d.fichas[m.b].length, 'As apostas nesse camelo acabaram nesta etapa.');
       const v = d.fichas[m.b].shift(); d.bil[j.id].push([m.b, v]); anota(d, { o: 'etapa', j: j.id, b: m.b, v }); passa(S, agora);
     },
     corrida(S, j, m, agora) {
-      minhaVez(S, j, m); const d = S.d; exige(m.em === 'vence' || m.em === 'perde', 'Escolha se ele vence ou fica em último.'); exige(jegue(m.b), 'Escolha um jegue.');
-      exige(![...d.final.vence, ...d.final.perde].some(x => x.j === j.id && x.b === m.b), 'Você já apostou nesse jegue para a corrida toda.');
+      minhaVez(S, j, m); const d = S.d; exige(m.em === 'vence' || m.em === 'perde', 'Escolha se ele vence ou fica em último.'); exige(camelo(m.b), 'Escolha um camelo.');
+      exige(![...d.final.vence, ...d.final.perde].some(x => x.j === j.id && x.b === m.b), 'Você já apostou nesse camelo para a corrida toda.');
       d.final[m.em].push({ j: j.id, b: m.b }); anota(d, { o: 'corrida', j: j.id, em: m.em }); passa(S, agora);
     },
     placa(S, j, m, agora) {
