@@ -45,7 +45,7 @@ await comSala('topten', ['Ana', 'Beto', 'Maria Fernanda S', 'Zé'], async ({ p, 
   await tela(telao, 'fim'); await dorme(150); await cheia(p[0], '17-fim'); await foto(telao, '17-telao'); await cabe('fim');
 
   // Quem ordena também responde, com 8 pessoas.
-  await toca(p[0], 'Trocar de jogo'); await p[0].locator('dialog').getByRole('button', { name: 'Escala da Vergonha' }).click(); await tela(p[0], 'lobby'); await toca(p[0], 'Responde também'); await p[0].getByRole('button', { name: 'Tirar Rô' }).click(); await dorme(200);
+  await toca(p[0], 'Trocar de jogo'); await p[0].locator('dialog').getByRole('button', { name: 'Top Ten' }).click(); await tela(p[0], 'lobby'); await toca(p[0], 'Responde também'); await p[0].getByRole('button', { name: 'Tirar Rô' }).click(); await dorme(200);
   for (c = null; ;) { await toca(p[0], 'começar'); await tela(p[3], 'tema'); await dorme(200); for (const q of p) if (await q.locator('.temas').count()) c = q; if (c) break; await toca(p[0], 'Menu'); await toca(p[0], 'Encerrar'); await tela(p[3], 'lobby'); }
   await c.locator('.temas button').last().click(); await tela(c, 'falar'); await toca(c, 'Já falei a minha'); await dorme(200); await cheia(c, '19-ordena-e-responde'); await toca(c, 'Pôr em ordem'); await tela(c, 'ordenar'); await dorme(200); assert.equal(await c.locator('.solta').count(), 8); await cheia(c, '20-ordena-e-responde');
 }, { largura: 360, altura: 640 });
