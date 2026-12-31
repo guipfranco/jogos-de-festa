@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<g id="m" stroke-linecap="round" fill="none"><path d="M-20-6-29-56M-6-12-9-72M9-12 12-70M22-4 33-50" stroke-width="15"/><path d="M-20 20-49-8" stroke-width="16"/><path d="M-28-12Q0-22 29-12L25 26Q16 40 20 250H-20Q-16 40-24 28Z" fill="var(--c)" stroke="none"/></g>
+</defs>
+<rect width="400" height="260" fill="#ff4d94"/>
+<g stroke="#d4005f" style="--c:#d4005f"><use href="#m" transform="translate(222 58) rotate(-10) scale(.8)" opacity="0"/><use href="#m" transform="translate(276 72) rotate(-5) scale(.86)"/><use href="#m" transform="translate(352 66) rotate(6) scale(.86)"/></g>
+<g stroke="#1a0b14" style="--c:#1a0b14"><use href="#m" transform="translate(268 156) rotate(-7)"/><use href="#m" transform="translate(382 152) rotate(7)"/></g>
+<!-- a mão errada, que olha para as outras -->
+<g transform="translate(327 146) rotate(3) scale(1.22)">
+<path d="M-30-14Q0-26 31-12L27 28Q17 42 21 250H-21Q-17 42-26 30Z" fill="#1a0b14" transform="translate(5 5)"/>
+<path d="M-18-6-26-62" stroke="#fff6e3" stroke-width="17" stroke-linecap="round"/><path d="M22-2 36-44" stroke="#fff6e3" stroke-width="17" stroke-linecap="round"/>
+<path d="M-30-14Q0-26 31-12L27 28Q17 42 21 250H-21Q-17 42-26 30Z" fill="#fff6e3"/>
+<path d="M-4-16v9M11-17v9" stroke="#1a0b14" stroke-width="3" stroke-linecap="round"/>
+<circle cx="-11" cy="9" r="9" fill="#1a0b14"/><circle cx="12" cy="9" r="9" fill="#1a0b14"/><circle cx="-15" cy="8" r="4" fill="#fff6e3"/><circle cx="8" cy="8" r="4" fill="#fff6e3"/>
+<path d="M-7 27q4-5 8 0t8 0" fill="none" stroke="#1a0b14" stroke-width="3.500" stroke-linecap="round"/>
+</g>
+</svg>

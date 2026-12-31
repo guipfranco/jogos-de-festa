@@ -23,7 +23,7 @@ export default {
   },
   revelar(v, h) {
     const d = v.d, n = d.cairam.length, pts = [...new Set(Object.values(d.pts))];
-    if (!d.certa) return `${conta(d)}${frase(d, h)}<div class="cartao mentira"><small>${h.plural(n, 'pessoa escolheu', 'pessoas escolheram')}</small><h1>${h.esc(d.t)}</h1>${h.gente(d.cairam)}</div>
+    if (!d.certa) return `${conta(d)}${frase(d, h)}<div class="cartao peixe mentira" style="--n:${n}"><small>${h.plural(n, 'pessoa escolheu', 'pessoas escolheram')}</small><h1>${h.esc(d.t)}</h1>${h.gente(d.cairam)}</div>
       <div class="autoria depois"><h1 class="carimbo">É mentira${d.de.length ? ` de ${nomes(d.de, h)}` : ' do jogo'}</h1><p>${!d.de.length ? 'Ninguém ganha ponto.' : pts.length > 1 ? d.de.map(id => `${h.nome(id)}: ${h.plural(d.pts[id], 'ponto', 'pontos')}`).join('. ') + '.' : `${h.plural(pts[0], 'ponto', 'pontos')}${d.de.length > 1 ? ' para cada' : ''}`}</p></div>${passa(v, h, 'Continuar')}`;
     return `${conta(d)}<div class="cartao verdade"><h1>A verdade</h1>${frase(d, h, d.verdade)}</div><p>${h.esc(d.explica)}</p>
       <div class="pilha acertou"><b>${n ? `${n > 1 ? 'Acertaram' : 'Acertou'}, ${2 * d.vale} pontos${n > 1 ? ' para cada' : ''}` : 'Ninguém acertou'}</b>${n ? h.gente(d.cairam) : ''}${d.sabiam.length ? `<small>${nomes(d.sabiam, h)} já sabia: sem pontos.</small>` : ''}</div>
@@ -37,7 +37,7 @@ export default {
     // Quem ganhou (o mesmo bloco .venceu da base), a lorota que mais enganou e só então a lista inteira.
     const m = v.d.melhor, l = v.jog.filter(j => !j.fora), max = Math.max(...l.map(j => j.pontos)), g = l.filter(j => j.pontos === max), n = g.map(j => h.esc(j.nome));
     const topo = max <= 0 ? '<h1>Fim de jogo</h1>' : g.length === l.length ? '<h1>Todo mundo empatou</h1>' : `<div class="venceu" style="--p:${h.cor(g[0].id)}"><h1>${n.length > 1 ? n.slice(0, -1).join(', ') + ' e ' + n.at(-1) : n[0]} ${n.length > 1 ? 'empataram' : 'ganhou'}</h1><p>${h.plural(max, 'ponto', 'pontos')}</p></div>`;
-    return `${topo}${m ? `<div class="cartao"><small>A lorota que mais enganou${m.de.length ? `, de ${h.esc(m.de.join(' e '))}` : ''}</small>${frase(m, h, m.t)}<p>${h.plural(m.n, 'pessoa caiu', 'pessoas caíram')}</p></div>` : ''}${h.ranking()}`;
+    return `${topo}${m ? `<div class="cartao peixe" style="--n:${m.n}"><small>A lorota que mais enganou${m.de.length ? `, de ${h.esc(m.de.join(' e '))}` : ''}</small>${frase(m, h, m.t)}<p>${h.plural(m.n, 'pessoa caiu', 'pessoas caíram')}</p></div>` : ''}${h.ranking()}`;
   },
   // A revelação passa uma vez só: se a sala muda no meio, a tela volta já revelada.
   liga(v, h, app) {

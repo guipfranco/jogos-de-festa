@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<defs><path id="e" d="M0 0q9 10 0 21" fill="none" stroke="#0f2a40" stroke-width="3" stroke-linecap="round"/></defs>
+<rect width="400" height="260" fill="#f5b12e"/>
+<g fill="#ffc95c"><path d="M318 170 400 118v34zM318 170 400 196v40zM318 170 236 108l-14 26zM318 170 232 172v26zM318 170 236 226l22 34h20z"/></g>
+<!-- o peixe da história, que não cabe no quadro -->
+<g transform="translate(20 -14)"><path d="M150 47C178 14 236-14 312-22h100v148c-70 14-158 8-214-22l-22-12 14-15-40-14z" fill="#12688c" stroke="#0f2a40" stroke-width="5" stroke-linejoin="round"/>
+<path d="M190 87c60 28 140 34 212 22v18c-70 12-154 6-206-24l-16-10z" fill="#fff0c9"/>
+<path d="M189 75c24 0 40-6 50-14" fill="none" stroke="#0f2a40" stroke-width="5" stroke-linecap="round"/>
+<path d="m197 75 5 10 6-11M213 73l6 9 5-12" fill="#fff" stroke="#0f2a40" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="214" cy="37" r="14" fill="#fff" stroke="#0f2a40" stroke-width="4"/><circle cx="217" cy="40" r="6" fill="#0f2a40"/>
+<path d="M258 3c17 22 19 56 3 88" fill="none" stroke="#0f2a40" stroke-width="5" stroke-linecap="round"/>
+<g><use href="#e" x="286" y="0"/><use href="#e" x="286" y="28"/><use href="#e" x="286" y="56"/><use href="#e" x="308" y="14"/><use href="#e" x="308" y="42"/><use href="#e" x="330" y="0"/><use href="#e" x="330" y="28"/><use href="#e" x="330" y="56"/><use href="#e" x="352" y="14"/><use href="#e" x="352" y="42"/><use href="#e" x="374" y="0"/><use href="#e" x="374" y="28"/><use href="#e" x="374" y="56"/></g>
+</g>
+<!-- o pescador, medindo com os braços -->
+<path d="M292 226c-26-4-40-22-46-50M346 226c24-4 36-22 42-50" fill="none" stroke="#0f2a40" stroke-width="31" stroke-linecap="round"/>
+<path d="M292 226c-26-4-40-22-46-50M346 226c24-4 36-22 42-50" fill="none" stroke="#c8402a" stroke-width="22" stroke-linecap="round"/>
+<g fill="#e9a878" stroke="#0f2a40" stroke-width="4" stroke-linejoin="round"><path d="M235 168c-6-14-5-28 0-29 4-1 5 6 6 11 1-9 3-15 7-14s4 8 3 14c3-6 6-9 9-7 4 3-1 14-5 25z"/><path d="M399 168c6-14 5-28 0-29-4-1-5 6-6 11-1-9-3-15-7-14s-4 8-3 14c-3-6-6-9-9-7-4 3 1 14 5 25z"/></g>
+<path d="M280 262c0-34 12-50 39-50s39 16 39 50z" fill="#c8402a" stroke="#0f2a40" stroke-width="5"/>
+<path d="M304 214v48M334 214v48" stroke="#0f2a40" stroke-width="6"/>
+<path d="M294 168h50v20c0 20-10 32-25 32s-25-12-25-32z" fill="#e9a878" stroke="#0f2a40" stroke-width="5"/>
+<path d="M319 190c-9-6-24-2-28 10 10 5 21 4 28-3 7 7 18 8 28 3-4-12-19-16-28-10z" fill="#0f2a40"/>
+<path d="M303 178q5-6 10 0M325 178q5-6 10 0" fill="none" stroke="#0f2a40" stroke-width="4" stroke-linecap="round"/>
+<path d="M294 164c1-26 9-37 25-37s24 11 25 37z" fill="#ffe08a" stroke="#0f2a40" stroke-width="5" stroke-linejoin="round"/>
+<path d="M296 153h46l2 11h-50z" fill="#c8402a"/>
+<path d="M271 168c14-9 32-9 48-9s34 0 48 9c-14 7-32 8-48 8s-34-1-48-8z" fill="#ffe08a" stroke="#0f2a40" stroke-width="5" stroke-linejoin="round"/>
+<!-- o peixe de verdade -->
+<path d="M247 196v18" stroke="#0f2a40" stroke-width="2.500"/><path d="M247 212c8 6 8 15 1 23l6 8h-14l6-8c-7-8-7-17 1-23z" fill="#fff0c9" stroke="#0f2a40" stroke-width="3" stroke-linejoin="round"/><circle cx="248" cy="220" r="1.800" fill="#0f2a40"/>
+</svg>

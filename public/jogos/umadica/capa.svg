@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<defs><g id="b" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-33-24 32-26 34 23-32 25Z" fill="#1c4a3c" stroke="#d9e4d6" stroke-width="3.500"/><path d="M-20 1q6-8 11 0t11 0 11 0 8-2" stroke="#d9e4d6" stroke-width="3.500"/></g>
+<path id="x" d="M-30-20Q0 2 32 21M31-22Q2 0-31 22" fill="none" stroke="#ff8f7a" stroke-width="6" stroke-linecap="round"/>
+<filter id="g" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.300"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
+<rect width="400" height="260" fill="#12352b"/>
+<path d="M250 30C300 0 380 10 420 60s0 170-60 190-120-20-130-80 0-130 20-140z" fill="#1a4437"/>
+<g filter="url(#g)">
+<g transform="translate(192 26) rotate(-7)"><use href="#b"/><use href="#x"/></g>
+<g transform="translate(278 30) rotate(5)"><use href="#b"/><use href="#x"/></g>
+<g transform="translate(360 36) rotate(-4)"><use href="#b"/><use href="#x"/></g>
+<g transform="translate(376 100) rotate(8)"><use href="#b"/><use href="#x"/></g>
+<g transform="translate(284 226) rotate(-6)"><use href="#b"/><use href="#x"/></g>
+<g transform="translate(366 224) rotate(5)"><use href="#b"/><use href="#x"/></g>
+<path d="M240 138l-10-2M246 104l-8-7M372 150l16 3M364 176l13 9M300 78l2-12M250 178l-12 8" stroke="#ffd95a" stroke-width="6" stroke-linecap="round"/>
+</g>
+<!-- a dica que sobrou -->
+<g transform="translate(306 134) rotate(-5)"><path d="M-54-42 53-45 55 40-52 43Z" fill="#ffd95a"/>
+<g fill="none" stroke="#12352b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 14c0-10-13-14-13-28 0-13 10-21 23-21s23 8 23 21c0 14-13 18-13 28z"/><path d="M-9 24H9M-5 33H5M-7-10-1-4 7-12"/></g></g>
+</svg>
