@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<rect width="400" height="260" fill="#ffc917"/>
+<g fill="#f5b400"><circle cx="318" cy="168" r="122"/></g>
+<path d="M286 92C262 20 214 26 212 60s34 40 50 58" fill="none" stroke="#1a1712" stroke-width="17" stroke-linecap="round"/><path d="M286 92C262 20 214 26 212 60s34 40 50 58" fill="none" stroke="#2f7bff" stroke-width="8" stroke-linecap="round"/>
+<path d="M352 90c8-40 44-52 66-40" fill="none" stroke="#1a1712" stroke-width="17" stroke-linecap="round"/><path d="M352 90c8-40 44-52 66-40" fill="none" stroke="#22b35e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="318" cy="180" r="97" fill="#1a1712"/>
+<path d="M243 153c9-26 27-43 50-51" fill="none" stroke="#5c564b" stroke-width="10" stroke-linecap="round"/>
+<path d="M290 66h56l5 26h-66z" fill="#3a352c" stroke="#1a1712" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M318 64c-2-26 22-20 26-38" fill="none" stroke="#1a1712" stroke-width="13" stroke-linecap="round"/><path d="M318 64c-2-26 22-20 26-38" fill="none" stroke="#f4e3b8" stroke-width="5" stroke-dasharray="7 5"/>
+<path d="m346-6 7 14 15-6-4 15 15 5-14 8 7 14-15-3-6 15-8-14-15 6 5-15-15-6 15-7-7-14 15 4z" fill="#ff4b2b" stroke="#1a1712" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="349" cy="19" r="8" fill="#fff"/>
+<!-- olhos, que não desgrudam do alicate -->
+<ellipse cx="289" cy="164" rx="25" ry="30" fill="#fff"/><ellipse cx="343" cy="164" rx="25" ry="30" fill="#fff"/><circle cx="278" cy="149" r="10" fill="#1a1712"/><circle cx="332" cy="149" r="10" fill="#1a1712"/>
+<path d="m262 126 30-11M334 114l32 14" stroke="#ffc917" stroke-width="8" stroke-linecap="round"/>
+<path d="M286 214q31-19 62 0v18q-31-14-62 0z" fill="#fff"/><path d="M301 207v18M317 204v18M333 207v18" stroke="#1a1712" stroke-width="4"/>
+<path d="M388 146c9 13 12 19 12 25a11 11 0 0 1-22 0c0-6 3-12 10-25z" fill="#7fd0ff" stroke="#1a1712" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- alicate -->
+<g transform="translate(213 60) rotate(-33)"><path d="M-10 -24C-22 -70 -30 -90 -26 -150M10 -24C22 -70 30 -90 26 -150" fill="none" stroke="#1a1712" stroke-width="25" stroke-linecap="round"/><path d="M-12 -36C-22 -72 -30 -90 -26 -150M12 -36C22 -72 30 -90 26 -150" fill="none" stroke="#e8332a" stroke-width="13" stroke-linecap="round"/>
+<path d="M-16-26C-24-4-16 18-5 27L-3-6zM16-26C24-4 16 18 5 27L3-6z" fill="#cfd6dd" stroke="#1a1712" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cy="-22" r="13" fill="#eef1f4" stroke="#1a1712" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cy="-22" r="3" fill="#1a1712"/></g>
+</svg>

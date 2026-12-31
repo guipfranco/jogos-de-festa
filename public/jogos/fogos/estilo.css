@@ -1,51 +1,59 @@
-/* Só regras que começam com [data-jogo=fogos]. Cada cor de fogo: --c cheia, --t letra em cima dela, --e no claro. */
-[data-jogo=fogos]{--noite:#17133a}
+/* Hanabi: noite na beira da água, com gente na margem. A luz vem das cartas. Cada cor de fogo: --c cheia, --t letra em cima dela, --l no escuro. */
+/* --j aqui é o clarão, e não a cor do info.js: a página inicial é branca e precisa da escura. */
+body[data-jogo=fogos]{--j:#ffb26b!important;--naj:#1d0f2e;--fundo:#0e1140;--papel:#1c2060;--tinta:#f6f3ff;--cinza:#b9bbe6;--linha:#40459a;--canto:12px;--noite:#080a2c;--mau:#ff9a90;color-scheme:dark}
+body[data-jogo=fogos]::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 42% at 50% 104%,#3a2f96,transparent)}
+/* A margem só entra onde não há texto por cima. */
+body[data-jogo=fogos]:has(.comb)::after{content:"";position:fixed;inset:auto 0 0;height:min(24vh,170px);z-index:-1;background:url(margem.svg)center bottom/auto 100% repeat-x}
+[data-jogo=fogos] .flor{flex:1 1 0;min-height:0;margin-top:4px;background:url(flor.svg)center/contain no-repeat;animation:fogos-flor 1.2s ease-out}@keyframes fogos-flor{from{opacity:0;transform:scale(.3)}}
+[data-jogo=fogos] #aviso{background:#fff;color:#0e1140}[data-jogo=fogos] button:disabled:not([aria-pressed=true],.op){background:#2a2f73;color:#b9bbe6}
+[data-jogo=fogos] .gente li{border-color:color-mix(in srgb,var(--p) 60%,#fff)}
+[data-jogo=fogos] :is(h1,h2){font-weight:400;font-family:var(--titulo)}[data-jogo=fogos] h2 small{font-family:var(--texto)}
 [data-jogo=fogos] .r{--c:#d32f2f;--t:#fff;--l:#ff7b72}[data-jogo=fogos] .a{--c:#ffcb1f;--t:#2b2000;--l:#ffd54a}[data-jogo=fogos] .y{--c:#1f7f3d;--t:#fff;--l:#5fd483}
 [data-jogo=fogos] .x{--c:#1769d2;--t:#fff;--l:#74b3ff}[data-jogo=fogos] .p{--c:#86209e;--t:#fff;--l:#dc8cf0}[data-jogo=fogos] .g{--c:#d3d8e2;--t:#1b1c20;--l:#e6e9f0}
 [data-jogo=fogos] main:not(.telao){padding-inline:12px;gap:8px}
 [data-jogo=fogos] .fogos{flex:1;display:flex;flex-direction:column;gap:10px}
-[data-jogo=fogos] .fogos h1{font-size:28px}[data-jogo=fogos] .fogos h2{font-size:18px}[data-jogo=fogos] .fogos h2 small{font-weight:400;font-size:14px}
+[data-jogo=fogos] .fogos h1{font-size:27px;line-height:1.15}[data-jogo=fogos] .fogos h2{font-size:17px}[data-jogo=fogos] .fogos h2 small{font-weight:400;font-size:14px}
 [data-jogo=fogos] .sim{width:1em;height:1em;display:block;flex:none}
-[data-jogo=fogos] .tom{display:inline-flex;align-items:center;gap:.25em;padding:0 .45em;border-radius:6px;background:var(--c);color:var(--t);font-weight:700;white-space:nowrap}[data-jogo=fogos] .tom.num{background:var(--tinta);color:#fff}
+[data-jogo=fogos] .tom{display:inline-flex;align-items:center;gap:.25em;padding:0 .45em;border-radius:6px;background:var(--c);color:var(--t);font-weight:700;white-space:nowrap}[data-jogo=fogos] .tom.num{background:var(--tinta);color:var(--fundo)}
 /* O céu: até onde cada cor subiu e o que já foi descartado */
-[data-jogo=fogos] .ceu{display:grid;grid-template-columns:repeat(var(--q),minmax(0,1fr));gap:0 4px;padding:8px 8px 6px;border-radius:12px;background:var(--noite);color:#fff}
+[data-jogo=fogos] .ceu{display:grid;grid-template-columns:repeat(var(--q),minmax(0,1fr));gap:0 4px;padding:8px 8px 6px;border-radius:14px;background:radial-gradient(120% 150% at 50% 0,#2f2a86,var(--noite) 75%);color:#fff}
 [data-jogo=fogos] .col{text-align:center;color:var(--l)}[data-jogo=fogos] .col b{display:flex;align-items:center;justify-content:center;gap:4px;font-size:22px;line-height:1.2}
 [data-jogo=fogos] .col i{font-style:normal;font-size:30px;font-variant-numeric:tabular-nums}[data-jogo=fogos] .nada i{opacity:.55}
 [data-jogo=fogos] .col small{display:block;color:#d5d3e6;font-size:14px;line-height:1.25;letter-spacing:.02em}
 [data-jogo=fogos] .ceu p{grid-column:1/-1;font-size:13px;color:#b9b5d6;text-align:center}
 [data-jogo=fogos] .conta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;white-space:nowrap}[data-jogo=fogos] .conta b{font-size:20px}
-[data-jogo=fogos] .zero{color:#b3261e;font-weight:700}[data-jogo=fogos] .erros{display:inline-flex;align-items:center;gap:3px}[data-jogo=fogos] .erros i{position:relative;font-size:20px;line-height:1;color:var(--j)}[data-jogo=fogos] .erros .foi{color:#8a8d95}[data-jogo=fogos] .erros .foi::after{content:"";position:absolute;inset:45% -2px;height:3px;border-radius:2px;background:#c62828;rotate:-45deg}[data-jogo=fogos] .erros i:last-of-type{margin-right:3px}
-[data-jogo=fogos] .volta{padding:6px 10px;border-radius:8px;background:#ffe9a8;font-weight:700;font-size:16px}
-[data-jogo=fogos] .agora{display:grid;gap:2px}[data-jogo=fogos] .agora p{font-size:16px;line-height:1.35}[data-jogo=fogos] .eu h1{color:var(--j)}[data-jogo=fogos] .lance{color:var(--cinza)}[data-jogo=fogos] .agora .forte,[data-jogo=fogos] .forte{font-size:20px;line-height:1.4;font-weight:700;color:var(--tinta)}[data-jogo=fogos] .ruim{color:#b3261e}
+[data-jogo=fogos] .zero{color:var(--mau);font-weight:700}[data-jogo=fogos] .erros{display:inline-flex;align-items:center;gap:3px}[data-jogo=fogos] .erros i{position:relative;font-size:20px;line-height:1;color:var(--j)}[data-jogo=fogos] .erros .foi{color:#7d80b8}[data-jogo=fogos] .erros .foi::after{content:"";position:absolute;inset:45% -2px;height:3px;border-radius:2px;background:#ff6b5e;rotate:-45deg}[data-jogo=fogos] .erros i:last-of-type{margin-right:3px}
+[data-jogo=fogos] .volta{padding:6px 10px;border-radius:8px;background:#ffe9a8;color:#1d0f2e;font-weight:700;font-size:16px}
+[data-jogo=fogos] .agora{display:grid;gap:2px}[data-jogo=fogos] .agora p{font-size:16px;line-height:1.35}[data-jogo=fogos] .eu h1{color:var(--j)}[data-jogo=fogos] .lance{color:var(--cinza)}[data-jogo=fogos] .agora .forte,[data-jogo=fogos] .forte{font-size:20px;line-height:1.4;font-weight:700;color:var(--tinta)}[data-jogo=fogos] .ruim{color:var(--mau)}
 /* Cartas */
 [data-jogo=fogos] .mao{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
 [data-jogo=fogos] .carta{position:relative;display:grid;grid-template-columns:auto auto;place-content:center;place-items:center;gap:5px;height:44px;border-radius:7px;background:var(--c);color:var(--t);font-size:20px}
 [data-jogo=fogos] .carta b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}[data-jogo=fogos] .carta :is(b,i){font-style:normal;padding-bottom:2px;border-bottom:3px solid transparent}[data-jogo=fogos] .carta .sabe{border-color:currentColor}
 [data-jogo=fogos] .outros{display:grid;gap:5px}[data-jogo=fogos] .leg{font-size:13px;line-height:1.2}
 [data-jogo=fogos] .pes{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;justify-items:stretch;gap:8px;width:100%;min-height:0;padding:4px;border:2px solid transparent;border-radius:10px;background:none;color:var(--tinta);text-align:left;font-weight:400}
-[data-jogo=fogos] button.pes{border-color:var(--j);background:#fff}[data-jogo=fogos] .vez{border-color:var(--linha)}
-[data-jogo=fogos] .nome{padding-left:6px;border-left:4px solid var(--p);font-size:14px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}[data-jogo=fogos] .longo{font-size:12px}[data-jogo=fogos] .nome em{display:block;font:400 12px/1.2 system-ui,"Segoe UI",sans-serif;color:var(--cinza)}
+[data-jogo=fogos] button.pes{border-color:var(--j);background:var(--papel)}[data-jogo=fogos] .vez{border-color:var(--linha)}
+[data-jogo=fogos] .pes .nome{padding-left:6px;border-left:4px solid color-mix(in srgb,var(--p) 60%,#fff);font-size:14px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}[data-jogo=fogos] .pes .longo{font-size:12px}[data-jogo=fogos] .pes .nome em{display:block;font:400 12px/1.2 var(--texto);color:var(--cinza)}
 [data-jogo=fogos] .grande .carta{grid-template-columns:auto;gap:2px;height:78px;font-size:24px}[data-jogo=fogos] .grande .carta b{font-size:28px}
-[data-jogo=fogos] .apagada{opacity:.5}[data-jogo=fogos] .acesa{outline:4px solid #f08a00;outline-offset:1px}
+[data-jogo=fogos] .apagada{opacity:.5}[data-jogo=fogos] .acesa{outline:3px solid #fff;outline-offset:1px}
 /* As minhas, de costas */
 [data-jogo=fogos] .minhas{display:grid;gap:8px}
-[data-jogo=fogos] .chegou{display:grid;gap:4px;padding:8px 10px;border-radius:8px;border:2px solid #f08a00;background:#fff3df;font-size:16px;line-height:1.4}
-[data-jogo=fogos] button.costas.carta{align-content:start;align-items:start;justify-items:center;min-height:98px;height:auto;padding:6px 2px;border:2px solid var(--noite);background:#2e2766;color:#fff}
+[data-jogo=fogos] .chegou{display:grid;gap:4px;padding:8px 10px;border-radius:8px;border:2px solid var(--j);background:var(--papel);font-size:16px;line-height:1.4}
+[data-jogo=fogos] button.costas.carta{align-content:start;align-items:start;justify-items:center;min-height:98px;height:auto;padding:6px 2px;border:2px solid #6d6bd0;background:repeating-conic-gradient(from 0deg at 50% 118%,#2c2a80 0 9deg,#353394 9deg 18deg);color:#fff}
 [data-jogo=fogos] button.costas.carta:is(.r,.a,.y,.x,.p,.g){background:var(--c);color:var(--t)}
-[data-jogo=fogos] .costas i{min-height:29px}[data-jogo=fogos] .costas[aria-pressed=true]{transform:translateY(-6px);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--tinta)}
+[data-jogo=fogos] .costas i{min-height:29px}[data-jogo=fogos] .costas[aria-pressed=true]{transform:translateY(-6px);box-shadow:0 0 0 3px var(--fundo),0 0 0 6px var(--j)}
 [data-jogo=fogos] .pode{display:flex;flex-wrap:wrap;justify-content:center;gap:1px 2px;font-size:12px;line-height:1.15}[data-jogo=fogos] .pode u{text-decoration:none;font-weight:700}[data-jogo=fogos] .pode u[class]{color:var(--l)}
 [data-jogo=fogos] .cartao{padding:14px;gap:10px}[data-jogo=fogos] .detalhe .tom{margin:2px 0}[data-jogo=fogos] .dois{display:grid;gap:16px}
 [data-jogo=fogos] .dando h2{font-size:22px}
 [data-jogo=fogos] .ops{display:grid;grid-template-columns:repeat(var(--q),minmax(0,1fr));gap:6px}[data-jogo=fogos] button.op{min-height:52px;padding:0;border:2px solid #0003;background:var(--c);color:var(--t);font-size:26px}
-[data-jogo=fogos] button.op.num{border-color:var(--tinta);background:#fff;color:var(--tinta)}[data-jogo=fogos] button.op:disabled{opacity:.5;border-style:dashed}[data-jogo=fogos] button.op[aria-pressed=true]{outline:4px solid #f08a00;outline-offset:1px}
+[data-jogo=fogos] button.op.num{border-color:var(--tinta);background:var(--fundo);color:var(--tinta)}[data-jogo=fogos] button.op:disabled{opacity:.5;border-style:dashed}[data-jogo=fogos] button.op[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
 [data-jogo=fogos] .reg{list-style:none;margin:0;padding:0}[data-jogo=fogos] .reg li{padding:6px 0;border-bottom:1px solid var(--linha);font-size:15px;line-height:1.4}
 [data-jogo=fogos] .comb .cartao{gap:14px}
 /* Final */
-[data-jogo=fogos] .noite{position:relative;height:250px;border-radius:14px;background:linear-gradient(#0d0a26,#2b2160);color:#fff;overflow:hidden;display:grid;place-items:center}
+[data-jogo=fogos] .noite{position:relative;height:250px;border-radius:14px;background:url(margem.svg)center bottom/auto 34% repeat-x,radial-gradient(90% 90% at 50% 30%,#3a2f96,var(--noite));color:#fff;overflow:hidden;display:grid;place-items:center}
 [data-jogo=fogos] .queima{position:absolute;inset:0}
-[data-jogo=fogos] .queima svg{position:absolute;width:var(--t);height:var(--t);margin:calc(var(--t)/-2);color:var(--l);opacity:.6;animation:fogos-abre 6s var(--d) ease-out infinite backwards}
-@keyframes fogos-abre{0%{opacity:0;scale:.1}12%{opacity:.95}35%{opacity:.6;scale:1}60%,100%{opacity:0;scale:1.1}}
-[data-jogo=fogos] .valeu{position:relative;display:grid;justify-items:center;padding:10px 24px;border-radius:14px;background:#0d0a26cc}[data-jogo=fogos] .valeu strong{font-size:72px;line-height:1}[data-jogo=fogos] .valeu span{font-size:18px}
+[data-jogo=fogos] .queima svg{position:absolute;width:var(--t);height:var(--t);margin:calc(var(--t)/-2);color:var(--l);opacity:.9;animation:fogos-abre 6s var(--d) ease-out infinite backwards}
+@keyframes fogos-abre{0%{opacity:0;scale:.1}12%{opacity:1}40%{opacity:.9;scale:1}60%,100%{opacity:0;scale:1.1}}
+[data-jogo=fogos] .valeu{position:relative;display:grid;justify-items:center;padding:10px 24px;border-radius:14px;background:#080a2ccc}[data-jogo=fogos] .valeu strong{font:400 80px/1 var(--titulo);color:var(--j)}[data-jogo=fogos] .valeu span{font-size:18px}
 [data-jogo=fogos] .notas{display:grid;grid-template-columns:repeat(var(--q),minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}[data-jogo=fogos] .notas li{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 0;border-radius:8px;background:var(--c);color:var(--t);font-size:22px}
 /* Telão */
 [data-jogo=fogos] .telao .fogos{gap:2.5vh}[data-jogo=fogos] .telao .fogos h1{font-size:2em}
@@ -53,8 +61,11 @@
 [data-jogo=fogos] .telao .pub{gap:.8vh}[data-jogo=fogos] .telao .pub .ceu{flex:1;grid-template-rows:1fr;padding-block:2vh 1vh}[data-jogo=fogos] .telao .pub .col{display:grid;grid-template-rows:auto 1fr auto;gap:.8vh}[data-jogo=fogos] .telao .pub .col b{font-size:1.5em}[data-jogo=fogos] .telao .pub .col i{display:none}
 [data-jogo=fogos] .torre{display:grid;grid-template-rows:repeat(5,1fr);gap:.6vh;width:min(100%,7.5em);margin-inline:auto}[data-jogo=fogos] .torre s{display:grid;place-items:center;min-height:4vh;border-radius:8px;border:2px solid #ffffff2e;color:#ffffff8c;text-decoration:none;font-weight:700;line-height:1}[data-jogo=fogos] .torre .foi{border-color:var(--c);background:var(--c);color:var(--t);font-size:1.05em}
 /* A carta solta, em tela cheia por 1,5 s */
-[data-jogo=fogos] .estouro{position:fixed;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:1vh;background:#0d0a26f2;color:#fff;animation:fogos-some 1.5s both}[data-jogo=fogos] .estouro>svg{position:absolute;inset:0;margin:auto;height:96vh;color:var(--l);animation:fogos-estoura .5s ease-out both}[data-jogo=fogos] .estouro b{position:relative;display:flex;align-items:center;gap:.2em;padding:.1em .4em;border-radius:.2em;background:var(--c);color:var(--t);font-size:5em;line-height:1.2}[data-jogo=fogos] .estouro span{position:relative;padding:.1em .6em;border-radius:.3em;background:#0d0a26;font-size:1.6em;font-weight:700}[data-jogo=fogos] .errou>svg{color:#c62828}
+[data-jogo=fogos] .estouro{position:fixed;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:1vh;background:#080a2cf2;color:#fff;animation:fogos-some 1.5s both}[data-jogo=fogos] .estouro>svg{position:absolute;inset:0;margin:auto;height:96vh;color:var(--l);animation:fogos-estoura .5s ease-out both}[data-jogo=fogos] .estouro b{position:relative;display:flex;align-items:center;gap:.2em;padding:.1em .4em;border-radius:.2em;background:var(--c);color:var(--t);font-size:5em;line-height:1.2}[data-jogo=fogos] .estouro span{position:relative;padding:.1em .6em;border-radius:.3em;background:#080a2c;font-size:1.6em;font-weight:700}[data-jogo=fogos] .errou>svg{color:#c62828}
 @keyframes fogos-some{85%{opacity:1}100%{opacity:0}}@keyframes fogos-estoura{from{scale:.1}}
 [data-jogo=fogos] .telao .conta{font-size:1em}[data-jogo=fogos] .telao .conta :is(b,i){font-size:1.4em}[data-jogo=fogos] .telao .forte{font-size:1.1em}[data-jogo=fogos] .telao .volta{font-size:1em}
 [data-jogo=fogos] .telao .duas{display:grid;grid-template-columns:2fr 3fr;gap:4vw}[data-jogo=fogos] .telao .reg li{font-size:.85em;padding:.35em 0}[data-jogo=fogos] .telao .reg li:first-child{font-size:1em}
 [data-jogo=fogos] .telao .noite{height:36vh}[data-jogo=fogos] .telao .valeu strong{font-size:3.6em}[data-jogo=fogos] .telao .valeu span{font-size:1em}[data-jogo=fogos] .telao .notas li{font-size:1.5em}
+[data-jogo=fogos] .fumaca{position:absolute;inset:auto 0 26%;margin:auto;width:86%;fill:#4a4d8c;opacity:.7}
+[data-jogo=fogos] .telao .comb{min-height:84vh}[data-jogo=fogos] .telao .flor{margin:0;background-position:right center}
+[data-jogo=fogos] .telao .regras ol{font-size:.7em}

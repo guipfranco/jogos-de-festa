@@ -13,7 +13,7 @@ await comSala('fogos', ['Ana', 'Beto', 'Maria Aparecida', 'Dani'], async ({ p, t
   // Segue pela rede, sem tocar no menu a cada vez: são mais de 80 jogadas.
   const passa = (n = 1) => p[0].evaluate(async n => { const cod = location.pathname.slice(3), token = localStorage['sala-' + cod]; for (let i = 0; i < n; i++) { if (document.querySelector('#app').dataset.tela !== 'jogo') return; await fetch(`/api/salas/${cod}/acao`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, a: 'seguir' }) }); await new Promise(r => setTimeout(r, 25)); } }, n);
   // Quatro pessoas, com a sexta cor.
-  await toca(p[0], 'Com a sexta cor'); await tira(p[0], '01-lobby'); await toca(p[0], 'começar'); await tela(p[0], 'combinado'); await tira(p[0], '02-combinado'); await tira(telao, '02-telao'); await toca(p[1], 'Combinado'); await tela(p[0], 'jogo');
+  await toca(p[0], 'Com a sexta cor'); await tira(p[0], '01-lobby'); await toca(p[0], 'começar'); await tela(p[0], 'combinado'); await dorme(1200); await tira(p[0], '02-combinado'); await tira(telao, '02-telao'); await toca(p[1], 'Combinado'); await tela(p[0], 'jogo');
   let q = await daVez(), outro = p.find(x => x !== q); await tira(q, '03-minha-vez'); await tira(outro, '03-espera'); await tira(telao, '03-telao');
   if (await telao.locator('.carta').count()) throw Error('o telão mostra cartas');
   await q.locator('.pes').first().click(); await tira(q, '04-dica'); const alvo = p[nomes.indexOf((await q.locator('.dando h2').innerText()).replace('Dica para ', ''))];
