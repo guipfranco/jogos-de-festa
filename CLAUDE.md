@@ -4,6 +4,7 @@ Jogos para jogar na mesma sala física, cada pessoa no próprio celular e, se ho
 
 ## Quem é dono do quê
 - Base, comum: `nucleo.js` (sala, gente, relógio, pausa, fim), `worker.js` (Cloudflare), `local.js` (servidor local), `public/sala.js`, `public/base.css`, `public/index.html`, `testes/ajuda.js`, `testes/navegador.mjs`, `testes/base.test.js`.
+- `public/jogos/originais.js`: o jogo que inspirou cada um, mostrado na lista e na sala (pedido do Guilherme, 31/12/2026). O nome do jogo é nosso; o do original aparece como inspiração.
 - Cada jogo só mexe em: `jogos/<id>/`, `public/jogos/<id>/`, `testes/<id>.test.js`, `testes/<id>.foto.mjs`.
 
 ## Contrato de um jogo
@@ -17,6 +18,7 @@ Jogos para jogar na mesma sala física, cada pessoa no próprio celular e, se ho
 - `saiu(S, j, agora)`: alguém foi tirado no meio (já não está em `S.jog`, e ainda há o mínimo). Limpe referências e não trave: se só faltava essa pessoa, avance; se era a vez dela, passe.
 - `visao(S, j, agora)`: o que o aparelho de `j` pode ver. `j` é `null` no telão e em quem assiste: só o que é público. SEGREDO NUNCA VAI PARA QUEM NÃO PODE VER, nem escondido no HTML: qualquer um abre as ferramentas do navegador.
 - Do núcleo: `exige, Recusa, texto(v, max), mix(lista), normal(t)` (compara sem acento, maiúscula nem pontuação), `ativos, pessoa(S, id), prazo(S, agora, segundos ou null), sorteia(S, chave, lista, n)` (sem repetir na sala). Ao mudar de etapa, chame sempre `prazo` (com null se não há tempo), senão o anterior continua valendo.
+- `sorteiaPacotes(S, chave, { id: lista }, ligados, n)`: o mesmo, com os pacotes ligados na opção `pacotes` (ids iguais em todo jogo: geral, reveillon, praia, saopaulo, minas, adulto; só o geral vem ligado); com o geral e temáticos, metade vem dos temáticos.
 - Telas reservadas: `lobby` e `fim`. No `fim`, a base já mostra ranking, "Jogar de novo" e "Trocar de jogo"; `telas.fim` é opcional e substitui só o miolo.
 
 `public/jogos/<id>/telas.js`: `export default { <tela>: (v, h) => html, liga?(v, h, app, mudou) }`. Uma função por valor de `S.tela`.

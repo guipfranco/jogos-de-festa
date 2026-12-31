@@ -1,0 +1,16 @@
+// O jogo que inspirou cada um: [nome como as pessoas conhecem, autoria]. Aparece na lista, na sala e no menu.
+export const ORIGINAL={
+ impostor:['The Chameleon','da Big Potato Games'],
+ duelo:['Quiplash','da Jackbox Games'],
+ umadica:['Just One','de Ludovic Roudy e Bruno Sautter'],
+ lorota:['Fibbage','da Jackbox Games'],
+ termometro:['Wavelength','de Alex Hague, Justin Vickers e Wolfgang Warsch'],
+ espioes:['Codinomes (Codenames)','de Vlaada Chvátil'],
+ crime:['Deception: Murder in Hong Kong (CS Files)','de Tobey Ho'],
+ fileira:['Scout','de Kei Kajino'],
+ rabisco:['Telestrations e Gartic Phone',''],
+ sintonia:['Dito! (JinxO)','de Martin Ang'],
+ fogos:['Hanabi','de Antoine Bauza'],
+ fios:['Bomb Busters','de Hisashi Hayashi'],
+};
+export const inspirado=id=>ORIGINAL[id]?`Inspirado em ${ORIGINAL[id][0]}${ORIGINAL[id][1]?', '+ORIGINAL[id][1]:''}`:'';

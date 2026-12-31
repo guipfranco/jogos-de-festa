@@ -1,5 +1,5 @@
 // Página da sala, comum a todos os jogos. Cada jogo entrega as telas em /jogos/<id>/telas.js; o contrato está no CLAUDE.md.
-import{INFO}from'/jogos/indice.js';
+import{INFO}from'/jogos/indice.js';import{ORIGINAL,inspirado}from'/jogos/originais.js';
 const $=id=>document.getElementById(id),app=$('app'),dlg=$('dlg'),cod=location.pathname.slice(3).toUpperCase(),chave='sala-'+cod;
 const PES=['#c62828','#1565c0','#2e7d32','#8e24aa','#b85c00','#00838f','#ad1457','#4e6b00','#5d4037','#3949ab','#00695c','#a0405c','#546e7a','#7b5e00','#6a1b9a','#1b5e20','#0277bd','#bf360c','#455a64','#880e4f'];
 let naPausa={},token=ler(chave),V=null,ws=null,dif=0,melhor=1e9,telao=sessionStorage.getItem('telao')===cod,html='',antes='',T=null,Tid='',avisoT,volta,acordado;
@@ -25,7 +25,7 @@ const topo=i=>`<div class="topo"><span>${esc(i.nome)} · ${cod}</span>${V.fimEm|
 const pausa=()=>`<h1>Pausado</h1><div class="pe">${V.host?h.botao('Continuar','retomar'):'<p>Quem criou a sala pausou.</p>'}</div>`;
 const ESPERA='<p>Esperando quem criou a sala.</p>';
 function entrada(){return`<h1>Entrar na sala ${esc(cod)}</h1><form id="entra"><label for="nome"><b>Seu nome</b></label><input id="nome" maxlength="16" autocomplete="given-name" required><button class="go">Entrar</button></form><div class="pe"><button data-loc="telao">Usar este aparelho como telão</button></div>`}
-function lobby(i){const n=V.jog.length;return`<h1>${esc(i.nome)}</h1><p>${esc(i.resumo)}</p><div class="qr">${qr()}<div><div class="cod">${esc(cod)}</div><p class="sub">Aponte a câmera ou abra ${esc(location.host)}/s/${esc(cod)}</p></div></div>
+function lobby(i){const n=V.jog.length;return`<h1>${esc(i.nome)}</h1><p>${esc(i.resumo)}</p><p class="sub">${esc(inspirado(V.jogo))}</p><div class="qr">${qr()}<div><div class="cod">${esc(cod)}</div><p class="sub">Aponte a câmera ou abra ${esc(location.host)}/s/${esc(cod)}</p></div></div>
  <ul class="gente">${V.jog.map(j=>`<li style="--p:${h.cor(j.id)}">${esc(j.nome)}${j.on?'':' <small>sem sinal</small>'}${V.host&&!j.dono&&!telao?`<button data-a="tirar" data-m="${esc(JSON.stringify({id:j.id}))}" aria-label="Tirar ${esc(j.nome)}">×</button>`:''}</li>`).join('')}</ul>
  ${telao?'':`<ol>${i.como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`}
  ${V.host&&!telao?Object.entries(i.cfg??{}).map(([k,c])=>`<div class="pilha"><b>${esc(c.rotulo)}</b><div class="${c.varios?'fichas':'seg'}">${c.opcoes.map(([val,r])=>`<button data-a="cfg" data-m="${esc(JSON.stringify({k,v:val}))}" aria-pressed="${c.varios?V.cfg[k].includes(val):V.cfg[k]===val}">${esc(r)}</button>`).join('')}</div></div>`).join(''):''}
@@ -65,7 +65,7 @@ const emGrupo=()=>{const g=INFO[V.jogo].grupo;return typeof g==='function'?g(V.c
 const LOC={fecha:()=>dlg.close(),
  telao(){telao=!telao;telao?sessionStorage.setItem('telao',cod):sessionStorage.removeItem('telao');const w=ws;ws=null;w?.close();V=null;desenha();liga()},
  menu(){const jogando=!['lobby','fim'].includes(V.tela);abre(`<h2>Como se joga</h2><ol>${INFO[V.jogo].como.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>${emGrupo()?'':h.ranking()}${V.host&&jogando?`${V.fimEm?h.botao('Pausar','pausar',{},''):''}${h.botao('Seguir sem esperar quem falta','seguir',{},'')}${V.jog.filter(j=>!j.dono).map(j=>h.botao('Tirar '+esc(j.nome),'tirar',{id:j.id},'link')).join('')}${h.botao('Encerrar e voltar para a sala','lobby',{},'')}`:''}`)},
- trocar(){abre(`<h2>Trocar de jogo</h2>${Object.entries(INFO).map(([k,i])=>h.botao(esc(i.nome),'escolher',{jogo:k},k===V.jogo?'go':'')).join('')}`)}};
+ trocar(){abre(`<h2>Trocar de jogo</h2>${Object.entries(INFO).map(([k,i])=>h.botao(`${esc(i.nome)}<small>Tipo ${esc(ORIGINAL[k]?.[0]??'')}</small>`,'escolher',{jogo:k},k===V.jogo?'go':'')).join('')}`)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-loc]');if(!b||b.disabled)return;if(b.dataset.loc)return LOC[b.dataset.loc]();if(dlg.contains(b))dlg.close();manda(b.dataset.a,JSON.parse(b.dataset.m||'{}'))});
 // <form data-f="acao">: manda os campos pelo name.
 app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;
