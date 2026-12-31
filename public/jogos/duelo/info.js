@@ -3,7 +3,7 @@ export default {
   como: [
     'Cada pessoa completa em segredo duas frases com a resposta mais engraçada que conseguir.',
     'Cada frase foi para duas pessoas. As duas respostas aparecem sem nome e o resto da sala vota.',
-    'Um duelo vale 100 pontos, divididos conforme os votos. Quem leva todos, com dois ou mais, ganha 50 de bônus.',
+    'Um duelo vale 100 pontos, divididos conforme os votos. Quem leva todos, com três ou mais, ganha 50 de bônus.',
     'A rodada 2 vale o dobro e a 3, o triplo.',
     'Na final, todos completam a mesma frase e cada voto conta pontos. Com 3 pessoas, é assim em todas as rodadas.',
   ],

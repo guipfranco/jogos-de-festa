@@ -7,6 +7,9 @@ const escreve = (x, t = (id, q) => `r${id}-${q}`) => { for (const fr of [...x.S.
 const eleitores = x => x.S.jog.map(j => j.id).filter(id => x.ve(id).d.posso);
 const continua = x => x.faz(1, 'continuar', { passo: passo(x) });
 
+test('cada partida tem a sua marca: o rascunho da anterior não serve na nova', () => {
+  const x = abre(4), p = x.ve(1).d.p; while (x.S.tela !== 'fim') x.faz(1, 'seguir'); x.passa(5); x.faz(1, 'comecar'); assert.equal(x.ve(1).d.minhas[0].q <= 4, true); assert.notEqual(x.ve(1).d.p, p);
+});
 test('conteúdo: quantidade, tamanho e sem repetição', () => {
   const { geral: familia, adulto } = PACOTES;
   assert.ok(familia.length >= 120, 'família ' + familia.length); assert.ok(adulto.length >= 40, 'adulto ' + adulto.length);
@@ -42,8 +45,9 @@ test('pontos do duelo: proporção, unanimidade e rodada em dobro', () => {
   assert.equal(x.S.tela, 'revelar'); assert.deepEqual(f(x).res.map(r => r.pontos), [67, 33]);
   const p = id => x.S.jog.find(j => j.id === id).pontos; assert.equal(p(a.ids[0]), 67); assert.equal(p(b.ids[0]), 33);
   continua(x); for (const e of eleitores(x)) x.faz(e, 'votar', { passo: passo(x), k: 0 }); assert.deepEqual(f(x).res.map(r => r.pontos), [150, 0]);
-  // Um voto só: leva tudo, mas não é unanimidade.
+  // Um voto só, ou dois: leva tudo, mas não é unanimidade.
   continua(x); x.faz(eleitores(x)[0], 'votar', { passo: passo(x), k: 1 }); x.faz(1, 'seguir'); assert.deepEqual(f(x).res.map(r => r.pontos), [0, 100]);
+  continua(x); for (const e of eleitores(x).slice(0, 2)) x.faz(e, 'votar', { passo: passo(x), k: 1 }); x.faz(1, 'seguir'); assert.deepEqual(f(x).res.map(r => r.pontos), [0, 100]);
   continua(x); x.faz(1, 'seguir'); assert.deepEqual(f(x).res.map(r => r.pontos), [0, 0]);
   while (x.S.tela !== 'escrever') x.faz(1, 'seguir');
   escreve(x); for (const e of eleitores(x)) x.faz(e, 'votar', { passo: passo(x), k: 0 }); assert.deepEqual(f(x).res.map(r => r.pontos), [300, 0]);
@@ -56,6 +60,11 @@ test('sem resposta perde sem votação; iguais dividem; ninguém respondeu é pu
   // Os dois autores podem ter a mesma paridade; aí o texto é idêntico, e o resultado é o mesmo.
   assert.equal(f(x).res.length, 1); assert.equal(f(x).res[0].ids.length, 2); assert.equal(f(x).res[0].pontos, 50);
   continua(x); assert.equal(x.S.tela, 'votar'); assert.equal(f(x).q, q3); assert.equal(x.ve(0).d.lados.length, 2);
+});
+test('artigo e plural não separam respostas; tempo de voto dá para ler em voz alta', () => {
+  for (const [a, b, juntas] of [['O pavê', 'pavê', 1], ['Pastéis!', 'um pastel', 1], ['\u{1F42B}', '\u{1F42B}', 1], ['\u{1F42B}', '\u{1F410}', 2], ['Minha avó', 'Meu avô', 2]]) {
+    const x = abre(4), q = x.S.d.frases[0]; escreve(x, (id, k) => k !== q.q ? 'r' + id + k : id === q.autores[0] ? a : b); assert.equal(q.lados.length, juntas, a + ' ' + b); if (juntas === 2) assert.equal(x.S.fimEm - x.agora, 30000);
+  }
 });
 test('final: não vota na própria, cada voto vale mais, iguais dividem', () => {
   const x = abre(5, { rodadas: 1 }); while (!x.S.d.final) x.faz(1, 'seguir');
@@ -70,7 +79,7 @@ test('com 3 pessoas todos respondem e votam em todas as frases', () => {
   const x = abre(3); assert.equal(x.S.d.frases.length, 2); assert.ok(x.S.d.frases.every(a => a.autores.length === 3)); escreve(x);
   const k = id => f(x).lados.find(l => l.ids.includes(id)).k;
   x.faz(1, 'votar', { passo: passo(x), k: k(2) }); x.faz(3, 'votar', { passo: passo(x), k: k(2) }); x.faz(2, 'votar', { passo: passo(x), k: k(1) });
-  assert.deepEqual(x.S.jog.map(j => j.pontos), [50, 150, 0]);
+  assert.deepEqual(x.S.jog.map(j => j.pontos), [50, 100, 0]);
 });
 test('segredo: autor e resposta alheia nunca saem antes da revelação', () => {
   for (const n of [3, 5]) {

@@ -66,6 +66,10 @@
 [data-jogo=sintonia] .telao[data-tela=conferir]{gap:1.4vh}[data-jogo=sintonia] .telao[data-tela=conferir] .cat{font-size:1.5em}
 [data-jogo=sintonia] .telao .somas{display:grid;grid-template-columns:1fr 1fr;column-gap:5vw}[data-jogo=sintonia] .telao .somas b{font-size:1.1em}[data-jogo=sintonia] .telao .somas small{font-size:.75em}
 [data-jogo=sintonia] .telao .mini{grid-template-columns:repeat(3,2.4vh);grid-auto-rows:2.4vh}[data-jogo=sintonia] .telao .melhor b{font-size:1.3em}
-[data-jogo=sintonia] .telao .itens.cheio{grid-template-columns:repeat(6,1fr);gap:.3em}[data-jogo=sintonia] .telao .cheio .item{font-size:.66em;line-height:1.15;padding:.2em .5em}
-[data-jogo=sintonia] .casa.longa{font-size:12.5px;padding-inline:2px}[data-jogo=sintonia] .baixa .casa.longa{font-size:12px}
+[data-jogo=sintonia] .telao .itens.cheio{gap:.3em}[data-jogo=sintonia] .telao .cheio .item{font-size:.66em;line-height:1.15;padding:.2em .5em}
+[data-jogo=sintonia] .casa.longa{font-size:14px;line-height:1.05;letter-spacing:-.02em;padding-inline:1px}
+[data-jogo=sintonia] .telao[data-tela=fim]{gap:1.6vh}[data-jogo=sintonia] .telao[data-tela=fim] .venceu{padding:3vh 3vw}[data-jogo=sintonia] .telao[data-tela=fim] .rank{columns:2;column-gap:5vw}[data-jogo=sintonia] .telao[data-tela=fim] .rank li{padding:.2em 0;break-inside:avoid}
+[data-jogo=sintonia] .topo .link{flex:none}[data-jogo=sintonia] main:not(.telao)>.topo>span:first-child{font-size:15px;white-space:nowrap}
+/* Mesa cheia na TV: para decidir se é a mesma coisa basta a resposta, em letra grande. O nome fica no celular. */
+[data-jogo=sintonia] .telao .soltos.cheio{grid-template-columns:repeat(5,1fr)}[data-jogo=sintonia] .telao .soltos.cheio .item{font-size:.8em}[data-jogo=sintonia] .telao .soltos.cheio .item small{display:none}
 [data-jogo=sintonia] .cada{white-space:nowrap}

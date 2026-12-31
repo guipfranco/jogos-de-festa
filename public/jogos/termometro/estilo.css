@@ -25,6 +25,10 @@
 @keyframes termo-abre{from{transform:scaleY(0)}}@keyframes termo-surge{from{opacity:0}}
 [data-jogo=termometro] .placar{margin-top:12px}
 [data-jogo=termometro] .total{display:flex;align-items:baseline;gap:12px;font-size:24px}[data-jogo=termometro] .total b{font-size:96px;line-height:1;color:var(--j)}
+/* Fim em grupo: o termômetro sobe até o que o grupo fez. */
+[data-jogo=termometro] .final .nivel{animation:termo-enche 1.6s .3s cubic-bezier(.3,.7,.3,1) backwards}
+@keyframes termo-enche{from{transform:translateY(346px)}}
+[data-jogo=termometro] .cena:has(.segredo-base) .termo{height:clamp(240px,100dvh - 420px,440px)}
 /* Telão: texto de um lado, termômetro do outro. */
 [data-jogo=termometro] .telao .cena{display:grid;grid-template:auto 1fr/1fr 44vw;column-gap:4vw;align-items:start}
 [data-jogo=termometro] .telao .escala{grid-area:1/2/3/3}[data-jogo=termometro] .telao .resto{margin:0}
@@ -33,4 +37,5 @@
 [data-jogo=termometro] .telao .marca text{font-size:24px}[data-jogo=termometro] .telao .muitas text{font-size:22px}
 [data-jogo=termometro] .telao .placar .rank{font-size:.62em;columns:2;column-gap:2em}[data-jogo=termometro] .telao .rank li{padding:.1em 0;break-inside:avoid}[data-jogo=termometro] .telao .gente{font-size:.7em}
 [data-jogo=termometro] .telao .placar{margin:0}[data-jogo=termometro] .telao .placar h2{font-size:1em}
+[data-jogo=termometro] .telao .final{grid-area:1/2/3/3}[data-jogo=termometro] .telao .cena:has(.final) .fala{align-self:center;grid-row:1/3}
 [data-jogo=termometro] .telao .total{font-size:1.4em}[data-jogo=termometro] .telao .total b{font-size:5em}

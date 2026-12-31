@@ -13,7 +13,7 @@ const geral = [
   'Por que o primo não vai ser chamado para o próximo churrasco?',
   'O pavê deste ano ficou diferente porque levou ___',
   'A mãe ligou cinco vezes seguidas. Era só para contar que ___',
-  'O que a mãe quer dizer com “em casa a gente conversa”?',
+  'A mãe avisou: “em casa a gente conversa”. Chegando em casa, ela ___',
   'O pai consertou a pia sozinho. Agora, quando abre a torneira, ___',
   'Com um pano de prato no ombro, a mãe é capaz de ___',
   'A visita disse “já vou indo” há duas horas. Como fazer ela ir?',
@@ -46,7 +46,7 @@ const geral = [
   'A confeitaria entendeu errado e escreveu no bolo: “___”',
   'O pedido mais estranho que já fizeram na barraca de pastel',
   'O grito do feirante que vendeu tudo em cinco minutos',
-  'Já teve o carro do ovo. Agora, na sua rua, passa o carro ___',
+  'Depois do carro do ovo, agora passa na sua rua o carro que vende ___',
   'O que o moço do carro do ovo disse com o alto-falante ligado sem querer?',
   'Promoção do mercado: compre um frango assado e leve grátis ___',
   'O mercadinho não vende fiado, mas aceita pagamento em ___',
@@ -149,7 +149,7 @@ const geral = [
   'O guarda-sol saiu voando e só parou quando acertou ___',
   'O pior nome para um barco de passeio',
   'A cidadezinha que se orgulha de ter a maior estátua de ___ do Brasil',
-  'O museu mais chato do Brasil: Museu Nacional ___',
+  'O museu mais chato do Brasil é dedicado a ___',
   'A lenda urbana que só existe no seu bairro',
   'O superpoder mais inútil para quem pega ônibus lotado',
   'A frase de para-choque que faz o trânsito parar para ler',
@@ -179,7 +179,7 @@ const adulto = [
   'O namoro só durou um fim de semana porque um dos dois ___',
   'A cantada que só funciona na fila do pastel',
   'O pior lugar para dar de cara com o ex',
-  'O que responder quando a tia pergunta “e os namoradinhos?”',
+  'O que responder quando a tia encontra a gaveta da mesinha de cabeceira?',
   'A desculpa para a marca no pescoço que não convenceu ninguém',
   'O status de relacionamento que está faltando nas redes',
   // Casal
@@ -189,9 +189,9 @@ const adulto = [
   'A luz estava baixa, o clima perfeito, e a caixinha de som tocou ___',
   'O casal resolveu apimentar a relação com ___',
   'A sogra abriu a gaveta errada e encontrou ___',
-  'Primeira noite na casa dos sogros. De madrugada, a cama ___',
+  'Primeira noite na casa dos sogros. De madrugada, todo mundo acordou com ___',
   'O vizinho reclamou do barulho. O que vocês estavam fazendo?',
-  'O strip-tease parou no meio porque ___',
+  'O striptease parou no meio porque ___',
   'A posição inventada por quem tem dor nas costas se chama ___',
   'O que o casal jurou nunca contar para os filhos?',
   'As crianças dormiram. Finalmente os dois vão poder ___',
@@ -228,7 +228,7 @@ export const PACOTES = {
 Dez, nove, oito… Alguém errou a contagem e gritou: “___”
 O brinde da meia-noite ficou estranho quando o cunhado agradeceu por ___
 A cartomante previu para o ano que vem: muita saúde e pouco ___
-A retrospectiva do seu ano em uma palavra que não pode ser dita na ceia
+A retrospectiva do seu ano em três palavras
 Este ano eu prometo parar de ___
 O que o vizinho estourou à meia-noite, já que não tinha rojão?
 A simpatia nova: guarde ___ na carteira e não falta dinheiro o ano todo
@@ -247,12 +247,12 @@ Este verão está tão quente que o asfalto ___
 O calendário do açougue deste ano veio com a foto de ___
 Na academia, dia 2 de janeiro, o aluno novo perguntou: “___”
 O drone da festa escreveu no céu, sem querer: “___”
-Pulei só três ondinhas porque ___
+Entrei no mar de roupa branca e saí ___
 A lentilha dá sorte. Já a farofa dá ___
 A pior surpresa para encontrar dentro do panetone
 A previsão mais fácil de acertar para o ano que vem
 O motivo da primeira briga do ano, à meia-noite e quinze
-Acordei no dia 1º abraçado com ___
+Dia 1º. Abri os olhos e do meu lado estava ___
 `),
   praia: lista(`
 O salva-vidas apitou desesperado. O que ele viu?
@@ -288,7 +288,7 @@ O vendedor de óculos escuros garante que com eles dá para ver ___
 O aviso no alto-falante do metrô: “Senhores passageiros, ___”
 O que o paulistano faz quando sobra um minuto livre?
 Preso no trânsito há três horas, o motorista começou a ___
-A pizzaria de São Paulo foi multada por pôr ___ na pizza
+Uma pizzaria foi multada por pôr ___ na pizza
 O apartamento tem 12 metros quadrados, mas vem com ___
 A pessoa vestida de estátua viva na Avenida Paulista só se mexeu quando ___
 Em São Paulo fez sol, frio, chuva e ___, tudo antes do almoço

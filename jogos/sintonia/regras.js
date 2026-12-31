@@ -3,11 +3,13 @@ import { exige, texto, mix, ativos, prazo, sorteia } from '../../nucleo.js';
 import { LINHAS, MAX, grafia, iguais, normal } from '../../public/jogos/sintonia/palavras.js';
 import CATEGORIAS from './conteudo.js';
 
+export const LER = 2;
 const ESCOLHER = 20, PLACAR = 45, LINHA = 3;
 // S.d: { pid, seq, rodada, n: categoria da rodada (1 a 3), fila: ids na ordem de escolher, estrela: extra da dupla, antes: pontos ao abrir a rodada,
 //        grades: { id: [9 casas, null ou { t, ok }] }, pares: { 'a-b': vezes }, r }
 // ok: null (não comparada), 'nao', 'sim' ou 'dupla'.
-// r (categoria): { id, quem, cats: [2], cat, foi: ids, rasc: { id: [[casa, texto]] }, grupos: [{ g, itens: [{ j, c, t }] }], passos: [{ tipo, gs }], passo }
+// r (categoria): { id, quem, cats: [2], cat, foi: ids, rasc: { id: [[casa, texto]] }, desde: quando abriu a conferência, ng: último número de grupo,
+//   grupos: [{ g, itens: [{ j, c, t }], de? }] (de: os dois grupos que a sala juntou para fazer este), passos: [{ tipo, gs }], passo }
 const ids = S => ativos(S).map(j => j.id);
 const na = (S, tela) => exige(S.tela === tela, 'O jogo já passou dessa etapa.');
 const gente = g => [...new Set(g.itens.map(x => x.j))];
@@ -45,7 +47,7 @@ function compara(S, agora) {
     d.grades[id][c] = { t, ok: null }; const x = { j: id, c, t };
     const g = grupos.find(g => g.itens.some(y => y.j !== id && iguais(y.t, t))); g ? g.itens.push(x) : grupos.push({ g: grupos.length + 1, itens: [x] });
   }
-  r.grupos = mix(grupos); r.rasc = {};
+  r.grupos = mix(grupos); r.ng = grupos.length; r.rasc = {};
   // Primeiro quem ficou só, depois os grupos do maior para o menor: as duplas fecham a noite.
   const n = g => gente(g).length, sos = r.grupos.filter(g => n(g) < 2), juntos = r.grupos.filter(g => n(g) > 1).sort((a, b) => n(b) - n(a));
   r.passos = [...(sos.length ? [sos.map(g => g.g)] : []), ...juntos.map(g => [g.g])]; r.passo = 0;
@@ -71,14 +73,14 @@ function soma(S, id) {
   const linhas = LINHAS.filter(l => l.every(c => g[c]?.ok === 'sim' || g[c]?.ok === 'dupla')).length;
   return { id, acertos, duplas, linhas, total: acertos + duplas * S.d.estrela + linhas * LINHA };
 }
-function confere(S, agora) { conta(S); S.tela = 'conferir'; prazo(S, agora, null); }
+function confere(S, agora) { conta(S); S.d.r.desde = agora; S.tela = 'conferir'; prazo(S, agora, null); }
 function fecha(S, agora) {
   const d = S.d;
   for (const g of d.r.grupos) { const p = gente(g).sort((a, b) => a - b); if (p.length === 2) d.pares[p.join('-')] = (d.pares[p.join('-')] ?? 0) + 1; }
   if (d.n < 3) return abre(S, agora);
   S.tela = 'placar'; prazo(S, agora, PLACAR);
 }
-const separavel = g => new Set(g.itens.map(x => grafia(x.t))).size > 1;
+const separavel = g => !!g.de || new Set(g.itens.map(x => grafia(x.t))).size > 1;
 
 export default {
   info,
@@ -102,14 +104,20 @@ export default {
     // Se outra pessoa mexeu antes, o toque não faz nada.
     juntar(S, j, m) {
       na(S, 'conferir'); const r = S.d.r, a = r.grupos.find(g => g.g === m.x), b = r.grupos.find(g => g.g === m.y); if (m.id !== r.id || !a || !b || a === b) return;
-      a.itens.push(...b.itens); r.grupos = r.grupos.filter(g => g !== b); conta(S);
+      a.de = [{ ...a }, b]; a.itens = [...a.itens, ...b.itens]; r.grupos = r.grupos.filter(g => g !== b); conta(S);
     },
+    // Desfaz só a última junção. Grupo que ninguém juntou à mão se separa pela grafia. Número novo: o segundo toque de outra pessoa não desfaz mais uma.
     separar(S, j, m) {
       na(S, 'conferir'); const r = S.d.r, i = r.grupos.findIndex(g => g.g === m.x); if (m.id !== r.id || i < 0 || !separavel(r.grupos[i])) return;
-      let k = Math.max(...r.grupos.map(g => g.g)); const por = Object.values(Object.groupBy(r.grupos[i].itens, x => 'n' + grafia(x.t)));
-      r.grupos.splice(i, 1, ...por.map(itens => ({ g: ++k, itens }))); conta(S);
+      r.ng ??= Math.max(...r.grupos.map(g => g.g));
+      const g = r.grupos[i], partes = g.de ?? Object.values(Object.groupBy(g.itens, x => 'n' + grafia(x.t))).map(itens => ({ itens }));
+      r.grupos.splice(i, 1, ...partes.map(p => ({ ...p, g: ++r.ng }))); conta(S);
     },
-    proxima(S, j, m, agora) { exige(['conferir', 'placar'].includes(S.tela) && m.id === S.d.r.id, 'O jogo já seguiu.'); S.tela === 'conferir' ? fecha(S, agora) : abre(S, agora); },
+    proxima(S, j, m, agora) { exige(['conferir', 'placar'].includes(S.tela) && m.id === S.d.r.id, 'O jogo já seguiu.');
+      if (S.tela === 'placar') return abre(S, agora);
+      // O toque atrasado em "Próxima" cai neste botão: nos primeiros segundos ele não vale.
+      exige(!(agora - S.d.r.desde < LER * 1000), 'Confiram as respostas primeiro.'); fecha(S, agora);
+    },
   },
   segue(S, agora) {
     ({ categoria: () => escreve(S, agora, Math.floor(Math.random() * 2)), escrever: () => compara(S, agora), mostrar: () => anda(S, agora), conferir: () => fecha(S, agora), placar: () => abre(S, agora) })[S.tela]?.();
@@ -135,6 +143,7 @@ export default {
     const lado = g => ({ g: g.g, textos: Object.values(Object.groupBy(g.itens, x => 'n' + grafia(x.t))).sort((a, b) => b.length - a.length || a[0].t.length - b[0].t.length).map(l => l[0].t), quem: gente(g) });
     // Só o que já foi revelado: quem abre as ferramentas do navegador não se adianta.
     if (S.tela === 'mostrar') Object.assign(v, { passo: r.passo, de: r.passos.length, gs: noPasso(r).map(lado) });
+    if (S.tela === 'conferir') v.libera = r.desde + LER * 1000;
     if (S.tela === 'conferir') v.gs = r.grupos.map(g => ({ ...lado(g), separa: separavel(g) }));
     if (S.tela === 'placar') { v.somas = ids(S).map(id => ({ ...soma(S, id), casas: d.grades[id].map(c => c?.ok ?? 'nao') })); v.ultima = d.rodada >= S.cfg.rodadas; }
     return v;

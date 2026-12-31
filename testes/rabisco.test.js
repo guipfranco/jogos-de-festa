@@ -54,6 +54,22 @@ test('fim do tempo: dá uns segundos para o celular mandar sozinho, e "nada" só
   const c = x.S.d.cad.find(c => c.dono === 3); assert.ok(c.itens[0].auto && FRASES.includes(c.itens[0].x));
 });
 test('ninguém faz nada: chega ao fim, sem votos', () => { const x = abre(4); let i = 0; while (x.S.tela !== 'fim' && i++ < 200) x.S.fimEm ? x.zera() : vira(x); assert.equal(x.S.tela, 'fim'); assert.deepEqual(x.ve(1).d.top, []); });
+test('conforme a mesa: até 6 trocas, e 4 com 9 ou mais', () => { for (const [n, t] of [[4, 4], [6, 6], [8, 6], [9, 4], [12, 4]]) { const x = sala('rabisco', n); x.faz(1, 'comecar'); assert.equal(x.S.d.total, t, n + ' pessoas'); } });
+test('se alguém sai depois da primeira frase, nenhum caderno acaba em desenho', () => {
+  for (const n of [4, 5, 6, 9, 12]) for (let quando = 1; quando <= 4; quando++) for (let v = 0; v < 6; v++) {
+    const x = abre(n, { etapas: 'volta' }); while (escreve(x) && x.S.d.passo < quando) for (let k = 1; k <= n; k++) if (escreve(x)) entrega(x, k);
+    x.faz(1, 'tirar', { id: 2 + v % (n - 1) }); let g = 0;
+    while (escreve(x) && g++ < 99) { for (const j of [...x.S.jog]) if (escreve(x)) { if (x.S.d.maos) { const r = x.ve(j.id).d.recebi; if (r) { assert.equal(r.t, 'desenho'); const c = x.S.d.cad[x.S.d.maos[j.id]]; assert.notEqual(c.itens.findLast(i => i.t !== 'nada').por, j.id); } else if (!x.S.d.ok.includes(j.id)) assert.throws(() => x.faz(j.id, 'entregar', { passo: x.S.d.passo, x: 'oi' }), /nenhum caderno/); } entrega(x, j.id); } }
+    assert.equal(x.S.tela, 'pagina'); for (const c of x.S.d.cad) assert.equal(c.itens.findLast(i => i.t !== 'nada').t, 'frase', `n=${n} quando=${quando}`); assert.equal(x.S.d.maos, undefined);
+  }
+  // Ninguém escreve a frase que falta: segue assim mesmo.
+  const x = abre(4, { etapas: 'volta' }); for (let p = 0; p < 1; p++) for (let k = 1; k <= 4; k++) entrega(x, k); x.faz(1, 'tirar', { id: 3 }); let g = 0; while (escreve(x) && g++ < 40) { if (x.S.d.passo < x.S.d.total) for (const j of [...x.S.jog]) entrega(x, j.id); else x.zera(); } assert.equal(x.S.tela, 'pagina');
+});
+test('pegar o caderno de volta: só o próprio, e só enquanto alguém falta', () => {
+  const x = abre(4), rec = (i, m) => assert.throws(() => x.faz(i, 'reabrir', m), /acabou/); rec(1, { passo: 0 }); entrega(x, 1); assert.equal(x.ve(1).d.fiz, 'frase'); assert.ok(!('fiz' in x.ve(2).d) && !('fiz' in x.ve(0).d));
+  rec(2, { passo: 0 }); rec(1, { passo: 1 }); x.faz(1, 'reabrir', { passo: 0 }); assert.ok(x.ve(1).d.sug); x.faz(1, 'entregar', { passo: 0, x: 'outra frase' }); assert.deepEqual(x.S.d.cad.find(c => c.dono === 1).itens.map(i => i.x), ['outra frase']);
+  for (const k of [2, 3, 4]) entrega(x, k); rec(4, { passo: 0 }); rec(4, { passo: 1 }); entrega(x, 1); const r = x.ve(1).d; assert.equal(r.fiz, 'desenho'); x.faz(1, 'reabrir', { passo: 1 }); assert.equal(x.ve(1).d.recebi.t, 'frase'); entrega(x, 1); x.zera(); rec(1, { passo: 1 });
+});
 test('gente saindo em qualquer etapa não trava', () => {
   for (const n of [4, 5, 8, 12]) for (let quando = 0; quando < 70; quando += 1) {
     const x = abre(n, { etapas: 'volta' }); let i = 0, saiu = false;
@@ -61,7 +77,7 @@ test('gente saindo em qualquer etapa não trava', () => {
     while (x.S.tela !== 'fim' && i++ < 900) {
       if (!saiu && i > quando) tira(); if (x.S.tela === 'fim') break;
       const vivos = x.S.jog.map(j => j.id); for (let k = 0; k <= n; k++) if (!k || vivos.includes(k)) JSON.stringify(x.ve(k));
-      if (escreve(x)) { const k = vivos.find(k => !x.S.d.ok.includes(k)); assert.ok(k, 'etapa parada com todos prontos'); entrega(x, k); }
+      if (escreve(x)) { const k = x.ve(0).d.jogam.find(k => !x.S.d.ok.includes(k)); assert.ok(vivos.includes(k), 'etapa parada com todos prontos'); entrega(x, k); }
       else if (x.S.tela === 'pagina') vira(x); else vota(x);
     }
     assert.equal(x.S.tela, 'fim', `n=${n} quando=${quando}`);

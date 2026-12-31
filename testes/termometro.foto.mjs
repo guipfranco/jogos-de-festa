@@ -9,7 +9,7 @@ await comSala('termometro', ['Ana', 'Beto', 'Maria Fernanda S'], async ({ p, tel
   await foto(p[0], '01-lobby');
 
   // Todos juntos: arraste por toque com outra pessoa mexendo ao mesmo tempo.
-  await toca(p[0], 'Todos juntos'); await toca(p[0], 'começar'); await tela(p[2], 'dica'); let v = await quem(), o = p.filter(q => q !== v);
+  await toca(p[0], 'começar'); await tela(p[2], 'dica'); let v = await quem(), o = p.filter(q => q !== v);
   // O celular de quem dá a dica, se virar telão, não mostra o alvo.
   const tv = await v.context().newPage(); await tv.goto(sala + '?telao'); await tv.getByText('está pensando').waitFor(); assert.equal(await tv.locator('.alvo').count(), 0); await tv.close();
   await foto(v, '02-dica-dono'); await foto(o[0], '03-dica-espera'); await toca(v, 'Trocar de escala'); await v.getByText('Trocar de escala').waitFor({ state: 'detached' });
@@ -32,10 +32,10 @@ await comSala('termometro', ['Ana', 'Beto', 'Maria Fernanda S'], async ({ p, tel
   console.log(`arraste: pior desvio ${pior.toFixed(2)}, ${envios.length} envios, menor vão ${Math.round(Math.min(...vaos))} ms`);
   // Teclado, já com a tela original de volta.
   await B.locator('.tecla').focus(); const y0 = await y(B); await B.keyboard.press('ArrowUp'); await B.keyboard.press('ArrowUp'); await dorme(500); assert.ok(await y(B) < y0 && Math.abs(await y(A) - await y(B)) < 1.6, 'teclado'); await foto(B, '05-juntos-teclado');
-  await foto(v, '06-juntos-dono'); await foto(telao, '07-juntos-telao'); await toca(B, 'Travar'); await foto(B, '08-juntos-confirma'); await toca(B, 'Sim, travar'); await tela(A, 'revelacao'); await dorme(1400); await foto(A, '09-juntos-revela'); await foto(telao, '10-juntos-revela-telao');
+  await foto(v, '06-juntos-dono'); assert.equal(await v.locator('.alvo').count(), 0, 'alvo aberto ao lado dos outros'); await toca(v, 'Ver o ponto'); assert.equal(await v.locator('.alvo').count(), 1); await foto(v, '06-juntos-dono-aberto'); await v.locator('.fala').click(); assert.equal(await v.locator('.alvo').count(), 0); await foto(telao, '07-juntos-telao'); await toca(B, 'Travar'); await foto(B, '08-juntos-confirma'); await toca(B, 'Sim, travar'); await tela(A, 'revelacao'); await dorme(1400); await foto(A, '09-juntos-revela'); await foto(telao, '10-juntos-revela-telao');
   for (let i = 0; i < 2; i++) { await p[0].evaluate(() => document.querySelector('[data-loc=menu]').click()); await toca(p[0], 'Seguir sem'); await dorme(400); }
   while (await p[0].locator('#app[data-tela=fim]').count() === 0) { await toca(p[0], 'Menu'); await toca(p[0], 'Seguir sem'); await dorme(400); }
-  await foto(p[0], '11-juntos-fim'); await foto(telao, '12-juntos-fim-telao');
+  await dorme(2000); await foto(p[0], '11-juntos-fim'); await foto(telao, '12-juntos-fim-telao');
 
   // Cada um por si, com 16 pessoas; 13 delas direto pela API.
   await toca(p[0], 'Trocar de jogo'); await p[0].locator('dialog').getByRole('button', { name: 'Termômetro' }).click(); await tela(p[0], 'lobby'); await toca(p[0], 'Cada um por si');

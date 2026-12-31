@@ -1,9 +1,10 @@
 import info from '../../public/jogos/duelo/info.js';
-import { ativos, exige, mix, normal, prazo, sorteiaPacotes, texto } from '../../nucleo.js';
+import { ativos, exige, mix, prazo, sorteiaPacotes, texto } from '../../nucleo.js';
+import { iguais } from '../../public/jogos/sintonia/palavras.js';
 import { PACOTES } from './conteudo.js';
 
-export const MAX = 60, VOTAR = 20, REVELAR = 15, PLACAR = 20;
-// S.d = { rodada, final, todos, peso, passo, q, vez, frases: [{ q, frase, autores, resp: {id: texto}, lados, votos: {id: k}, res }] }
+export const MAX = 60, VOTAR = 30, REVELAR = 18, PLACAR = 20;
+// S.d = { p: partida, rodada, final, todos, peso, passo, q, vez, frases: [{ q, frase, autores, resp: {id: texto}, lados, votos: {id: k}, res }] }
 // todos: a sala inteira responde à mesma frase (final, e toda rodada com 3 pessoas).
 // lado: { k, t, ids }, uma resposta e quem a escreveu. k é sorteado, para a ordem não entregar o autor.
 const atual = S => S.d.frases[S.d.vez];
@@ -33,7 +34,8 @@ function fechaEscrita(S, agora) {
     const lados = [];
     for (const id of f.autores) {
       const t = f.resp[id]; if (t == null) continue;
-      const chave = normal(t) || t, igual = lados.find(l => (normal(l.t) || l.t) === chave);
+      // "O pavê" e "pavê" são a mesma resposta. Só de emoji, vale o texto como veio.
+      const igual = lados.find(l => l.t === t || iguais(l.t, t));
       if (igual) igual.ids.push(id); else lados.push({ t, ids: [id] });
     }
     f.lados = mix(lados).map((l, k) => ({ k, ...l }));
@@ -56,8 +58,8 @@ function revela(S, agora) {
   const d = S.d, f = atual(S), votos = Object.entries(f.votos);
   f.res = f.lados.map(l => {
     const seus = votos.filter(v => v[1] === l.k).map(v => +v[0]);
-    // Só conta quem podia votar nesta resposta: ninguém vota na própria.
-    const possiveis = votos.filter(v => !l.ids.includes(+v[0])).length, unanime = f.lados.length > 1 && seus.length > 1 && seus.length === possiveis;
+    // Com dois votos, o bônus sairia por acaso: pede três ou mais. Só conta quem podia votar nesta resposta: ninguém vota na própria.
+    const possiveis = votos.filter(v => !l.ids.includes(+v[0])).length, unanime = f.lados.length > 1 && seus.length > 2 && seus.length === possiveis;
     const base = f.lados.length < 2 ? 100 : d.final ? 50 * seus.length : possiveis ? 100 * seus.length / possiveis : 0;
     // Respostas iguais viram uma só, e os autores dividem os pontos.
     const pontos = Math.round((base + (unanime ? 50 : 0)) * d.peso / l.ids.length);
@@ -69,7 +71,7 @@ function revela(S, agora) {
 
 export default {
   info,
-  comeca(S, agora) { S.d = { rodada: 0, final: false, todos: false, peso: 1, passo: 0, q: 0, vez: -1, frases: [] }; abreRodada(S, agora); },
+  comeca(S, agora) { S.d = { p: agora, rodada: 0, final: false, todos: false, peso: 1, passo: 0, q: 0, vez: -1, frases: [] }; abreRodada(S, agora); },
   acoes: {
     responder(S, j, m, agora) {
       exige(S.tela === 'escrever', 'O tempo de escrever acabou.');
@@ -108,7 +110,7 @@ export default {
     }
   },
   visao(S, j) {
-    const d = S.d, f = atual(S), id = j?.id, r = { rodada: d.rodada, rodadas: S.cfg.rodadas, final: d.final, todos: d.todos, peso: d.peso, passo: d.passo };
+    const d = S.d, f = atual(S), id = j?.id, r = { p: d.p, rodada: d.rodada, rodadas: S.cfg.rodadas, final: d.final, todos: d.todos, peso: d.peso, passo: d.passo };
     if (S.tela === 'escrever') {
       r.jogam = ids(S); r.prontos = r.jogam.filter(x => !falta(d, x).length);
       if (j) r.minhas = d.frases.filter(x => x.autores.includes(id)).map(x => ({ q: x.q, frase: x.frase, t: x.resp[id] ?? null }));

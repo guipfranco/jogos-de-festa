@@ -41,7 +41,9 @@ await comSala('rabisco', ['Ana', 'Beto', 'Maria Fernanda S', 'Zé'], async ({ p,
   // Mouse no quarto celular; ele não entrega: o tempo acaba e o desenho vai sozinho.
   const f = await caixa(p[3]); await p[3].mouse.move(...f([.2, .2])); await p[3].mouse.down(); await p[3].mouse.move(...f([.8, .3]), { steps: 6 }); await p[3].mouse.move(...f([.4, .8]), { steps: 6 }); await p[3].mouse.up();
   const obras = []; for (const q of p) obras.push(await feito(q)); for (const q of p.slice(0, 3)) await toca(q, 'Entregar desenho');
-  await A.getByText('Entregue').waitFor(); await foto(A, '07-entregue'); await foto(telao, '08-desenhar-telao');
+  await A.getByText('Entregue').waitFor(); await foto(A, '07-entregue');
+  // Volta ao desenho entregue, que continua lá, e entrega de novo.
+  await toca(A, 'Voltar a desenhar'); await A.waitForSelector('#ed canvas'); assert.equal(await feito(A), obras[0]); await dorme(300); await toca(A, 'Entregar desenho'); await A.getByText('Entregue').waitFor(); await foto(telao, '08-desenhar-telao');
   await A.getByRole('button', { name: 'Menu' }).click(); await toca(A, 'Seguir sem esperar'); await p[3].waitForSelector('.olha');
   const chegou = []; for (const q of p) { await q.waitForSelector('.olha .desenho'); chegou.push(await recebido(q)); } assert.deepEqual([...chegou].sort(), [...obras].sort()); chegou.forEach((c, i) => assert.notEqual(c, obras[i]));
   await foto(p[1], '09-escrever'); await p[2].evaluate(() => scrollTo(0, 0)); for (const [i, q] of p.entries()) { await q.fill('textarea', TEXTOS[i]); await q.locator('textarea').press('Enter'); }
@@ -63,7 +65,7 @@ await comSala('rabisco', ['Ana', 'Beto', 'Maria Fernanda S', 'Zé'], async ({ p,
     await tela(D, 'voto'); if (!c) { await dorme(150); await foto(D, '16-voto'); await foto(telao, '17-voto-telao'); await mede(D, 'voto'); }
     for (const [i, q] of p.entries()) { await q.locator('button.mini').nth(c % 2 ? 0 : i % 2).click(); if (!c && !i) { await q.getByText('Voto dado').waitFor(); await foto(q, '18-votou'); } }
   }
-  await tela(telao, 'fim'); await tela(p[0], 'fim'); await dorme(200); await p[0].screenshot({ path: 'fotos/rabisco/19-fim.png', fullPage: true }); await foto(telao, '20-fim-telao'); await mede(telao, 'fim telão').then(m => assert.ok(m[2] <= m[3], 'fim não cabe na TV ' + m)); await mede(p[0], 'fim');
+  await tela(telao, 'fim'); await tela(p[0], 'fim'); await dorme(200); await p[0].screenshot({ path: 'fotos/rabisco/19-fim.png', fullPage: true }); await dorme(2000); await foto(telao, '20-fim-telao'); { const qual = () => telao.evaluate(() => [...document.querySelectorAll('.top section')].findIndex(s => s.classList.contains('viva'))), i = await qual(); assert.equal(await telao.locator('.top section:visible').count(), 1); await dorme(5000); assert.notEqual(await qual(), i, 'o fim não passou para o próximo'); await foto(telao, '20-fim-telao-2'); } await mede(telao, 'fim telão').then(m => assert.ok(m[2] <= m[3], 'fim não cabe na TV ' + m)); await mede(p[0], 'fim');
 
   // Doze pessoas, volta completa: o álbum mais cheio.
   await toca(p[0], 'Trocar de jogo'); await p[0].locator('dialog').getByRole('button', { name: 'Telefone Rabiscado' }).click(); await tela(p[0], 'lobby'); await toca(p[0], 'Volta completa'); const robos = [], post = m => fetch(`${base}/api/salas/${cod}/acao`, { method: 'POST', body: JSON.stringify(m) });

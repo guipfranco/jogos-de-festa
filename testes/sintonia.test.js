@@ -8,7 +8,7 @@ const escolhe = x => x.faz(num(x, x.S.d.r.quem), 'categoria', { id: x.S.d.r.id, 
 // Escreve nas primeiras casas livres, ou nas que o teste pedir.
 const manda = (x, i, ts, casas) => { const g = x.S.d.grades[x.S.jog[i - 1].id]; casas ??= g.map((c, k) => c ? -1 : k).filter(k => k >= 0); x.faz(i, 'enviar', { id: x.S.d.r.id, casas: ts.map((t, k) => [casas[k], t]) }); };
 const ateConferir = x => { for (let i = 0; x.S.tela === 'mostrar' && i < 99; i++) x.faz(1, 'adiante', { id: x.S.d.r.id, passo: x.S.d.r.passo }); assert.equal(x.S.tela, 'conferir'); };
-const proxima = x => x.faz(2, 'proxima', { id: x.S.d.r.id });
+const proxima = x => { x.passa(2); x.faz(2, 'proxima', { id: x.S.d.r.id }); };
 const pontos = x => x.S.jog.map(j => j.pontos), grupo = (x, t) => x.S.d.r.grupos.find(g => g.itens.some(i => i.t === t))?.g;
 
 test('categorias: ao menos 200, sem repetir, curtas', () => {
@@ -40,8 +40,18 @@ test('juntar e separar refazem os pontos, sem somar duas vezes', () => {
   const g = grupo(x, 'TV'), h = grupo(x, 'televisor'); x.faz(4, 'juntar', { id, x: g, y: h }); x.faz(3, 'juntar', { id, x: g, y: h }); assert.deepEqual(pontos(x), [3, 6, 3, 0]);
   // Duas da mesma pessoa no mesmo grupo: só uma vale, e continua sendo dupla.
   x.faz(4, 'juntar', { id, x: g, y: grupo(x, 'televisão') }); assert.deepEqual(pontos(x), [3, 6, 3, 0]); assert.deepEqual(x.ve(1).d.grade.slice(0, 2).map(c => c.ok), ['dupla', 'nao']);
-  x.faz(1, 'separar', { id, x: g }); x.faz(1, 'separar', { id, x: grupo(x, 'vela') }); assert.deepEqual(pontos(x), [0, 0, 0, 0]);
+  for (const t of ['televisão', 'TV', 'vela']) x.faz(1, 'separar', { id, x: grupo(x, t) }); assert.deepEqual(pontos(x), [0, 0, 0, 0]);
   const n = x.S.d.r.grupos.length; for (const m of [{ id, x: 1, y: 1 }, { id, x: '1', y: 2 }, { id, x: 999, y: 1 }, { id: 'z', x: 1, y: 2 }, {}]) { x.faz(1, 'juntar', m); x.faz(1, 'separar', m); } assert.equal(x.S.d.r.grupos.length, n);
+});
+test('separar desfaz só a última junção, e o toque repetido não desfaz outra', () => {
+  const x = comeca(4); escolhe(x); manda(x, 1, ['calabresa', 'a1', 'a2']); manda(x, 2, ['calabreza', 'b1', 'b2']); manda(x, 3, ['frango', 'c1', 'c2']); manda(x, 4, ['mussarela', 'd1', 'd2']); ateConferir(x);
+  const id = x.S.d.r.id, g = grupo(x, 'calabresa'), sep = k => x.faz(2, 'separar', { id, x: k });
+  x.faz(1, 'juntar', { id, x: g, y: grupo(x, 'calabreza') }); assert.deepEqual(pontos(x), [3, 3, 0, 0]); x.faz(1, 'juntar', { id, x: g, y: grupo(x, 'frango') }); assert.deepEqual(pontos(x), [1, 1, 1, 0]);
+  assert.ok(x.ve(1).d.gs.find(q => q.g === g).separa); sep(g); sep(g); assert.deepEqual(pontos(x), [3, 3, 0, 0]); sep(grupo(x, 'calabresa')); assert.deepEqual(pontos(x), [0, 0, 0, 0]); assert.equal(x.S.d.r.grupos.length, 12); assert.equal(new Set(x.S.d.r.grupos.map(q => q.g)).size, 12);
+});
+test('o toque atrasado em "Próxima" não pula a conferência', () => {
+  const x = comeca(4); escolhe(x); for (const i of [1, 2, 3, 4]) manda(x, i, ['a' + i, 'b' + i, 'c' + i]); ateConferir(x); const id = x.S.d.r.id;
+  assert.throws(() => x.faz(3, 'proxima', { id }), /Confiram/); x.passa(1); assert.throws(() => x.faz(3, 'proxima', { id }), /Confiram/); assert.equal(x.S.tela, 'conferir'); assert.equal(x.ve(1).d.libera, x.agora + 1000); x.passa(1); x.faz(3, 'proxima', { id }); assert.equal(x.S.tela, 'categoria');
 });
 test('partida inteira: três categorias enchem a grade, grade completa, pares e fim', () => {
   const x = comeca(4, { rodadas: 2 }); const quem = [];

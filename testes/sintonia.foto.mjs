@@ -24,12 +24,13 @@ await comSala('sintonia', ['Ana', 'Beto', 'Caio Augusto', 'Duda'], async ({ p, t
   await tela(a, 'mostrar'); await dorme(1500); await foto(a, '08-sos'); await foto(telao, '08-telao'); await cabe();
   await toca(a, 'Próxima'); await dorme(2600); await foto(a, '09-grupo'); await foto(telao, '09-telao'); await toca(a, 'Próxima'); await dorme(2200); await foto(a, '10-dupla'); await foto(p[2], '10-dupla-outro'); await foto(telao, '10-telao'); await cabe();
   while (await qual(a) === 'mostrar') { await a.getByRole('button', { name: 'Próxima' }).click({ timeout: 1000 }).catch(() => {}); await dorme(300); }
-  await dorme(300); await foto(a, '11-conferir'); await foto(telao, '11-telao');
+  await foto(a, '11-conferir-trava'); if (!await a.locator('#certo').isDisabled()) erros.push('dá para pular a conferência');
+  await dorme(2300); if (await a.locator('#certo').isDisabled()) erros.push('a conferência não abriu'); await foto(a, '11-conferir'); await foto(telao, '11-telao');
   const item = (q, t) => q.locator('[data-g]', { hasText: t }).first(); await item(a, 'TV').click(); await foto(a, '12-juntando'); await item(a, 'Televisão').click(); await dorme(400); diz(await item(p[1], 'Televisão').evaluate(b => b.classList.contains('dupla')), 'não juntou');
   await item(a, 'TV').click(); await foto(a, '13-separar'); await item(a, 'TV').click(); await cabe();
-  // Mesa cheia, na página: oito pessoas, 24 respostas soltas.
+  // Mesa cheia, na página: oito pessoas, 24 respostas; três grupos levam 7 ou mais, sobram 17 soltas.
   const cheia = async (q, l, n, nome) => { const h = await q.evaluate(() => document.querySelector('#app').innerHTML); await q.evaluate(([l, n]) => { const u = document.querySelector(l), c = [...u.children]; for (let i = c.length; i < n; i++) u.append(c[i % c.length].cloneNode(true)); if (n > 12) document.querySelectorAll('.sos,.itens').forEach(u => u.classList.add('cheio')); }, [l, n]); await dorme(l === '.sos' ? 900 : 50); await foto(q, nome); await q.evaluate(h => { document.querySelector('#app').innerHTML = h; }, h); };
-  await cheia(telao, '.soltos', 24, '20-telao-conferir-cheio');
+  await cheia(telao, '.soltos', 17, '20-telao-conferir-cheio');
   await toca(p[1], 'Tudo certo');
   // Segunda: o tempo acaba com a Ana no meio de uma palavra, sem ter apertado nada.
   await tela(p[1], 'categoria'); await dorme(300); await foto(a, '14-categoria-2'); await escolhe();

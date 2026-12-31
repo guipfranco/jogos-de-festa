@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { sala } from './ajuda.js'; import { PACOTES } from '../jogos/termometro/conteudo.js'; import { separa } from '../public/jogos/termometro/telas.js';
 const ESCALAS = PACOTES.geral;
-const abre = (n, cfg) => { const x = sala('termometro', n, cfg); x.faz(1, 'comecar'); return x; };
+const abre = (n, cfg) => { const x = sala('termometro', n, { modo: 'cada', ...cfg }); x.faz(1, 'comecar'); return x; };
 // Pessoa i tem id i na ordem de entrada.
 const outros = x => x.S.jog.map(j => +j.dev.slice(1)).filter(i => x.S.jog.find(j => j.dev === 'd' + i).id !== x.S.d.vez);
 const vez = x => +x.S.jog.find(j => j.id === x.S.d.vez).dev.slice(1);
@@ -49,6 +49,20 @@ test('segredo: alvo só para quem dá a dica; ponteiro dos outros só na revela�
     if (modo === 'cada') for (let k = 0; k <= 4; k++) assert.equal(JSON.stringify(x.ve(k)).includes('77.5'), k === o[0]);
     x.faz(1, 'seguir'); for (let k = 0; k <= 4; k++) assert.equal(x.ve(k).d.alvo, x.S.d.alvo);
   }
+});
+test('conforme a mesa: juntos até 8, cada um por si de 9 em diante, e não muda se alguém sai', () => {
+  for (const [n, m] of [[3, 'juntos'], [8, 'juntos'], [9, 'cada'], [16, 'cada']]) { const x = sala('termometro', n); assert.equal(x.S.cfg.modo, 'mesa'); x.faz(1, 'comecar'); assert.equal(x.ve(0).d.modo, m); assert.equal(x.S.cfg.modo, 'mesa'); if (n === 9) { x.faz(1, 'tirar', { id: 2 }); assert.equal(x.ve(0).d.modo, 'cada'); } }
+});
+test('quem empaca vai para o fim da fila depois de 60 s; na segunda vez, perde a vez', () => {
+  const x = abre(4), v = vez(x), o = outros(x), k = () => x.S.d.k, id = x.S.d.vez;
+  assert.throws(() => x.faz(o[0], 'pular', { k: k() }), /mais um tempo/); x.passa(60); assert.throws(() => x.faz(v, 'pular', { k: k() }), /sua/); assert.throws(() => x.faz(o[0], 'pular', { k: 'x' }), /passou/); assert.throws(() => x.faz(o[0], 'pular'), /passou/);
+  const velho = k(); x.faz(o[0], 'pular', { k: velho }); assert.notEqual(x.S.d.vez, id); assert.equal(x.S.d.fila.at(-1), id); assert.equal(x.S.d.rodada, 1); assert.equal(x.ve(0).d.total, 4); assert.throws(() => x.faz(o[1], 'pular', { k: velho }), /passou/);
+  while (x.S.d.vez !== id) x.faz(1, 'seguir'); assert.equal(x.ve(0).d.volta, false); x.passa(60); x.faz(o[0], 'pular', { k: k() }); assert.equal(x.S.tela, 'fim');
+});
+test('dica: número e palavra de uma das pontas não valem', () => {
+  const x = abre(3), v = vez(x); x.S.d.escala = ['Comida de rua ruim', 'Comida de rua ótima'];
+  for (const dica of ['80', '7,5', '90%', 'quase ótima', 'RUIM']) { assert.throws(() => x.faz(v, 'dica', { dica }), /não vale|está na escala/, dica); assert.equal(x.S.tela, 'dica'); assert.equal(x.S.d.dica, ''); }
+  x.faz(v, 'dica', { dica: 'comida da minha tia' }); assert.equal(x.S.tela, 'palpite');
 });
 test('quem chega no meio não vê segredo nem joga', () => {
   const x = abre(3); x.S.jog.push({ id: 99, nome: 'Z', dev: 'd9', cor: 5, pontos: 0, fora: true }); assert.ok(!('alvo' in x.ve(9).d)); assert.throws(() => x.faz(9, 'mover', { p: 1 }));

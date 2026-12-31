@@ -7,7 +7,7 @@ export default {
     'No fim, os cadernos são abertos página por página, e cada um vota no melhor momento.',
   ],
   cfg: {
-    etapas: { rotulo: 'Quantas vezes o caderno troca de mão', padrao: 6, opcoes: [['volta', 'Volta completa'], [6, 'Até 6'], [4, 'Até 4']] },
+    etapas: { rotulo: 'Quantas vezes o caderno troca de mão', padrao: 'mesa', opcoes: [['mesa', 'Conforme a mesa'], ['volta', 'Volta completa'], [4, 'Até 4']] },
     desenhar: { rotulo: 'Tempo para desenhar', padrao: 90, opcoes: [[60, '60 s'], [90, '90 s'], [120, '120 s']] },
     escrever: { rotulo: 'Tempo para escrever', padrao: 45, opcoes: [[30, '30 s'], [45, '45 s'], [60, '60 s']] },
   },
