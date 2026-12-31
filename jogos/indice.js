@@ -18,4 +18,7 @@ import finge from './finge/regras.js';
 import racha from './racha/regras.js';
 import quadro from './quadro/regras.js';
 import cidade from './cidade/regras.js';
-export const JOGOS = { impostor, duelo, umadica, lorota, termometro, espioes, crime, fileira, rabisco, sintonia, fogos, fios, topten, mind, fatos, camelo, finge, racha, quadro, cidade };
+import spaceteam from './spaceteam/regras.js';
+import jobjob from './jobjob/regras.js';
+import teeko from './teeko/regras.js';
+export const JOGOS = { impostor, duelo, umadica, lorota, termometro, espioes, crime, fileira, rabisco, sintonia, fogos, fios, topten, mind, fatos, camelo, finge, racha, quadro, cidade, spaceteam, jobjob, teeko };

@@ -1,0 +1,71 @@
+/* Tee K.O.: ateliê de serigrafia que virou ringue. Fundo roxo-noite, tinta laranja escorrendo, canto azul contra canto vermelho. */
+body[data-jogo=teeko]{color-scheme:dark;--fundo:#1d1730;--papel:#2c2345;--tinta:#fff6e0;--cinza:#c0b5d8;--linha:#54477a;--canto:12px;--naj:#1a1024;--azul:#1f4fc4;--verm:#b81f3c}
+/* Tinta escorrendo do alto da tela. */
+[data-jogo=teeko] main{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='74'%3E%3Cpath d='M0 0h360v14c-10 0-12 8-12 22a9 9 0 0 1-18 0c0-12-3-20-13-20s-12 8-12 14a8 8 0 0 1-16 0c0-8-6-14-20-14s-16 10-16 34a10 10 0 0 1-20 0c0-22-4-34-18-34s-18 5-18 14a7 7 0 0 1-14 0c0-9-6-14-22-14s-15 10-15 26a9 9 0 0 1-18 0c0-18-6-26-20-26s-17 4-17 12a7 7 0 0 1-14 0c0-8-6-12-18-12s-14 8-14 30a10 10 0 0 1-20 0c0-26-4-32-15-32h-10z' fill='%23412a5e'/%3E%3C/svg%3E") top center repeat-x}
+[data-jogo=teeko] #aviso{color:#1a1024}
+[data-jogo=teeko] h1{font-size:34px;line-height:1.1}[data-jogo=teeko] h2{font-size:18px}
+[data-jogo=teeko] button.go{font-family:var(--titulo);font-weight:400;font-size:21px}
+[data-jogo=teeko] button:disabled:not([aria-pressed=true]){background:#443964;color:var(--cinza)}
+[data-jogo=teeko] .cartaz{--j:#1a1024}
+[data-jogo=teeko] textarea{font-size:24px;line-height:1.25;min-height:84px;resize:none}
+[data-jogo=teeko] .faixa{padding:8px 12px;border-radius:8px;background:var(--papel);font-size:16px}
+[data-jogo=teeko] .ideia{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 14px;border:2px dashed var(--linha);border-radius:12px;line-height:1.3}
+/* A camiseta. Tudo dentro dela se mede pela largura dela (cqw). */
+[data-jogo=teeko] .camiseta{position:relative;container-type:inline-size;width:100%;aspect-ratio:1;flex:none}
+[data-jogo=teeko] .tecido{position:absolute;inset:0;width:100%;height:100%}
+[data-jogo=teeko] .estampa{position:absolute;left:25.5%;top:18.5%;width:49%;aspect-ratio:1}[data-jogo=teeko] .estampa svg{display:block;width:100%;height:100%}
+[data-jogo=teeko] .dizer{position:absolute;left:23%;width:54%;top:67%;height:27%;display:grid;place-items:center;text-align:center;color:var(--letra);font-family:var(--titulo);font-weight:400;line-height:1.05}
+[data-jogo=teeko] .dizer.g{font-size:9.5cqw}[data-jogo=teeko] .dizer.m{font-size:8cqw}[data-jogo=teeko] .dizer.p{font-size:6.4cqw}
+/* Desenhar: cabe inteiro em 360 x 640. A bancada das ferramentas é clara, porque os ícones são escuros. */
+[data-jogo=teeko] main:has(.mesa){padding-bottom:10px;gap:4px}
+[data-jogo=teeko] .mesa{display:flex;flex-direction:column;gap:8px;flex:1}
+[data-jogo=teeko] .tema{display:flex;align-items:center;justify-content:space-between;gap:12px}[data-jogo=teeko] .tema h1{font-size:22px}[data-jogo=teeko] .tema h1 small{display:block;font:400 16px/1.3 var(--texto)}[data-jogo=teeko] .tema .link{flex:none;width:76px;font-size:16px}
+[data-jogo=teeko] #ed{flex:1;min-height:332px;contain:size}[data-jogo=teeko] #ed canvas{width:var(--folha,100%);margin-inline:auto}
+[data-jogo=teeko] #ed .ed-l{width:min(100vw,524px);margin-inline:calc(50% - min(50vw,262px));background:#efe7d6;color:#1b1c20}[data-jogo=teeko] #ed .ed{gap:6px}[data-jogo=teeko] #ed .ed-f{margin-top:-6px}
+[data-jogo=teeko] #ed .ed-l button:disabled{background:none;color:#1b1c20}
+/* Luz de palco: a camiseta preta não some no fundo escuro. */
+[data-jogo=teeko] :is(.vitrine,.podio) .camiseta{background:radial-gradient(closest-side,#75649f 35%,#75649f00)}
+/* Montar. */
+[data-jogo=teeko] .monta{display:flex;flex-direction:column;gap:8px;flex:1}[data-jogo=teeko] .monta h1{font-size:24px}
+[data-jogo=teeko] .vitrine{margin:auto;width:min(100%,max(210px,100dvh - 382px))}
+[data-jogo=teeko] .troca{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;text-align:center}[data-jogo=teeko] .troca button{min-height:46px;font-size:34px;line-height:.8;padding:0 0 6px}
+[data-jogo=teeko] .panos{display:grid;grid-template-columns:repeat(7,1fr);margin-inline:-6px}[data-jogo=teeko] .panos button{min-height:46px;padding:0;border:0;background:none}[data-jogo=teeko] .panos i{width:34px;height:34px;border-radius:50%;background:var(--pano);border:2px solid #fff6e0}[data-jogo=teeko] .panos [aria-pressed=true] i{outline:4px solid var(--j);outline-offset:2px}
+[data-jogo=teeko] main:has(.monta){padding-bottom:10px;gap:6px}
+/* Ringue: no celular, uma em cima da outra, cada uma no seu canto; a área toda é o botão. */
+[data-jogo=teeko] main[data-tela=luta]{padding-bottom:0;gap:6px}
+[data-jogo=teeko] .placa{line-height:1.3}
+[data-jogo=teeko] .ringue{position:relative;display:grid;flex:1;grid-auto-rows:1fr;margin-inline:-18px}
+[data-jogo=teeko] .canto{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:6px 14px;border:0;border-radius:0;color:#fff;text-align:center;overflow:hidden}
+[data-jogo=teeko] .c0{background:var(--azul)}[data-jogo=teeko] .c1{background:var(--verm);flex-direction:row-reverse}
+[data-jogo=teeko] .canto .camiseta{width:min(70%,(100dvh - 134px)/2)}
+[data-jogo=teeko] .canto .lado{flex:1;display:grid;gap:4px;justify-items:center}[data-jogo=teeko] .lado b{font:400 25px/1.1 var(--titulo)}[data-jogo=teeko] .lado small{color:#fff;font-weight:400;line-height:1.2}
+[data-jogo=teeko] .canto.apaga .camiseta{opacity:.45}
+[data-jogo=teeko] .x{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:var(--fundo);color:var(--j);font:800 34px/44px var(--texto);text-align:center}
+/* Golpe: lado a lado, a derrotada tomba. */
+[data-jogo=teeko] .fim-luta{flex:none;grid-template-columns:1fr 1fr}[data-jogo=teeko] .fim-luta .canto{flex-direction:column;justify-content:start;padding:10px 6px 12px}[data-jogo=teeko] .fim-luta .camiseta{width:min(100%,280px)}[data-jogo=teeko] .fim-luta .lado{flex:none}
+[data-jogo=teeko] .caiu{background:#372d52}[data-jogo=teeko] .caiu .camiseta{transform:rotate(11deg) scale(.86);opacity:.6}
+[data-jogo=teeko] .ko{position:absolute;top:26%;left:0;right:0;font:400 58px/1 var(--titulo);color:var(--j);-webkit-text-stroke:8px #1a1024;paint-order:stroke fill;rotate:-10deg}
+[data-jogo=teeko] .queda{display:grid;gap:8px}
+[data-jogo=teeko] .ficha{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:0;padding:0;line-height:1.2}[data-jogo=teeko] .ficha li{display:grid;gap:2px;align-content:start;overflow-wrap:anywhere}
+[data-jogo=teeko] .ganho{display:flex;flex-wrap:wrap;gap:6px}[data-jogo=teeko] .ganho b{padding:3px 12px;border-radius:99px;background:var(--j);color:var(--naj)}
+[data-jogo=teeko] .podio{display:grid;gap:10px;justify-items:center;text-align:center}[data-jogo=teeko] .podio .camiseta{width:min(100%,max(220px,100dvh - 380px),400px)}[data-jogo=teeko] .dados{display:grid;gap:10px;width:100%}[data-jogo=teeko] .dados .ganho{justify-content:center}
+[data-jogo=teeko] .fim{display:grid;gap:18px}[data-jogo=teeko] .arara{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;border-top:6px solid var(--linha);padding-top:14px}[data-jogo=teeko] figure{margin:0;text-align:center;line-height:1.2;font-size:16px}
+@keyframes teeko-tomba{from{transform:none;opacity:1}}
+@keyframes teeko-bate{from{opacity:0;transform:scale(2.4)}}
+@keyframes teeko-surge{from{opacity:0;transform:translateY(14px)}}
+[data-jogo=teeko] .chega .caiu .camiseta{animation:teeko-tomba .45s .35s cubic-bezier(.5,0,.8,.4) backwards}[data-jogo=teeko] .chega .ko{animation:teeko-bate .22s .7s backwards}[data-jogo=teeko] .chega .queda{animation:teeko-surge .3s 1s backwards}[data-jogo=teeko] .chega .podio .camiseta{animation:teeko-surge .5s backwards}
+/* Telão. */
+[data-jogo=teeko] .telao h1{font-size:2.3em}[data-jogo=teeko] .telao h2{font-size:1.1em}
+[data-jogo=teeko] main.telao[data-tela=luta]{padding-bottom:0;gap:1.4vh}[data-jogo=teeko] .telao .placa{display:flex;justify-content:space-between;gap:2em;font-size:1.2em}
+[data-jogo=teeko] .telao .ringue{grid-template-columns:1fr 1fr;margin-inline:-5vw}[data-jogo=teeko] .telao .canto{padding:1vh 3vw}
+[data-jogo=teeko] .telao .canto .camiseta{width:min(37vw,72vh)}[data-jogo=teeko] .telao .lado b{font-size:1.5em}[data-jogo=teeko] .telao .lado small{font-size:.9em}[data-jogo=teeko] .telao[data-tela=luta] .lado b:empty{display:none}
+[data-jogo=teeko] .telao .x{font-size:1.8em;width:1.7em;height:1.7em;line-height:1.6em}[data-jogo=teeko] .telao[data-tela=luta] .canto{justify-content:center}[data-jogo=teeko] .telao[data-tela=luta] .lado{position:absolute;top:2vh;left:3vw}[data-jogo=teeko] .telao[data-tela=luta] .c1 .lado{left:auto;right:3vw}
+[data-jogo=teeko] main.telao[data-tela=golpe]{gap:1.6vh}[data-jogo=teeko] .telao .fim-luta .canto{flex-direction:row;justify-content:center;gap:2vw;padding:1vh 2vw}[data-jogo=teeko] .telao .fim-luta .c1{flex-direction:row-reverse}[data-jogo=teeko] .telao .fim-luta .camiseta{width:52vh}[data-jogo=teeko] .telao .fim-luta .ko{font-size:3.6em;left:auto;right:auto;-webkit-text-stroke-width:14px}
+[data-jogo=teeko] .telao .queda{display:flex;align-items:center;justify-content:space-between;gap:2vw}[data-jogo=teeko] .telao .queda h2{flex:none}[data-jogo=teeko] .telao .queda .ficha{grid-template-columns:repeat(3,auto);gap:1.4vw;font-size:.85em}[data-jogo=teeko] .telao .queda .ganho{font-size:.75em;justify-content:end;flex:0 1 auto}[data-jogo=teeko] .sub b{color:var(--tinta)}
+[data-jogo=teeko] .telao .podio{grid-template-columns:auto 1fr;gap:4vw;text-align:left;align-items:center;justify-items:start}[data-jogo=teeko] .telao .podio .camiseta{width:72vh}[data-jogo=teeko] .telao .dados{gap:2.4vh}[data-jogo=teeko] .telao .dados .ganho{justify-content:start}
+[data-jogo=teeko] .telao .fim{grid-template-columns:auto 1fr;gap:2vh 3vw;align-items:center}[data-jogo=teeko] .telao .fim .podio{gap:2vw}[data-jogo=teeko] .telao .fim .podio .camiseta{width:44vh}[data-jogo=teeko] .telao .fim .dados{width:auto;font-size:.9em}[data-jogo=teeko] .telao .fim h1{font-size:1.5em}[data-jogo=teeko] .telao .fim .ficha{grid-template-columns:1fr}[data-jogo=teeko] .telao .fim .ficha li{display:flex;gap:.5em}
+[data-jogo=teeko] .telao .fim .rank li{padding:.08em 0;font-size:.85em}[data-jogo=teeko] .telao .arara{grid-column:1/-1;grid-template-columns:repeat(8,1fr);gap:.6vh 1vw;padding-top:1.2vh}[data-jogo=teeko] .telao .arara .camiseta{width:min(100%,15vh);margin:auto}[data-jogo=teeko] .telao figure{font-size:.55em}
+[data-jogo=teeko] .telao[data-tela=fim]{gap:1vh}[data-jogo=teeko] .telao[data-tela=fim] .pe{font-size:.7em;padding:0}
+[data-jogo=teeko] .telao .fim .rank:has(>:nth-child(5)){columns:2;column-gap:1.5em}[data-jogo=teeko] .telao .fim .rank li{break-inside:avoid}[data-jogo=teeko] .telao .ficha small{white-space:nowrap}[data-jogo=teeko] .telao[data-tela=luta] .lado small{font-size:1.2em}
+/* Dois torneios com a mesa cheia: quinze camisetas na arara. */
+[data-jogo=teeko] .telao .arara:has(>:nth-child(9)) .camiseta{width:12.5vh}[data-jogo=teeko] .telao .fim:has(.arara>:nth-child(9)) .podio .camiseta{width:38vh}[data-jogo=teeko] .telao figcaption{line-height:1.15}
