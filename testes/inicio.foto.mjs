@@ -1,4 +1,4 @@
-﻿// Página inicial, página do jogo, sala e troca de jogo: a cara da coleção. Fotos em fotos/_inicio.
+// Página inicial, página do jogo, sala e troca de jogo: a cara da coleção. Fotos em fotos/_inicio.
 import { mkdir } from 'node:fs/promises'; import { comSala } from './navegador.mjs'; import { LISTA } from '../public/jogos/indice.js';
 const dir = 'fotos/_inicio'; await mkdir(dir, { recursive: true });
 await comSala('duelo', ['Ana', 'Beto', 'Caio', 'Duda'], async ({ p: [a], telao, toca, dorme, base, erros }) => {
@@ -12,6 +12,8 @@ await comSala('duelo', ['Ana', 'Beto', 'Caio', 'Duda'], async ({ p: [a], telao, 
   await toca(a, 'Coisa rápida'); const menos = await n(); if (!(menos > 0 && menos < todos)) erros.push(`filtro: ${menos} de ${todos}`); await toca(a, 'Coisa rápida');
   // A sala vai junto para outro jogo, sem ninguém entrar de novo.
   await a.locator('[data-id=mind]').click(); await a.locator('[data-leva]').waitFor(); await tira(a, '3-jogo', true); await a.locator('[data-leva]').click(); await a.waitForURL(/\/s\//); await telao.waitForSelector('body[data-jogo=mind]'); if (await a.locator('.gente li').count() !== 4) erros.push('a turma não foi junto');
+  // Na página de um jogo também dá para entrar pelo código.
+  const e = await (await a.context().browser().newContext({ viewport: { width: 360, height: 640 } })).newPage(), cod = a.url().match(/[A-Z]{4}$/)[0]; await e.goto(base + '/?jogo=teeko'); await e.locator('#entra').waitFor(); await tira(e, '3-jogo-codigo'); await e.locator('#cod').fill(cod.toLowerCase()); await e.locator('#entra button').click(); await e.waitForURL('**/s/' + cod); await e.waitForSelector('#nome, input[name=nome]'); await tira(e, '3-entrou-pelo-codigo'); if (await e.locator('#app form button').first().evaluate(b => b.offsetWidth < innerWidth - 60)) erros.push('o botão de entrar na sala ficou espremido'); await e.context().close();
   const c = await a.context().browser().newContext({ viewport: { width: 1280, height: 800 } }), q = await c.newPage(); await q.goto(base); await q.locator('.mural').waitFor(); await tira(q, '7-computador');
 }, { largura: 360, altura: 640 });
 console.log('ok');
