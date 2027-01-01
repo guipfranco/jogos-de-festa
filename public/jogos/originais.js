@@ -24,5 +24,6 @@ export const ORIGINAL={
  jobjob:["Job Job",'da Jackbox Games'],
  botao:['Push the Button','da Jackbox Games'],
  teeko:["Tee K.O.",'da Jackbox Games'],
+ papelitos:['Papelitos, do Guilherme',"feito a partir da brincadeira popular do papel no pote, também conhecida como Time's Up! e Fishbowl"],
 };
 export const inspirado=id=>ORIGINAL[id]?`${id==='impostor'?'Parecido com':'Versão caseira de'} ${ORIGINAL[id][0]}${ORIGINAL[id][1]?', '+ORIGINAL[id][1]:''}`:'';

@@ -22,4 +22,5 @@ import spaceteam from './spaceteam/regras.js';
 import jobjob from './jobjob/regras.js';
 import botao from './botao/regras.js';
 import teeko from './teeko/regras.js';
-export const JOGOS = { impostor, duelo, umadica, lorota, termometro, espioes, crime, fileira, rabisco, sintonia, fogos, fios, topten, mind, fatos, camelo, finge, racha, quadro, cidade, spaceteam, jobjob, botao, teeko };
+import papelitos from './papelitos/regras.js';
+export const JOGOS = { impostor, duelo, umadica, lorota, termometro, espioes, crime, fileira, rabisco, sintonia, fogos, fios, topten, mind, fatos, camelo, finge, racha, quadro, cidade, spaceteam, jobjob, botao, teeko, papelitos };

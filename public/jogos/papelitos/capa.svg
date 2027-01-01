@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<defs><linearGradient id="d"><stop offset="0" stop-color="#a9c6e8" stop-opacity="0"/><stop offset=".28" stop-color="#a9c6e8"/></linearGradient><g id="p"><path d="M-26-11h52v22h-52z" fill="#fffffc"/><path d="M-26-2h52" /></g></defs>
+<rect width="400" height="260" fill="#f6f7f3"/>
+<path d="M200 24h200v1.600H200zM200 56h200v1.600H200zM200 88h200v1.600H200zM200 120h200v1.600H200zM200 152h200v1.600H200zM200 184h200v1.600H200zM200 216h200v1.600H200zM200 248h200v1.600H200z" fill="url(#d)"/>
+<!-- pote -->
+<g fill="none" stroke="#1b3fb5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M262 92l3 16c-16 10-25 26-25 46v72c0 18 12 28 30 28h84c18 0 30-10 30-28v-72c0-20-9-36-25-46l3-16" fill="#fffffc"/>
+<g stroke-width="2.600"><use href="#p" transform="translate(274 232) rotate(-14)"/><use href="#p" transform="translate(326 236) rotate(8)"/><use href="#p" transform="translate(354 224) rotate(-24)"/><use href="#p" transform="translate(296 212) rotate(20)"/><use href="#p" transform="translate(340 206) rotate(-6)"/><use href="#p" transform="translate(268 198) rotate(-30)"/><use href="#p" transform="translate(312 186) rotate(-16)"/><use href="#p" transform="translate(354 184) rotate(26)"/><use href="#p" transform="translate(280 172) rotate(12)"/><use href="#p" transform="translate(328 164) rotate(4)"/></g>
+<ellipse cx="312" cy="92" rx="50" ry="10" fill="#f6f7f3"/></g>
+<!-- o papel da vez, que sai do pote -->
+<g transform="rotate(-8 312 44)"><path d="M236 16 389 14l-3 18 4 17-3 21-151 3 3-20-4-18z" fill="#1d2a4a" opacity=".16" transform="translate(4 6)"/><path d="M236 16 389 14l-3 18 4 17-3 21-151 3 3-20-4-18z" fill="#fffffc"/><path d="M237 31h150M238 46h151M237 61h150" stroke="#a9c6e8" stroke-width="1.600"/>
+<path d="M254 52c5-22 13-30 15-21 2 10-11 24 2 21 9-2 9-17 16-16 6 1-6 17 3 16 8-1 9-25 18-24 8 1-9 25 1 24 9-1 8-16 16-15 7 1-4 15 4 15 9 0 10-22 19-21 7 1-7 21 3 20 6-1 9-7 14-12" fill="none" stroke="#1b3fb5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
