@@ -35,7 +35,9 @@ test('partida inteira, pontos e triplo na última', () => {
     assert.equal(x.S.tela, 'revelar'); ig(x.ve(0).d.t, 'Coisa numero 2'); assert.deepEqual(x.ve(0).d.cairam, [4]); assert.deepEqual(x.ve(0).d.de, [2]);
     segue(x, 3); ig(x.ve(0).d.t, 'Coisa numero 1'); segue(x, 2); assert.ok(x.ve(0).d.certa); assert.equal(x.ve(0).d.resto.length, 2);
     assert.deepEqual(pontos(x).map((p, i) => p - antes[i]), [4 * k, k, 0, 0]);
-    segue(x, 4); if (n < 4) { assert.equal(x.S.tela, 'placar'); assert.equal(x.ve(0).d.proximaUltima, n === 3); segue(x); }
+    segue(x, 4); if (n < 4) { assert.equal(x.S.tela, 'placar'); assert.equal(x.ve(0).d.proximaUltima, n === 3);
+      // O placar diz de onde veio cada ponto, e a conta fecha com o que a pessoa ganhou.
+      const { motivos: m, ganhos } = x.ve(0).d; assert.deepEqual(m[1], { v: 2, sabia: false, n: 2, m: 2, ideia: false }); assert.deepEqual([m[2].v, m[2].n, m[2].m, m[3].v + m[3].m], [0, 1, 1, 0]); for (const id of [1, 2, 3, 4]) assert.equal(m[id].v + m[id].m, ganhos[id] ?? 0); segue(x); }
   }
   assert.equal(x.S.tela, 'fim'); assert.deepEqual(pontos(x), [28, 7, 0, 0]); ig(x.ve(0).d.melhor.t, 'Coisa numero 1'); assert.equal(x.ve(0).d.melhor.n, 2);
   assert.equal(new Set(x.S.d.perguntas).size, 5);
@@ -56,7 +58,7 @@ test('acertar a verdade por acaso não custa nada; insistir tira o ponto de acha
     const x = abre(3); for (let k = 0; k < vezes; k++) assert.throws(() => x.faz(1, 'escrever', { t: q(x).verdade }), k ? /não te dá mais pontos/ : /bem diferente/);
     escreve(x, 3); for (const k of [1, 2]) x.faz(k, 'votar', { i: certa(x) }); x.faz(3, 'votar', { i: op(x, 'Coisa numero 1') }); while (!x.ve(0).d.certa) segue(x);
     assert.deepEqual(pontos(x), [vezes === 1 ? 3 : 1, 2, 0]); assert.deepEqual(x.ve(0).d.sabiam, vezes === 1 ? [] : [1]);
-    segue(x); segue(x); assert.throws(() => x.faz(1, 'escrever', { t: q(x).verdade }), /bem diferente/, 'na pergunta seguinte, conta de novo');
+    segue(x); { const m = x.ve(0).d.motivos[1]; assert.deepEqual([m.v, m.sabia, m.m], vezes === 1 ? [2, false, 1] : [0, true, 1]); } segue(x); assert.throws(() => x.faz(1, 'escrever', { t: q(x).verdade }), /bem diferente/, 'na pergunta seguinte, conta de novo');
   }
 });
 test('envio automático: vale como mentira; se for a verdade, some calado e não conta como insistência', () => {
@@ -70,7 +72,8 @@ test('ideia: uma por pessoa, só ela vê, e mandada sem mudar vale uma pessoa en
   x.faz(2, 'ideia'); assert.notEqual(x.ve(2).d.ideia, t, 'não repete enquanto há outra'); x.faz(2, 'escrever', { t: 'outra coisa minha' }); assert.throws(() => x.faz(2, 'ideia'), /já mandou/);
   x.faz(1, 'escrever', { t }); for (const k of [3, 4, 5]) x.faz(k, 'escrever', { t: 'coisa ' + k }); assert.throws(() => x.faz(3, 'ideia'), /hora/);
   const i = x.S.d.ops.findIndex(o => o.de.includes(1)); for (const k of [2, 3, 4, 5]) x.faz(k, 'votar', { i: String(i) }); x.faz(1, 'votar', { i: op(x, 'Outra coisa minha') });
-  while (!x.ve(0).d.certa) segue(x); assert.deepEqual(pontos(x), [1, 1, 0, 0, 0]);
+  while (!x.ve(0).d.certa) { if (x.ve(0).d.de.includes(1)) assert.deepEqual(x.ve(0).d.daIdeia, [1]); segue(x); } assert.deepEqual(pontos(x), [1, 1, 0, 0, 0]);
+  segue(x); const w = x.ve(0).d.motivos[1]; assert.deepEqual([w.n, w.m, w.ideia], [4, 1, true]);
   // Ideia mudada é mentira própria.
   const y = abre(3); y.faz(1, 'ideia'); y.faz(1, 'escrever', { t: 'zz ' + y.ve(1).d.ideia }); y.zera(); const m = y.S.d.ops.findIndex(o => o.de.includes(1)); y.faz(2, 'votar', { i: m }); y.faz(3, 'votar', { i: m }); y.zera(); assert.deepEqual(pontos(y), [2, 0, 0]);
 });

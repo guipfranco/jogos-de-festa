@@ -68,3 +68,13 @@ body[data-jogo=lorota]{--fundo:#fdf0cc;--papel:#fffaeb;--tinta:#0f2a40;--cinza:#
 [data-jogo=lorota] main:not(.telao) .carimbo{font-size:27px}
 [data-jogo=lorota] main.telao>.frase{padding:.25em 0}[data-jogo=lorota] main.telao:has(.muitas),[data-jogo=lorota] main.telao:has(.verdade){gap:.9vh;padding-bottom:1.5vh}[data-jogo=lorota] .telao .ops.muitas{font-size:.8em;gap:.35em}[data-jogo=lorota] .telao .verdade{gap:0}[data-jogo=lorota] main.telao:has(.muitas)>.frase{font-size:1.15em}[data-jogo=lorota] .telao h2 small{font-family:var(--texto)}
 [data-jogo=lorota] .telao .mentira{padding-block:.5em;min-height:0}[data-jogo=lorota] .telao[data-tela=revelar]>.frase{font-size:1.2em}
+/* A conta dos pontos: quem, quanto e por quê. */
+[data-jogo=lorota] .caidos{font-size:17px;line-height:1.3;overflow-wrap:anywhere}[data-jogo=lorota] .telao .caidos{font-size:.85em}[data-jogo=lorota] main:not(.telao) .mentira{padding-block:calc(.8em + min(var(--n),6)*.2em)}
+[data-jogo=lorota] .telao .autoria{grid-template-columns:auto 1fr;align-items:center;gap:.2em 1.2em}[data-jogo=lorota] .telao .autoria>:not(.carimbo){grid-column:2}[data-jogo=lorota] .telao .carimbo{grid-row:1/span 2;font-size:1.8em}
+[data-jogo=lorota] .mais.zero{background:none;color:var(--cinza)}
+[data-jogo=lorota] .regra{display:block;margin-top:2px;font-size:16px;color:var(--cinza)}
+[data-jogo=lorota] .ganho{display:grid;margin-top:4px;line-height:1.25}[data-jogo=lorota] .ganho b{font-size:1.25em}[data-jogo=lorota] .ganho small{font-size:.9em}
+[data-jogo=lorota] .colunas{display:flex;justify-content:flex-end;gap:14px;font-size:14px;color:var(--cinza)}[data-jogo=lorota] .colunas span:last-child{min-width:42px;text-align:right}
+[data-jogo=lorota] .contas li{display:grid;grid-template-columns:1fr auto 42px;gap:0 14px;align-items:center;padding:7px 0}[data-jogo=lorota] .contas span{display:grid;line-height:1.25;min-width:0;overflow-wrap:anywhere}[data-jogo=lorota] .contas small{font-size:15px;color:var(--cinza)}
+[data-jogo=lorota] .mais{font-style:normal;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sol);color:var(--tinta)}[data-jogo=lorota] .contas .total{text-align:right;font-size:1.25em}
+[data-jogo=lorota] .telao .colunas{display:none}[data-jogo=lorota] .telao .contas li{grid-template-columns:1fr auto 2.2em;padding:.18em 0}[data-jogo=lorota] .telao .contas small{font-size:.68em}

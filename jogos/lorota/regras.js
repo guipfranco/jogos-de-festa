@@ -65,6 +65,11 @@ function avanca(S, agora) {
   else if (S.tela === 'revelar') { S.tela = 'placar'; S.d.p++; prazo(S, agora, null); }
   else { S.d.n++; escrever(S, agora); }
 }
+// De onde veio cada ponto desta pergunta: v, por achar a verdade; m, pelas n pessoas que caíram na mentira.
+const motivo = (S, id) => {
+  const { ops, votos } = S.d, achou = !!ops[votos[id]]?.certa, k = ops.findIndex(o => o.de.includes(id)), n = k < 0 ? 0 : cairam(S, k).length, ideia = naIdeia(S, id);
+  return { v: achou && !sabia(S, id) ? 2 * vale(S) : 0, sabia: achou && sabia(S, id), n, m: (ideia ? Math.min(1, n) : n) * vale(S), ideia };
+};
 const todos = (S, feito) => ativos(S).every(j => feito[j.id] !== undefined);
 
 export default {
@@ -114,10 +119,10 @@ export default {
     if (S.tela === 'escrever') return { ...v, prontos: Object.keys(d.resp).map(Number), minha: j ? d.resp[j.id] ?? null : null, ideia: j ? d.ideias?.[j.id] ?? null : null };
     if (S.tela === 'escolher') return { ...v, ops: d.ops.map(o => o.t), prontos: Object.keys(d.votos).map(Number), minha: j ? d.ops.findIndex(o => o.de.includes(j.id)) : -1, voto: j ? d.votos[j.id] ?? null : null };
     if (S.tela === 'revelar') {
-      const i = d.passos[d.p], o = d.ops[i], x = { ...v, p: d.p, t: o.t, de: o.de, cairam: cairam(S, i), certa: !!o.certa, pts: Object.fromEntries(o.certa ? [] : o.de.map(id => [id, (naIdeia(S, id) ? Math.min(1, cairam(S, i).length) : cairam(S, i).length) * vale(S)])) };
+      const i = d.passos[d.p], o = d.ops[i], x = { ...v, p: d.p, t: o.t, de: o.de, daIdeia: o.de.filter(id => naIdeia(S, id)), cairam: cairam(S, i), certa: !!o.certa, pts: Object.fromEntries(o.certa ? [] : o.de.map(id => [id, (naIdeia(S, id) ? Math.min(1, cairam(S, i).length) : cairam(S, i).length) * vale(S)])) };
       return o.certa ? { ...x, sabiam: x.cairam.filter(id => sabia(S, id)), verdade: q.verdade, explica: q.explica, resto: d.ops.filter((a, k) => !a.certa && a.de.length && !cairam(S, k).length).map(a => ({ t: a.t, de: a.de })) } : x;
     }
-    if (S.tela === 'placar') return { ...v, p: d.p, ganhos: d.ganhos, proximaUltima: d.n === d.perguntas.length - 2 };
+    if (S.tela === 'placar') return { ...v, p: d.p, ganhos: d.ganhos, motivos: Object.fromEntries(ativos(S).map(a => [a.id, motivo(S, a.id)])), proximaUltima: d.n === d.perguntas.length - 2 };
     return v;
   },
 };
