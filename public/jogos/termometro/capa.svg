@@ -1,20 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
 <rect width="400" height="260" fill="#10245a"/>
-<g fill="none" stroke="#1d3b86" stroke-width="13"><circle cx="312" cy="112" r="118"/><circle cx="312" cy="112" r="154"/><circle cx="312" cy="112" r="190"/></g>
-<!-- o rádio -->
-<g transform="translate(24 14) scale(.95)">
-<path d="M224 268V126c0-64 38-106 88-106s88 42 88 106v142z" fill="#081537" transform="translate(-7 5)"/>
-<path d="M224 268V126c0-64 38-106 88-106s88 42 88 106v142z" fill="#e2552f"/>
-<path d="M236 268V127c0-57 32-94 76-94s76 37 76 94v141" fill="none" stroke="#ffb938" stroke-width="5"/>
-<!-- o mostrador e os dois extremos -->
-<path d="M246 134a66 66 0 0 1 132 0c0 8-5 12-12 12H258c-7 0-12-4-12-12z" fill="#fff0cf"/>
-<path d="M312 134 338.800 79.200A61 61 0 0 1 364.800 103.500z" fill="#8db8ef"/><path d="M312 134 346.100 83.400A61 61 0 0 1 360.100 96.400z" fill="#143f96"/>
-<path d="m254.500 116 9 3M262 99.500l8 5.500M274 85.500l6 7.500M289.500 76l3.500 9M306 72l.5 9.500M322 72.500l-1.500 9" stroke="#10245a" stroke-width="4" stroke-linecap="round"/>
-<path d="M312 134 349 92" stroke="#e2552f" stroke-width="8" stroke-linecap="round"/><circle cx="312" cy="134" r="11" fill="#10245a"/>
-<circle cx="267" cy="131" r="5.500" fill="#e2552f"/><path d="M267 121v-1.500M267 142v-1M257 131h-1M278 131h-1M259.500 123.500l1 1M274.500 123.500l-1 1M259.500 138.500l1-1M274.500 138.500l-1-1" stroke="#e2552f" stroke-width="3" stroke-linecap="round"/>
-<path d="M357 121v20M348.300 126l17.400 10M348.300 136l17.400-10" stroke="#143f96" stroke-width="3.500" stroke-linecap="round"/>
-<!-- alto-falante e botões -->
-<g fill="#7d2412"><rect x="252" y="160" width="10" height="46" rx="5"/><rect x="270" y="160" width="10" height="46" rx="5"/><rect x="288" y="160" width="10" height="46" rx="5"/><rect x="307" y="160" width="10" height="46" rx="5"/><rect x="326" y="160" width="10" height="46" rx="5"/><rect x="344" y="160" width="10" height="46" rx="5"/><rect x="362" y="160" width="10" height="46" rx="5"/></g>
-<g stroke="#7d2412" stroke-width="4"><circle cx="277" cy="233" r="16" fill="#fff0cf"/><circle cx="347" cy="233" r="16" fill="#fff0cf"/><path d="m277 233-7-10M347 233l8-9" stroke="#10245a" stroke-width="5" stroke-linecap="round"/></g>
-</g>
+<g fill="none" stroke="#1d3b86" stroke-width="13"><circle cx="366" cy="168" r="158"/><circle cx="366" cy="168" r="190"/><circle cx="366" cy="168" r="222"/></g>
+<!-- o disco e o aro dentado -->
+<circle cx="361" cy="174" r="131" fill="#081537"/><circle cx="366" cy="168" r="131" fill="#a8321a"/><path d="M241.2 191.8L249.1 190.3M239.1 172L247.1 171.7M240 152.1L247.9 153.1M244 132.6L251.7 134.8M251.1 113.9L258.3 117.3M261 96.6L267.6 101.1M273.4 81.1L279.3 86.5M288.2 67.7L293.1 74M304.8 56.7L308.7 63.7M323 48.5L325.7 56M342.2 43.2L343.7 51.1M362 41.1L362.3 49.1M381.9 42L380.9 49.9M401.4 46L399.2 53.7M420.1 53.1L416.7 60.3" stroke="#ffb938" stroke-width="5" stroke-linecap="round"/><circle cx="366" cy="168" r="114" fill="#e2552f"/>
+<!-- a janela, o alvo e a tampa meio aberta -->
+<path d="M366 168L261 168A105 105 0 0 1 471 168Z" fill="#fff0cf"/><path d="M366 168L291.8 93.8A105 105 0 0 1 388.9 65.5Z" fill="#bcd6fa"/><path d="M366 168L307 81.2A105 105 0 0 1 369.3 63.1Z" fill="#5b92e0"/><path d="M366 168L324.3 71.6A105 105 0 0 1 349.6 64.3Z" fill="#123f85"/><path d="M304.9 83.9L308.4 88.7M318.8 75.3L321.5 80.7M333.9 69.1L335.7 74.8M349.7 65.3L350.7 71.2M366 64L366 76M382.3 65.3L381.3 71.2M398.1 69.1L396.3 74.8M413.2 75.3L410.5 80.7M427.1 83.9L423.6 88.7" stroke="#10245a" stroke-width="2.5"/>
+<path d="M366 168L261 168A105 105 0 0 1 285.1 101.1Z" fill="#2a9d96"/><g fill="none" stroke="#55bdb4" stroke-width="3"><path d="M278 168A88 88 0 0 1 298.2 111.9"/><path d="M296 168A70 70 0 0 1 312.1 123.4"/><path d="M314 168A52 52 0 0 1 325.9 134.9"/></g>
+<path d="M261 168A105 105 0 0 1 471 168Z" fill="none" stroke="#7d2412" stroke-width="5"/>
+<!-- o ponteiro -->
+<path d="M366 168L351 73.2" stroke="#fff0cf" stroke-width="13" stroke-linecap="round"/><path d="M366 168L351 73.2" stroke="#e0341a" stroke-width="8" stroke-linecap="round"/><circle cx="366" cy="168" r="20" fill="#10245a" stroke="#fff0cf" stroke-width="3"/><circle cx="366" cy="168" r="9" fill="#ffb938"/>
+<!-- a carta dos extremos -->
+<rect x="250" y="214" width="170" height="60" rx="9" fill="#fff0cf" stroke="#7d2412" stroke-width="4"/><path d="m274 228-9 9 9 9" fill="none" stroke="#c8321f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M290 237h46" stroke="#10245a" stroke-width="6" stroke-linecap="round"/>
 </svg>

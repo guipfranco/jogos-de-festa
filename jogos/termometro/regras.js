@@ -2,7 +2,7 @@ import info, { FAIXAS, JUNTOS_ATE } from '../../public/jogos/termometro/info.js'
 import { PACOTES } from './conteudo.js';
 import { ativos, exige, mix, normal, pessoa, prazo, sorteiaPacotes, texto } from '../../nucleo.js';
 
-// S.d: { modo: 'cada' ou 'juntos', resolvido ao começar, desde: quando a vez abriu, pulou: ids que já foram para o fim da fila, fila: quem ainda dá dica, rodada, grupo: pontos do modo juntos, vez, k: identifica a rodada, escala: [embaixo, em cima], alvo, trocou, dica, voz,
+// S.d: { modo: 'cada' ou 'juntos', resolvido ao começar, desde: quando a vez abriu, pulou: ids que já foram para o fim da fila, fila: quem ainda dá dica, rodada, grupo: pontos do modo juntos, vez, k: identifica a rodada, escala: [esquerda, direita], alvo, trocou, dica, voz,
 //   pos: { id: posição } ('g' é o ponteiro do grupo), n: { id: número do último movimento aceito }, ok: ids que travaram, res: resultado }
 const escala = S => sorteiaPacotes(S, 'escalas', PACOTES, S.cfg.pacotes, 1)[0];
 export const EMPACOU = 60;
@@ -74,7 +74,7 @@ export default {
     },
     travar(S, j, m, agora) {
       const d = S.d; exige(S.tela === 'palpite' && j.id !== d.vez, 'Agora não dá para travar.');
-      if (juntos(S)) { exige(d.pos.g !== undefined, 'Mexa no termômetro antes de travar.'); return revela(S, agora); }
+      if (juntos(S)) { exige(d.pos.g !== undefined, 'Mexa no ponteiro antes de travar.'); return revela(S, agora); }
       exige(!d.ok.includes(j.id), 'Você já travou.'); d.pos[j.id] = posicao(m.p); d.ok.push(j.id); seTodos(S, agora);
     },
     destravar(S, j) {
