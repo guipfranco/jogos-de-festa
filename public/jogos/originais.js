@@ -6,6 +6,7 @@ export const ORIGINAL={
  lorota:['Fibbage','da Jackbox Games'],
  termometro:['Sintonia (Wavelength)','de Alex Hague, Justin Vickers e Wolfgang Warsch'],
  espioes:['Codinomes (Codenames)','de Vlaada Chvátil'],
+ dueto:['Codinomes Dueto (Codenames: Duet)','de Vlaada Chvátil e Scot Eaton'],
  crime:['Deception: Murder in Hong Kong (CS Files)','de Tobey Ho'],
  fileira:['Scout','de Kei Kajino'],
  rabisco:['Telestrations e Gartic Phone',''],

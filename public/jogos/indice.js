@@ -23,6 +23,7 @@ import jobjob from './jobjob/info.js';
 import botao from './botao/info.js';
 import teeko from './teeko/info.js';
 import papelitos from './papelitos/info.js';
-export const INFO = { impostor, duelo, umadica, lorota, termometro, espioes, crime, fileira, rabisco, sintonia, fogos, fios, topten, mind, fatos, camelo, finge, racha, quadro, cidade, spaceteam, jobjob, botao, teeko, papelitos };
+import dueto from './dueto/info.js';
+export const INFO = { impostor, duelo, umadica, lorota, termometro, espioes, crime, fileira, rabisco, sintonia, fogos, fios, topten, mind, fatos, camelo, finge, racha, quadro, cidade, spaceteam, jobjob, botao, teeko, papelitos, dueto };
 // Os que aparecem na lista. Esqueleto (uma frase só em `como`) fica de fora até ficar pronto.
 export const LISTA = Object.entries(INFO).filter(([, i]) => i.como.length > 1);

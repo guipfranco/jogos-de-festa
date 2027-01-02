@@ -1,0 +1,57 @@
+/* Codinomes Dueto: telefone de latinha. Céu claro, cartões brancos e um barbante com uma conta para cada palavra. */
+body[data-jogo=dueto]{--fundo:#d5edf7;--papel:#fff;--tinta:#12294a;--cinza:#3d5470;--linha:#8fb4c9;--naj:#fff;--canto:12px}
+[data-jogo=dueto]{--ce:#1c7a45;--cec:#c9efd3;--ne:#efe2c4;--nel:#a58b52;--ar:#17181d;--corda:#a8752f;--risca:linear-gradient(45deg,transparent 42%,#fff 42% 58%,transparent 58%) 0 0/10px 10px,linear-gradient(-45deg,transparent 42%,#fff 42% 58%,transparent 58%) 0 0/10px 10px}
+[data-jogo=dueto] main:not(.telao){padding-inline:12px;gap:8px}
+[data-jogo=dueto] .due{flex:1;display:grid;grid-template-rows:auto auto 1fr;gap:10px}[data-jogo=dueto] .due h1{font-size:28px}
+[data-jogo=dueto] :is(.cab,.acao){display:flex;flex-direction:column;gap:8px}
+[data-jogo=dueto] .due .pe{margin:0;padding:0;grid-template-columns:1fr 104px;gap:12px}[data-jogo=dueto] .due .pe.so{grid-template-columns:1fr}[data-jogo=dueto] .due .pe button{padding-inline:8px}
+/* Barbante */
+[data-jogo=dueto] .fio svg{display:block;width:100%;max-height:60px}[data-jogo=dueto] .fio p{display:flex;justify-content:space-around;gap:12px;font-size:16px;line-height:1.2}[data-jogo=dueto] .fio p b{font-size:20px}
+[data-jogo=dueto] .corda{fill:none;stroke:var(--corda);stroke-width:3}
+[data-jogo=dueto] .fio circle{fill:var(--fundo);stroke:var(--corda);stroke-width:2.5}[data-jogo=dueto] .fio .cheia{fill:var(--ce);stroke:#0e4526}
+[data-jogo=dueto] .lata path{fill:var(--p)}[data-jogo=dueto] .lata ellipse{fill:#f4f7f9;stroke:var(--p);stroke-width:2}[data-jogo=dueto] .lata text{fill:#fff;font:800 20px var(--texto);text-anchor:middle}[data-jogo=dueto] .lata.vez path{stroke:var(--tinta);stroke-width:3}
+/* Grade */
+[data-jogo=dueto] .mesa{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(54px,auto);gap:4px;margin-inline:-6px}
+[data-jogo=dueto] .c{--max:18px;container-type:inline-size;position:relative;display:grid;place-items:center;min-height:0;padding:0 1px;border:2px solid var(--linha);border-radius:9px;background:var(--papel);color:var(--tinta);overflow:hidden}
+[data-jogo=dueto] .p{font:700 min(var(--max),calc(94cqi/var(--w)))/1.1 "Roboto Condensed","sans-serif-condensed","Avenir Next Condensed","Arial Narrow",system-ui,"Segoe UI",sans-serif;white-space:nowrap}
+[data-jogo=dueto] .am{display:inline-block;width:1.1em;height:1.1em;border:2px solid var(--nel);border-radius:5px;vertical-align:-.2em;margin-right:.35em;background:var(--ne)}
+[data-jogo=dueto] .am.ce{background:var(--ce);border-color:var(--ce);border-radius:50%}[data-jogo=dueto] .am.ar{background:var(--risca),var(--ar);border-color:var(--ar)}
+[data-jogo=dueto] .c.ce{border-color:var(--ce);border-width:3px;background:var(--cec)}
+[data-jogo=dueto] .c.ce::after{content:"";position:absolute;bottom:4px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ce)}
+[data-jogo=dueto] .c.ce:has(.quem)::after{display:none}
+[data-jogo=dueto] .c.ne{background:var(--ne);border:2px dashed var(--nel);color:#4a3c1b}
+[data-jogo=dueto] .c.ar{background:var(--ar);border-color:var(--ar);color:#fff}[data-jogo=dueto] .c.ar::after{content:"";position:absolute;inset:auto 0 0;height:10px;background:var(--risca)}
+[data-jogo=dueto] .c.achada{background:var(--ce);border-color:var(--ce);color:#fff}[data-jogo=dueto] .c.nao{background:var(--ne);border:2px dashed var(--nel);color:#4a3c1b}
+[data-jogo=dueto] .c.eu{border:3px solid var(--j);box-shadow:0 0 0 2px var(--j);z-index:1;overflow:visible}[data-jogo=dueto] .c.eu:not(.ce,.ne,.ar){background:#fff;color:var(--tinta)}
+[data-jogo=dueto] .quem{position:absolute;inset:2px 2px auto;display:flex;gap:2px;justify-content:center}
+[data-jogo=dueto] .quem i{font:700 11px/15px var(--texto);min-width:15px;text-align:center;border-radius:8px;background:var(--p);color:#fff}
+[data-jogo=dueto] .quem .errou{background:#fff;color:#4a3c1b;box-shadow:inset 0 0 0 1.5px var(--nel);padding:0 4px}
+[data-jogo=dueto] .c:has(.quem) .p{margin-top:12px}
+[data-jogo=dueto] .duas{position:absolute;inset:auto 0 0;height:13px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#fff}[data-jogo=dueto] .duas .ce{background:radial-gradient(circle,#fff 2.5px,transparent 3px),var(--ce)}[data-jogo=dueto] .duas .ne{background:var(--ne)}[data-jogo=dueto] .duas .ar{background:var(--risca),var(--ar)}[data-jogo=dueto] .fim .p{margin-bottom:10px}[data-jogo=dueto] .fim .c:has(.quem) .p{margin-top:8px}
+[data-jogo=dueto] .nova{animation:dueto-salta .45s both}@keyframes dueto-salta{0%{transform:scale(.6)}60%{transform:scale(1.14)}}
+/* Textos em volta */
+[data-jogo=dueto] .adica span{overflow-wrap:anywhere}[data-jogo=dueto] .adica b{display:inline-block;padding:0 .4em;border-radius:8px;background:var(--tinta);color:#fff}
+[data-jogo=dueto] .ult{padding-left:10px;border-left:4px solid var(--ce);font-size:16px}[data-jogo=dueto] .ult.ruim{border-color:var(--nel)}
+[data-jogo=dueto] .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:15px}[data-jogo=dueto] .leg span{white-space:nowrap}
+[data-jogo=dueto] .hist{display:grid;gap:4px;font-size:16px}[data-jogo=dueto] .hist h2{font-size:16px}
+[data-jogo=dueto] .ganhou{color:var(--ce)}
+/* Dar a dica */
+[data-jogo=dueto] form:has([name=voz]:checked) .pal{visibility:hidden}
+[data-jogo=dueto] .diz{display:grid;grid-template-columns:1fr 116px;gap:8px;align-items:center}[data-jogo=dueto] .diz.vai{grid-template-columns:132px 1fr}[data-jogo=dueto] .due form{gap:8px}
+[data-jogo=dueto] .pal{min-height:46px;padding:6px 10px}[data-jogo=dueto] select{min-height:46px;width:100%;padding:6px 8px;border:2px solid var(--linha);border-radius:var(--canto);background:var(--papel)}
+[data-jogo=dueto] .voz{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px;line-height:1.15}[data-jogo=dueto] .voz input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--j)}
+/* Em pé no celular, o que se faz agora fica no pé da tela e a grade rola por trás. Quem dá a dica precisa ver a grade inteira: título numa linha. */
+[data-jogo=dueto] .dou h1{font-size:22px}
+@media(orientation:portrait){[data-jogo=dueto] main:not(.telao) .due:has(form,.pe){display:flex;flex-direction:column}[data-jogo=dueto] main:not(.telao) .due:has(form,.pe) .acao{display:contents}
+ [data-jogo=dueto] main:not(.telao) .due :is(form,.pe){position:sticky;bottom:0;z-index:2;margin-inline:-12px;padding:8px 12px 10px;background:var(--fundo)}[data-jogo=dueto] .dou form{margin-block:auto -20px;border-top:2px solid var(--linha)}}
+/* Celular deitado e telão: grade de um lado, o resto do outro. */
+@media(orientation:landscape) and (min-width:560px){
+ [data-jogo=dueto] main:is([data-tela=dica],[data-tela=palpites],[data-tela=risco],[data-tela=fim]){max-width:none}
+ [data-jogo=dueto] .due{grid-template:auto 1fr/minmax(0,3fr) minmax(0,2fr);column-gap:16px}
+ [data-jogo=dueto] .mesa{grid-row:1/3;margin:0;align-self:start}[data-jogo=dueto] :is(.cab,.acao){grid-column:2}}
+@media(orientation:landscape) and (min-width:560px) and (max-height:480px){
+ [data-jogo=dueto] main{padding-block:4px 8px}[data-jogo=dueto] .mesa{position:sticky;top:4px;grid-auto-rows:minmax(calc((100dvh - 76px)/5),auto)}[data-jogo=dueto] .due h1{font-size:22px}}
+[data-jogo=dueto] .telao .due{column-gap:3vw}[data-jogo=dueto] .telao .due h1{font-size:1.7em}
+[data-jogo=dueto] .telao .c{--max:2.3vw;border-width:3px;border-radius:14px}[data-jogo=dueto] .telao .mesa{gap:8px;grid-auto-rows:14vh}
+[data-jogo=dueto] .telao .fio svg{max-height:none}[data-jogo=dueto] .telao .fio p{font-size:.9em}[data-jogo=dueto] .telao .fio p b{font-size:1.2em}
+[data-jogo=dueto] .telao :is(.ult,.hist,.leg,.hist h2){font-size:.75em}[data-jogo=dueto] .telao .quem i{font-size:18px;line-height:24px;min-width:24px;border-radius:12px}[data-jogo=dueto] .telao .duas{height:22px}[data-jogo=dueto] .telao .fim :is(p,.sub){font-size:.75em}

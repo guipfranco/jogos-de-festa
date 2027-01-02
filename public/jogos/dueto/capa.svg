@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice">
+<rect width="400" height="260" fill="#bfe3f2"/>
+<circle cx="372" cy="120" r="150" fill="#d9f0f9"/>
+<!-- barbante, das costas de uma lata às da outra, com um nó -->
+<path d="M262 74C214 92 214 150 262 142S322 116 300 148 268 226 300 214" fill="none" stroke="#7d5420" stroke-width="5" stroke-linecap="round"/>
+<path d="M256 137q12-10 16 4 2 12-12 8z" fill="#a8752f"/>
+<!-- lata de cima: mostarda, olhando para baixo -->
+<g transform="translate(318 72) rotate(-14)">
+<path d="M-52-42h104v84a52 13 0 0 1-104 0z" fill="#f2b233"/><path d="M30-42h22v84a52 13 0 0 1-22 10z" fill="#d1911a"/>
+<path d="M-52-20a52 13 0 0 0 104 0v8a52 13 0 0 1-104 0zM-52 34a52 13 0 0 0 104 0v8a52 13 0 0 1-104 0z" fill="#fff3da"/>
+<ellipse cx="0" cy="-42" rx="52" ry="13" fill="#f4f7f9"/><ellipse cx="0" cy="-41" rx="42" ry="9" fill="#9fb4c0"/>
+<path d="M-44 1h80l-4 17q-4 9-15 9T1 18L-3 8l-4 10q-4 9-15 9t-16-9z" fill="#12294a"/><path d="M-32 6h12l-8 12zM10 6h12l-8 12z" fill="#5f86b5"/>
+</g>
+<!-- lata de baixo: tomate, olhando para cima -->
+<g transform="translate(342 196) rotate(11)">
+<path d="M-54-44h108v88a54 14 0 0 1-108 0z" fill="#d8412f"/><path d="M32-44h22v88a54 14 0 0 1-22 11z" fill="#ad2c1d"/>
+<path d="M-54-22a54 14 0 0 0 108 0v8a54 14 0 0 1-108 0zM-54 36a54 14 0 0 0 108 0v8a54 14 0 0 1-108 0z" fill="#fff3da"/>
+<ellipse cx="0" cy="-44" rx="54" ry="14" fill="#f4f7f9"/><ellipse cx="0" cy="-43" rx="44" ry="10" fill="#9fb4c0"/>
+<path d="M-46 0h82l-4 17q-4 10-15 10T1 17L-3 7l-4 10q-4 10-16 10t-16-10z" fill="#12294a"/><path d="M-34 5h12l-8 12zM10 5h12l-8 12z" fill="#5f86b5"/>
+</g>
+</svg>

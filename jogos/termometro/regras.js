@@ -1,4 +1,4 @@
-import info, { FAIXAS, JUNTOS_ATE } from '../../public/jogos/termometro/info.js';
+import info, { FAIXAS, JUNTOS_ATE, voltas } from '../../public/jogos/termometro/info.js';
 import { PACOTES } from './conteudo.js';
 import { ativos, exige, mix, normal, pessoa, prazo, sorteiaPacotes, texto } from '../../nucleo.js';
 
@@ -46,7 +46,7 @@ export default {
   info,
   comeca(S, agora) {
     const o = mix(ativos(S).map(j => j.id));
-    S.d = { modo: S.cfg.modo === 'mesa' ? o.length <= JUNTOS_ATE ? 'juntos' : 'cada' : S.cfg.modo, pulou: [], fila: Array.from({ length: S.cfg.voltas }, () => o).flat(), rodada: 0, grupo: 0, feitas: 0 };
+    S.d = { modo: S.cfg.modo === 'mesa' ? o.length <= JUNTOS_ATE ? 'juntos' : 'cada' : S.cfg.modo, pulou: [], fila: Array.from({ length: voltas(S.cfg, o.length) }, () => o).flat(), rodada: 0, grupo: 0, feitas: 0 };
     proxima(S, agora);
   },
   acoes: {

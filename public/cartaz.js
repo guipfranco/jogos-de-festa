@@ -6,4 +6,4 @@ const s=document.createElement('style');s.textContent=Object.entries(INFO).filte
 export const letra=k=>INFO[k].capa?`"jogo-${k}",var(--texto)`:'var(--texto)';
 export const serve=(i,n)=>n>=i.min&&n<=i.max;
 export function cartaz(k,{tag='button',attr='',classe='',titulo='b',extra=''}={}){const i=INFO[k],c=i.capa;
- return`<${tag} class="cartaz ${classe}" ${attr} style="--c:${c?.cor??i.cor};--t:${c?.tinta??'#fff'};--l:${esc(letra(k))};--k:${c?.tam??1}">${c?`<img src="/jogos/${k}/capa.svg" alt="" loading="lazy">`:''}<span class="txt"><${titulo} class="nome">${esc(i.nome)}</${titulo}><span>${esc(i.resumo)}</span><small>${i.min} a ${i.max} pessoas, uns ${i.minutos} min</small>${extra}</span></${tag}>`}
+ return`<${tag} class="cartaz ${classe}" ${attr} style="--c:${c?.cor??i.cor};--t:${c?.tinta??'#fff'};--l:${esc(letra(k))};--k:${c?.tam??1}">${c?`<img src="/jogos/${k}/capa.svg" alt="" loading="lazy">`:''}<span class="txt"><${titulo} class="nome">${esc(i.nome)}</${titulo}><span>${esc(i.resumo)}</span><small>${i.min===i.max?i.min:`${i.min} a ${i.max}`} pessoas, uns ${i.minutos} min</small>${extra}</span></${tag}>`}

@@ -92,3 +92,13 @@ test('nomes na revelação não se encostam', () => {
   for (const l of [Array(8).fill(346), Array(8).fill(36), [36, 40, 41, 190, 200, 201, 340, 346], [100], []]) { const r = separa(l, 30, 16, 400); assert.equal(r.length, l.length); r.forEach((y, i) => { assert.ok(y >= 16 && y <= 400); if (i) assert.ok(y - r[i - 1] >= 29.99, r.join()); }); }
   assert.deepEqual(separa([50, 200], 30, 16, 400), [50, 200]);
 });
+test('em dupla: todos juntos, quatro dicas de cada, e cada um por si pede três', () => {
+  const x = sala('termometro', 2); x.faz(1, 'comecar'); assert.equal(x.S.d.modo, 'juntos'); let n = 0; const deram = {};
+  while (x.S.tela !== 'fim') {
+    n++; const v = vez(x), [o] = outros(x); deram[v] = (deram[v] ?? 0) + 1; assert.equal(x.ve(0).d.total, 8); assert.equal('alvo' in x.ve(o).d, false); x.S.d.alvo = 50; x.faz(v, 'dica', { dica: 'pastel' });
+    assert.throws(() => x.faz(v, 'mover', { p: 50, n: 1 })); assert.equal('alvo' in x.ve(o).d, false); assert.equal(x.ve(o).d.quem.length, 1); x.faz(o, 'mover', { p: 50, n: 1 }); x.faz(o, 'travar'); x.faz(o, 'proxima');
+  }
+  assert.equal(n, 8); assert.deepEqual(deram, { 1: 4, 2: 4 }); assert.equal(x.S.d.grupo, 32); assert.equal(x.ve(0).d.max, 32);
+  const y = sala('termometro', 2, { modo: 'cada' }); assert.throws(() => y.faz(1, 'comecar'), /pelo menos 3/); const z = sala('termometro', 3); z.faz(1, 'comecar'); assert.equal(z.ve(0).d.total, 3);
+  const w = sala('termometro', 2, { voltas: 1 }); w.faz(1, 'comecar'); assert.equal(w.ve(0).d.total, 2);
+});

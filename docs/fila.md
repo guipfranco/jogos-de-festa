@@ -1,6 +1,6 @@
 # Fila (31/12/2026)
 
-Prontos, com identidade própria (24): Impostor, Quiplash, Just One, Fibbage, Sintonia, Codinomes, Deception, Scout, Telestrations, Dito!, Hanabi, Bomb Busters, Top Ten, The Mind, Fun Facts, Camel Up, Fakin' It, Split the Room, Drawful, Cidade Dorme, Spaceteam, Job Job, Tee K.O., Push the Button.
+Prontos, com identidade própria (26): Impostor, Quiplash, Just One, Fibbage, Sintonia, Codinomes, Deception, Scout, Telestrations, Dito!, Hanabi, Bomb Busters, Top Ten, The Mind, Fun Facts, Camel Up, Fakin' It, Split the Room, Drawful, Cidade Dorme, Spaceteam, Job Job, Tee K.O., Push the Button, Papelitos, Codinomes Dueto.
 
 Pedido e parado: Dixit com imagens geradas (depende do acesso ao Gemini e do ok para o gasto).
 

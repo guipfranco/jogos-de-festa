@@ -151,12 +151,13 @@ export default {
     queueMicrotask(acerta); vigia();
     if (L.dedo && L.k === d.k && L.html) return L.html;
     const mexe = joga(v, h) && !d.ok.includes(v.eu), meu = dono(v, h);
+    const so = d.quem.length === 1 && h.nome(d.quem[0]); // em dupla, só uma pessoa gira
     const o = { nivel: g || joga(v, h), mexe, alvo: undefined };
-    const fazer = meu ? (g ? 'Eles estão procurando o ponto. Não entregue!' : 'Esperando os palpites. Não entregue!') : h.telao || h.assiste ? (g ? 'O grupo procura o ponto.' : 'Cada um marca no próprio celular.') : mexe ? (g ? 'Combinem e girem o ponteiro até a dica.' : 'Gire o ponteiro até a dica.') : 'Palpite travado. Esperando os outros.';
+    const fazer = meu ? (g ? `${so ? so + ' está' : 'Eles estão'} procurando o ponto. Não entregue!` : 'Esperando os palpites. Não entregue!') : h.telao || h.assiste ? (g ? `${so || 'O grupo'} procura o ponto.` : 'Cada um marca no próprio celular.') : mexe ? (g && !so ? 'Combinem e girem o ponteiro até a dica.' : 'Gire o ponteiro até a dica.') : 'Palpite travado. Esperando os outros.';
     let resto = '';
     // Os outros estão procurando ao lado: o alvo fica atrás de um toque, e o mostrador só o desenha enquanto está aberto.
     if (meu) { const s = h.segredo('<b>O ponto está no azul escuro</b>', 'Abrir a tampa', 'alvo'); if (s.includes('aria-expanded="true"')) { o.alvo = d.alvo; o.aberta = true; } resto += s; }
-    if (mexe) resto += g ? `<div class="pe"><button class="go" id="travar">Gire o ponteiro</button><div class="pilha" id="confirma" hidden><p><b>Todo mundo concorda?</b></p><div class="seg"><button class="go" id="sim">Sim, travar</button><button id="nao">Ainda não</button></div></div></div>` : `<div class="pe"><button class="go" id="travar">Gire o ponteiro</button></div>`;
+    if (mexe) resto += g ? `<div class="pe"><button class="go" id="travar">Gire o ponteiro</button><div class="pilha" id="confirma" hidden><p><b>${so ? 'É aí mesmo?' : 'Todo mundo concorda?'}</b></p><div class="seg"><button class="go" id="sim">Sim, travar</button><button id="nao">Ainda não</button></div></div></div>` : `<div class="pe"><button class="go" id="travar">Gire o ponteiro</button></div>`;
     else if (joga(v, h) && !g) resto += `<div class="pe">${h.botao('Mudar meu palpite', 'destravar', {}, '')}</div>`;
     if (!g) resto += h.gente(d.quem, d.ok);
     const html = cena(`<h1>${meu && d.voz ? 'Fale a dica em voz alta' : dito(d, h)}</h1><p>${fazer}</p>`, escala(d, h, o), resto);
@@ -165,7 +166,7 @@ export default {
   revelacao(v, h) {
     const d = v.d, g = d.modo === 'juntos', { l, pd } = d.res, eu = l.find(x => x.id === v.eu), sem = l.filter(x => x.p === null);
     const fez = (quem, n) => n ? `${quem} fez ${h.plural(n, 'ponto', 'pontos')}` : `${quem} não pontuou`, autor = h.nome(d.vez);
-    const t = g ? (sem.length ? 'Ninguém mexeu no ponteiro' : fez('O grupo', l[0].pts)) : dono(v, h) ? (pd ? `Sua dica rendeu ${h.plural(pd, 'ponto', 'pontos')}` : 'Sua dica não rendeu pontos') : joga(v, h) && eu ? (eu.p === null ? 'Você não marcou' : fez('Você', eu.pts)) : d.voz ? `Dica de ${autor}` : dito(d, h);
+    const t = g ? (sem.length ? 'Ninguém mexeu no ponteiro' : v.jog.filter(j => !j.fora).length === 2 ? (l[0].pts ? `Vocês fizeram ${h.plural(l[0].pts, 'ponto', 'pontos')}` : 'Vocês não pontuaram') : fez('O grupo', l[0].pts)) : dono(v, h) ? (pd ? `Sua dica rendeu ${h.plural(pd, 'ponto', 'pontos')}` : 'Sua dica não rendeu pontos') : joga(v, h) && eu ? (eu.p === null ? 'Você não marcou' : fez('Você', eu.pts)) : d.voz ? `Dica de ${autor}` : dito(d, h);
     return cena(`<h1>${t}</h1><p>${d.voz ? 'Dica falada em voz alta.' : `Dica de ${autor}${t === dito(d, h) ? '' : `: <b>“${h.esc(d.dica)}”</b>`}`}</p>${g ? `<p>Total: ${d.grupo} de ${d.max}.</p>` : dono(v, h) ? '' : `<p>${fez(autor, pd)} com a dica.</p>`}`,
       escala(d, h, g ? { alvo: d.alvo, aberta: true, nivel: l[0].p !== null, ate: l[0].p ?? 50 } : { alvo: d.alvo, aberta: true, largo: true, marcas: pinos(l.filter(x => x.p !== null), v, h) }),
       `${g ? '' : lista(v, h)}${h.telao || h.assiste ? '' : `<div class="pe">${h.botao(d.prox === null ? 'Ver o resultado' : `Próxima dica: ${h.nome(d.prox)}`, 'proxima')}</div>`}`);
